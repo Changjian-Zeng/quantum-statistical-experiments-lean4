@@ -22,7 +22,7 @@ theorem peak_test (hx : shared X) (hf : Stable X f) (hp : PeakRule X f)
   have s := (p.level_peak hq law _ _ t).symm.trans a
   have u := b.symm.trans (p.level_peak hq law Y hy (h.trans_eq b.symm))
   have z : 0 < peak i w X := pos_of_mul_pos_right (zero_lt_one.trans_eq s.symm) hq.le
-  refine ⟨peak i w,Or.inr ⟨i,w,p.admit hx hq law,r,Or.inr (Or.inl rfl)⟩,z,?_⟩
+  refine ⟨peak i w,Or.inr ⟨i,w,p.admitted hx hq law,r,Or.inr (Or.inl rfl)⟩,z,?_⟩
   rw [u,eq_div_iff z.ne',mul_right_comm,s,one_mul]
 
 end RowMaximum

@@ -44,7 +44,7 @@ theorem on_support (hq : 0 < q) (law : p.Formula i w q) {v : Letter X} (hi : v.x
   exact le_antisymm (probe_interval w v).2
     (sub_nonpos.mp (nonpos_of_mul_nonpos_right (max_le_iff.mp h).2 hq))
 
-theorem admit (hx : shared X) (hq : 0 < q) (law : p.Formula i w q) :
+theorem admitted (hx : shared X) (hq : 0 < q) (law : p.Formula i w q) :
     admits i w X := by
   intro j hj a ha
   exact p.on_support hq law (v := atIndex (embed X (domain_origin hx)) a) ha j hj

@@ -1756,7 +1756,7 @@ import RowLimit
 #print axioms RowMaximum.Scale
 #print axioms RowMaximum.Scale.Formula
 #print axioms RowMaximum.Scale.U
-#print axioms RowMaximum.Scale.admit
+#print axioms RowMaximum.Scale.admitted
 #print axioms RowMaximum.Scale.base_bound
 #print axioms RowMaximum.Scale.basis
 #print axioms RowMaximum.Scale.cap
