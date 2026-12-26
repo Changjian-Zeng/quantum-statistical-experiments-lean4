@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this formalization or the accompanying results, please cite it as below."
+title: "General Finite-Dimensional Quantum Statistical Experiment Conversion Theory (Lean 4 Formalization)"
+type: software
+authors:
+  - family-names: "Zeng"
+    given-names: "Changjian"
+    affiliation: "Independent Researcher"
+repository-code: "https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-12-27"
+keywords:
+  - quantum statistical experiments
+  - quantum dichotomy
+  - quantum catalysis
+  - quantum hypothesis testing
+  - quantum memory
+  - Blackwell dominance
+  - Lean 4

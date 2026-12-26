@@ -1,0 +1,90 @@
+name: "CI C.3 · SharpFamilies"
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "C_CatalysisAndAncilla/C3_MultiHypothesisSynergyLadder/SharpFamilies/**/*.lean"
+      - "C_CatalysisAndAncilla/C3_MultiHypothesisSynergyLadder/SharpFamilies/lakefile.lean"
+      - "C_CatalysisAndAncilla/C3_MultiHypothesisSynergyLadder/SharpFamilies/lake-manifest.json"
+      - "C_CatalysisAndAncilla/C3_MultiHypothesisSynergyLadder/SharpFamilies/lean-toolchain"
+      - ".github/workflows/ci_26_C3_sharp_families.yml"
+  pull_request:
+    branches: [ main ]
+    paths:
+      - "C_CatalysisAndAncilla/C3_MultiHypothesisSynergyLadder/SharpFamilies/**/*.lean"
+      - "C_CatalysisAndAncilla/C3_MultiHypothesisSynergyLadder/SharpFamilies/lakefile.lean"
+      - "C_CatalysisAndAncilla/C3_MultiHypothesisSynergyLadder/SharpFamilies/lake-manifest.json"
+      - "C_CatalysisAndAncilla/C3_MultiHypothesisSynergyLadder/SharpFamilies/lean-toolchain"
+      - ".github/workflows/ci_26_C3_sharp_families.yml"
+  workflow_dispatch:
+
+jobs:
+  build-and-verify:
+    name: "Build & Verify C.3 · SharpFamilies"
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: "C_CatalysisAndAncilla/C3_MultiHypothesisSynergyLadder/SharpFamilies"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and Lean 4 toolchain
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" show
+
+      - name: Fetch precompiled Mathlib cache
+        run: lake exe cache get
+
+      - name: Build Lean 4 package
+        env:
+          LEAN_NUM_THREADS: "2"
+        run: lake build
+
+      - name: Verify zero-sorry and standard axioms only
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, subprocess, sys
+
+          forbidden = re.compile(r"\b(sorry|admit|axiom|unsafe|implemented_by|extern|native_decide|skipKernelTC)\b")
+          lean_files = [p for p in sorted(pathlib.Path(".").rglob("*.lean")) if ".lake" not in p.parts]
+          bad = []
+          for p in lean_files:
+              if p.name == "lakefile.lean":
+                  continue
+              txt = p.read_text(encoding="utf-8", errors="replace")
+              stripped = re.sub(r"/-.*?-/", "", txt, flags=re.S)
+              stripped = re.sub(r"--.*", "", stripped)
+              stripped = re.sub(r"#print\s+axioms.*", "", stripped)
+              hits = sorted(set(forbidden.findall(stripped)))
+              if hits:
+                  bad.append((p.as_posix(), hits))
+          assert not bad, f"Forbidden Lean primitives found: {bad}"
+          print(f"[PASS] Zero forbidden Lean primitives across {len(lean_files)} .lean files.")
+
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          batches = [(["QuantumSynergy"], ["QuantumSynergy.walk_universal", "QuantumSynergy.walk_iff_active", "QuantumSynergy.walk_no_gain", "QuantumSynergy.walk_criterion", "QuantumSynergy.word_facets"])]
+          total_checked = 0
+          for imports, decls in batches:
+              snippet = "\n".join(f"import {m}" for m in imports) + "\n" + "\n".join(f"#print axioms {d}" for d in decls) + "\n"
+              res = subprocess.run(["lake", "env", "lean", "--stdin"], input=snippet, text=True, capture_output=True)
+              print(res.stdout)
+              if res.stderr:
+                  print(res.stderr, file=sys.stderr)
+              assert res.returncode == 0, f"Axiom check failed with exit code {res.returncode}"
+
+              checked = 0
+              for decl, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", res.stdout, flags=re.S):
+                  axs = {a.strip() for a in body.split(",") if a.strip()}
+                  extra = axs - allowed
+                  assert not extra, f"Non-standard axioms on {decl}: {extra}"
+                  checked += 1
+              checked += len(re.findall(r"does not depend on any axioms", res.stdout))
+              assert checked == len(decls), f"Expected {len(decls)} axiom reports, got {checked}"
+              total_checked += checked
+          print(f"[PASS] All {total_checked} main theorems depend strictly on standard Lean axioms {sorted(allowed)}.")
+          PY
