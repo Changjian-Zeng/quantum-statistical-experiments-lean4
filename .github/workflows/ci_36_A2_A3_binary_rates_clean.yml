@@ -1,4 +1,4 @@
-name: "CI A.2/A.3 · BinaryRatesClean"
+name: "CI A.2/A.3 · BinaryRates & DivergenceId"
 
 on:
   push:
@@ -8,6 +8,14 @@ on:
       - "A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean/lakefile.toml"
       - "A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean/lake-manifest.json"
       - "A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean/lean-toolchain"
+      - "A_NoncommutativeComparison/A3_BinaryExactConversionRates/DivergenceBarycenter/**/*.lean"
+      - "A_NoncommutativeComparison/A3_BinaryExactConversionRates/DivergenceBarycenter/lakefile.toml"
+      - "A_NoncommutativeComparison/A3_BinaryExactConversionRates/DivergenceBarycenter/lake-manifest.json"
+      - "A_NoncommutativeComparison/A3_BinaryExactConversionRates/DivergenceBarycenter/lean-toolchain"
+      - "A_NoncommutativeComparison/A3_BinaryExactConversionRates/QuantumDivergenceIdentification/**/*.lean"
+      - "A_NoncommutativeComparison/A3_BinaryExactConversionRates/QuantumDivergenceIdentification/lakefile.toml"
+      - "A_NoncommutativeComparison/A3_BinaryExactConversionRates/QuantumDivergenceIdentification/lake-manifest.json"
+      - "A_NoncommutativeComparison/A3_BinaryExactConversionRates/QuantumDivergenceIdentification/lean-toolchain"
       - ".github/workflows/ci_36_A2_A3_binary_rates_clean.yml"
   pull_request:
     branches: [ main ]
@@ -16,17 +24,25 @@ on:
       - "A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean/lakefile.toml"
       - "A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean/lake-manifest.json"
       - "A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean/lean-toolchain"
+      - "A_NoncommutativeComparison/A3_BinaryExactConversionRates/DivergenceBarycenter/**/*.lean"
+      - "A_NoncommutativeComparison/A3_BinaryExactConversionRates/DivergenceBarycenter/lakefile.toml"
+      - "A_NoncommutativeComparison/A3_BinaryExactConversionRates/DivergenceBarycenter/lake-manifest.json"
+      - "A_NoncommutativeComparison/A3_BinaryExactConversionRates/DivergenceBarycenter/lean-toolchain"
+      - "A_NoncommutativeComparison/A3_BinaryExactConversionRates/QuantumDivergenceIdentification/**/*.lean"
+      - "A_NoncommutativeComparison/A3_BinaryExactConversionRates/QuantumDivergenceIdentification/lakefile.toml"
+      - "A_NoncommutativeComparison/A3_BinaryExactConversionRates/QuantumDivergenceIdentification/lake-manifest.json"
+      - "A_NoncommutativeComparison/A3_BinaryExactConversionRates/QuantumDivergenceIdentification/lean-toolchain"
       - ".github/workflows/ci_36_A2_A3_binary_rates_clean.yml"
   workflow_dispatch:
 
 jobs:
   build-and-verify:
-    name: "Build & Verify A.2/A.3 · BinaryRatesClean"
+    name: "Build & Verify A.2/A.3 · BinaryRates & DivergenceId"
     runs-on: ubuntu-latest
     timeout-minutes: 350
     defaults:
       run:
-        working-directory: "A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean"
+        working-directory: "A_NoncommutativeComparison/A3_BinaryExactConversionRates/QuantumDivergenceIdentification"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -45,7 +61,7 @@ jobs:
       - name: Fetch precompiled Mathlib cache
         run: lake exe cache get
 
-      - name: Build Lean 4 package
+      - name: Build Lean 4 packages (BinaryRatesClean + DivergenceBarycenter + QuantumDivergenceIdentification)
         env:
           LEAN_NUM_THREADS: "2"
         run: lake build
@@ -56,7 +72,14 @@ jobs:
           import pathlib, re, subprocess, sys
 
           forbidden = re.compile(r"\b(sorry|admit|axiom|unsafe|implemented_by|extern|native_decide|skipKernelTC)\b")
-          lean_files = [p for p in sorted(pathlib.Path(".").rglob("*.lean")) if ".lake" not in p.parts]
+          roots = [
+              pathlib.Path("../BinaryRatesClean"),
+              pathlib.Path("../DivergenceBarycenter"),
+              pathlib.Path("."),
+          ]
+          lean_files = []
+          for r in roots:
+              lean_files.extend(p for p in sorted(r.rglob("*.lean")) if ".lake" not in p.parts)
           bad = []
           for p in lean_files:
               if p.name == "lakefile.lean":
@@ -72,7 +95,43 @@ jobs:
           print(f"[PASS] Zero forbidden Lean primitives across {len(lean_files)} .lean files.")
 
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          batches = [(["BinaryRatesClean"], ["PinnedRates.binary_optimum", "PinnedRates.binary_physical", "PinnedRates.binary_rate", "PinnedRates.table_optimal", "PinnedRates.table_physical", "NestTensor.rates", "NestTensor.physical_table", "NestTensor.weak_table", "NestTensor.fixed_face"])]
+          batches = [
+              (
+                  ["BinaryRatesClean"],
+                  [
+                      "PinnedRates.binary_optimum",
+                      "PinnedRates.binary_physical",
+                      "PinnedRates.binary_rate",
+                      "PinnedRates.table_optimal",
+                      "PinnedRates.table_physical",
+                      "NestTensor.rates",
+                      "NestTensor.physical_table",
+                      "NestTensor.weak_table",
+                      "NestTensor.fixed_face",
+                  ],
+              ),
+              (
+                  ["DivergenceBarycenter"],
+                  [
+                      "DivergenceBarycenter.Tests.represent",
+                      "DivergenceBarycenter.Tests.converse",
+                      "DivergenceBarycenter.identify_measure",
+                      "DivergenceBarycenter.Tests.identify",
+                      "DivergenceBarycenter.Tests.ordinary",
+                  ],
+              ),
+              (
+                  ["QuantumDivergenceIdentification"],
+                  [
+                      "QuantumDivergenceIdentification.complete_identification",
+                      "QuantumDivergenceIdentification.five_domains",
+                      "QuantumDivergenceIdentification.operational_result",
+                      "QuantumDivergenceIdentification.seven_domains",
+                      "QuantumDivergenceIdentification.realized_domain",
+                      "QuantumDivergenceIdentification.orthogonal_zero",
+                  ],
+              ),
+          ]
           total_checked = 0
           for imports, decls in batches:
               snippet = "\n".join(f"import {m}" for m in imports) + "\n" + "\n".join(f"#print axioms {d}" for d in decls) + "\n"
