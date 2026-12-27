@@ -10,6 +10,7 @@ authors:
 repository-code: "https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4"
 license: Apache-2.0
 version: "1.0.0"
+doi: "10.5281/zenodo.25693185"
 date-released: "2026-12-27"
 keywords:
   - quantum statistical experiments
