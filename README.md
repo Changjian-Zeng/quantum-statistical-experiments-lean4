@@ -1,101 +1,320 @@
-# General Finite-Dimensional Quantum Statistical Experiment Conversion Theory (Lean 4)
+# Conversion of quantum statistical experiments in Lean 4
 
-![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-blue)
-![Axioms: Standard 3](https://img.shields.io/badge/Axioms-propext%20%7C%20Classical.choice%20%7C%20Quot.sound-brightgreen)
-![Packages: 71 Lean 4 Packages](https://img.shields.io/badge/Packages-71%20Lean%204%20Packages%20%7C%2043%20CI%20Pipelines-informational)
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-lightgrey)
+[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-blue)](E_FiniteRowGeneralization/E6_FixedCatalystBridge/FixedCatalystBridge/lean-toolchain)
+[![Packages](https://img.shields.io/badge/packages-71-325E75)](#package-index)
+[![GitHub Actions](https://img.shields.io/badge/workflows-43-325E75)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions)
+[![License](https://img.shields.io/badge/license-Apache--2.0-lightgrey)](LICENSE)
 
-A curated, self-contained, zero-`sorry`, pure-Mathlib Lean 4 formalization of finite-dimensional quantum statistical experiment conversion theory across six mathematical domains: **Foundations (`F`)**, **Noncommutative Comparison & Exact Conversion (`A`)**, **Hypothesis Testing & Error Exponents (`B`)**, **Catalysis & Ancilla Systems (`C`)**, **Quantum Memory & Information Retention (`D`)**, and **General Finite-Row Noncommutative Conversion & Catalytic Separations (`E`)**.
+How many copies of one quantum experiment can be converted exactly into copies of another? This Lean 4 formalization studies the optimal asymptotic rate and the finite blocks that attain it.
 
-The packages use `leanprover/lean4:v4.36.0` and Mathlib commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. Keep the repository layout intact because packages use relative dependencies. Some GitHub Actions workflows cover several packages. They build the specified targets, scan source files for forbidden primitives, and check the axiom dependencies of selected declarations.
+**The optimal rate is the same for ordinary conversion and two classes of exact catalysis.** The feasible finite blocks can still differ. The rate identity applies to all finite-dimensional experiments with a finite nonempty label set. States may be singular, have different supports, and fail to commute.
 
-> **Companion Standalone Repository**: Exact characterization and convexity of fixed-dimension multiple-copy majorization sets $M_d(y)$ (Aubrun–Nechita 2008, `arXiv:0707.0211`) is maintained as a compact standalone repository at [`Changjian-Zeng/power-majorization-lean4`](https://github.com/Changjian-Zeng/power-majorization-lean4).
+[Rate formula](#rate-formula) · [Critical blocks](#critical-blocks) · [Examples](#examples) · [Verify a theorem](#verify-a-theorem) · [Package index](#package-index) · [Scope](#verification-scope) · [Citation](#citation-and-license)
 
----
+## Rate formula
 
-## Quick Verification by Result
+For experiments $X=(X_i)$ and $Y=(Y_i)$, an ordinary block $(n,m)$ is feasible if a single quantum channel sends $X_i^{\otimes n}$ to $Y_i^{\otimes m}$ for every $i$. In a catalytic block the same channel must send $X_i^{\otimes n}\otimes K_i$ to $Y_i^{\otimes m}\otimes K_i$ for every $i$.
 
-You do **not** need to build the entire repository to verify any individual theorem or resolved conjecture. Each major result sits in an independent package that compiles on its own:
+$$
+R_{\mathrm{prep}}(X,Y) = R_{\mathrm{cat}}(X,Y) = R(X,Y) = R_{\mathrm f}(X,Y)
+= \inf_{0 < b < 1}\ \sup_{0 < t < 1}\ \mathrm{arcInf}(X_t,Y_b).
+$$
 
-| Result / Open Problem Addressed | Standalone Package | Modules | Quick Verify Command | CI Status |
-| :--- | :--- | :---: | :--- | :---: |
-| **Refutations of Lipka-Bartosik et al. Conj. 2/10 (`PRX Quantum` 2024) & Galke–van Luijk–Wilming Conj. 22 (`IEEE TIT` 2024)** | [`QuantumDichotomyCounterexamples`](A_NoncommutativeComparison/A1_CircleOperatorAndGeomMean/QuantumDichotomyCounterexamples) | 42 | `cd A_NoncommutativeComparison/A1_CircleOperatorAndGeomMean/QuantumDichotomyCounterexamples && lake exe cache get && lake build` | [![CI A.1 · DichotomyCounterexamples](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_05_A1_dichotomy_counterexamples.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_05_A1_dichotomy_counterexamples.yml) |
-| **Sharp Positive Threshold $d \le 3$ for Sandwiched Rényi PTP Sufficiency** | [`SpectralPairsBridge`](A_NoncommutativeComparison/A1_CircleOperatorAndGeomMean/SpectralPairsBridge) | 70 | `cd A_NoncommutativeComparison/A1_CircleOperatorAndGeomMean/SpectralPairsBridge && lake exe cache get && lake build` | [![CI A.1 · SpectralPairsBridge](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_08_A1_spectral_pairs_bridge.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_08_A1_spectral_pairs_bridge.yml) |
-| **Simultaneous Double Strictness of FMVW Bounds (`arXiv:2503.13379` Eqs. X.168 & X.169)** | [`QuantumCriticalFMVW`](B_HypothesisTestingAndExponents/B3_FMVWStrictness/QuantumCriticalFMVW) | 12 | `cd B_HypothesisTestingAndExponents/B3_FMVWStrictness/QuantumCriticalFMVW && lake exe cache get && lake build` | [![CI B.3 · QuantumCriticalFMVW](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_20_B3_quantum_critical_fmvw.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_20_B3_quantum_critical_fmvw.yml) |
-| **General Semidefinite Equality Criteria for FMVW Direct (X.168) & Strong-Converse (X.169) Bounds** | [`DirectEquality`](B_HypothesisTestingAndExponents/B3_FMVWStrictness/DirectEquality) | 469 | `cd B_HypothesisTestingAndExponents/B3_FMVWStrictness/DirectEquality && lake exe cache get && lake build` | [![CI B.3 · DirectEquality](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_21_B3_direct_equality.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_21_B3_direct_equality.yml) |
-| **Multi-State Discrimination Additivity & Common Simulation Sandwich** | [`MixedDecision`](B_HypothesisTestingAndExponents/B2_JointErrorExponents/MixedDecision) | 126 | `cd B_HypothesisTestingAndExponents/B2_JointErrorExponents/MixedDecision && lake exe cache get && lake build` | [![CI B.1/B.2 · MixedDecision](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_19_B2_mixed_decision.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_19_B2_mixed_decision.yml) |
-| **Multi-Hypothesis Catalytic Synergy Ladder $(1, 3, 24, \infty)$** | [`SharpFamilies`](C_CatalysisAndAncilla/C3_MultiHypothesisSynergyLadder/SharpFamilies) | 41 | `cd C_CatalysisAndAncilla/C3_MultiHypothesisSynergyLadder/SharpFamilies && lake exe cache get && lake build` | [![CI C.3 · SharpFamilies](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_26_C3_sharp_families.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_26_C3_sharp_families.yml) |
-| **Universal Catalytic Undecidability Physical Reduction ($h = 6$)** | [`RationalComparison`](C_CatalysisAndAncilla/C4_UniversalCatalysisUndecidability/RationalComparison) | 85 | `cd C_CatalysisAndAncilla/C4_UniversalCatalysisUndecidability/RationalComparison && lake exe cache get && lake build` | [![CI C.4 · RationalComparison](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_27_C4_rational_comparison.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_27_C4_rational_comparison.yml) |
-| **Bounded-Block Reversibility & General Faithful Lie-Adjoint Memory Exponent** | [`JointWindow`](A_NoncommutativeComparison/A4_ReversibilityAndBoundedBlocks/JointWindow) | 312 | `cd A_NoncommutativeComparison/A4_ReversibilityAndBoundedBlocks/JointWindow && lake exe cache get && lake build` | [![CI A.4/D.3 · JointWindow](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_13_A4_D3_joint_window.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_13_A4_D3_joint_window.yml) |
-| **Two-State Maximal Lie-Orbit Memory Exponent $d(d-1)/2$** | [`OrbitExtremum`](D_QuantumMemoryAndRetention/D3_LieOrbitAndDimensionGrowth/OrbitExtremum) | 313 | `cd D_QuantumMemoryAndRetention/D3_LieOrbitAndDimensionGrowth/OrbitExtremum && lake exe cache get && lake build` | [![CI D.3 · OrbitExtremum](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_31_D3_orbit_extremum.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_31_D3_orbit_extremum.yml) |
-| **Critical-Precision $\Theta(n^{1/3})$ Cube-Root Loss & Rank-$\le 2$ Construction** | [`SpinPair`](D_QuantumMemoryAndRetention/D4_FiniteBlockMemoryCost/SpinPair) | 902 | `cd D_QuantumMemoryAndRetention/D4_FiniteBlockMemoryCost/SpinPair && lake exe cache get && lake build` | [![CI D.4 · SpinPair](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_34_D4_spin_pair.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_34_D4_spin_pair.yml) |
-| **General Binary Exact Conversion Rates, Barycenter Representation & Complete Divergence Identification (Verhagen 2026)** | [`QuantumDivergenceIdentification`](A_NoncommutativeComparison/A3_BinaryExactConversionRates/QuantumDivergenceIdentification) *(+ [`BinaryRatesClean`](A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean) & [`DivergenceBarycenter`](A_NoncommutativeComparison/A3_BinaryExactConversionRates/DivergenceBarycenter))* | 2841 *(48 + 12 + 2781)* | `cd A_NoncommutativeComparison/A3_BinaryExactConversionRates/QuantumDivergenceIdentification && lake exe cache get && lake build` | [![CI A.2/A.3 · BinaryRates & DivergenceId](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_36_A2_A3_binary_rates_clean.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_36_A2_A3_binary_rates_clean.yml) |
-| **Explicit Four-Family Optimal Conversion Rate for Arbitrary Finite Classical Experiments** | [`RowLimit`](A_NoncommutativeComparison/A0_FiniteRowSupport/RowLimit) | 191 | `cd A_NoncommutativeComparison/A0_FiniteRowSupport/RowLimit && lake exe cache get && lake build` | [![CI A.0 · RowLimit](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_35_A0_row_limit.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_35_A0_row_limit.yml) |
-| **Complete Arbitrary-Support Criterion for Pure-Component Ancillas & Gaussian-Radius Limits** | [`BinaryReturn`](C_CatalysisAndAncilla/C2_CriticalCatalysisAndRestrictions/BinaryReturn) | 476 | `cd C_CatalysisAndAncilla/C2_CriticalCatalysisAndRestrictions/BinaryReturn && lake exe cache get && lake build` | [![CI C.2 · BinaryReturn](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_37_C2_binary_return.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_37_C2_binary_return.yml) |
-| **General Finite-Row Noncommutative Optimal Conversion Rate $R(X,Y)=R_{\mathrm{f}}(X,Y)=\inf_b\sup_t\mathrm{arcInf}(X_t,Y_b)$ & Strict-Regime Equal-Copy / Cyclic Catalysis (FFHT 2024 Quantum Generalization)** | [`NoncommutingTargetRates`](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/NoncommutingTargetRates) *(+ 19 `E.1` packages & `BinaryRatesClean`)* | 840 *(new `E.1`)* | [Build and verification steps for all 20 E.1 packages](.github/workflows/ci_38_E1_noncommuting_target_rates.yml) | [![CI E.1 · NoncommutingTargetRates](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_38_E1_noncommuting_target_rates.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_38_E1_noncommuting_target_rates.yml) |
-| **Fixed Singular Anchor Coherent Obstruction, Arbitrary High-Rate $k\ge 2$ Three-Row Separation & 5D Strict Catalytic Gain** | [`AnchorCoherenceObstruction`](E_FiniteRowGeneralization/E3_CatalyticSeparations/AnchorCoherenceObstruction), [`CatalyticSeparations`](E_FiniteRowGeneralization/E3_CatalyticSeparations/CatalyticSeparations), [`FiveLabelGain`](E_FiniteRowGeneralization/E3_CatalyticSeparations/FiveLabelGain) | 51 *(new `E.3`)* | [Build and verification steps for all three E.3 packages](.github/workflows/ci_40_E3_catalytic_separations.yml) | [![CI E.3 · CatalyticSeparations](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_40_E3_catalytic_separations.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_40_E3_catalytic_separations.yml) |
-| **Finite-Row Catalytic Rate Equality $R_{\mathrm{cat}}=R$ & Critical Feasible Block Structure (Finite Generation, Periodicity, Uniform Cover)** | [`CatalyticStructure`](E_FiniteRowGeneralization/E4_CatalyticStructure/CatalyticStructure), [`CriticalBlockStructure`](E_FiniteRowGeneralization/E4_CatalyticStructure/CriticalBlockStructure) | 31 *(12 + 19)* | [Build and verification steps for both E.4 packages](.github/workflows/ci_41_E4_catalytic_and_critical_blocks.yml) | [![CI E.4 · CatalyticStructure & CriticalBlockStructure](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_41_E4_catalytic_and_critical_blocks.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_41_E4_catalytic_and_critical_blocks.yml) |
-| **8D Arithmetic Critical Obstruction at $R=1$ (No Dimension Cap, Boolean/Baire/Certificate/Precision Obstructions)** | [`ArithmeticCriticalObstruction`](E_FiniteRowGeneralization/E5_ArithmeticCriticalObstruction/ArithmeticCriticalObstruction) | 87 | [Build and verification steps for E.5](.github/workflows/ci_42_E5_arithmetic_critical_obstruction.yml) | [![CI E.5 · ArithmeticCriticalObstruction](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_42_E5_arithmetic_critical_obstruction.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_42_E5_arithmetic_critical_obstruction.yml) |
-| **Fixed-Catalyst All-Length Law, Linear $2a-1$ Preparation, Sylvester Finite Cover, Reversible Memory Bridge & Pure-State Phase Separation** | [`FixedCatalystBridge`](E_FiniteRowGeneralization/E6_FixedCatalystBridge/FixedCatalystBridge), [`LinearPreparation`](E_FiniteRowGeneralization/E6_FixedCatalystBridge/LinearPreparation) *(+ internal bridge [`JointWindowBridge`](E_FiniteRowGeneralization/E6_FixedCatalystBridge/JointWindowBridge))* | 72 *(56 + 16; +325 bridge)* | [Build and verification steps for E.6 packages](.github/workflows/ci_43_E6_fixed_catalyst_and_linear_prep.yml) | [![CI E.6 · FixedCatalystBridge & LinearPreparation](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_43_E6_fixed_catalyst_and_linear_prep.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_43_E6_fixed_catalyst_and_linear_prep.yml) |
-| **Exact Characterization & Convexity of Multiple-Copy Majorization Sets $M_d(y)$** | [`power-majorization-lean4`](https://github.com/Changjian-Zeng/power-majorization-lean4) *(companion repo)* | 46 | `git clone https://github.com/Changjian-Zeng/power-majorization-lean4 && cd power-majorization-lean4 && lake exe cache get && lake build` | [![Lean 4 CI](https://github.com/Changjian-Zeng/power-majorization-lean4/actions/workflows/lean_ci.yml/badge.svg)](https://github.com/Changjian-Zeng/power-majorization-lean4/actions/workflows/lean_ci.yml) |
+- $R$ is the ordinary asymptotic rate. For $R_{\mathrm{cat}}$, the catalyst states $K_i$ share a common support. For $R_{\mathrm{prep}}$, a channel can prepare $K_i$ from some fixed number of copies of $X_i$.
+- $R_{\mathrm f}$ allows a [nearby target chosen before taking the rate](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/InteriorConversion/NeighborhoodRate.lean#L14). The equality holds on the full extended range $[0,+\infty]$.
+- Choose any full-rank reference states $\tau,\sigma$ on the two spaces. The [mixtures](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/InteriorConversion/InteriorTarget.lean#L13) have rows $tX_i+(1-t)\tau$ and $bY_i+(1-b)\sigma$. The [arc infimum](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/ArcConversion/ArcRatios.lean#L44) takes the infimum of source-to-target ratios over probes with positive target value.
 
----
+[**Lean theorem** `FixedCatalystBridge.three_class_rates`](E_FiniteRowGeneralization/E6_FixedCatalystBridge/FixedCatalystBridge/FcbZRates.lean#L33) · [Ordinary rate](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/NoncommutingTargetRates/NxRate.lean#L12) · [Common-support rate](E_FiniteRowGeneralization/E4_CatalyticStructure/CatalyticStructure/CatRates.lean#L229)
 
-## Six-Domain Theory Architecture
+## Critical blocks
 
-- **`F_Foundations/`**: Common CPTP channel conversion, joint Gram matrices, Kraus-rank quantum memory equivalence, tensor concatenation and independent catalytic return, finite-block vs asymptotic rate interfaces, and bidirectional PTP vs CPTP separation.
-- **`A_NoncommutativeComparison/`**:
-  - `A.0`: Finite-row positive conversion criteria, maximal non-orthogonal label-list reductions, and the complete explicit four-family optimal conversion rate formula for arbitrary finite classical / diagonal experiments (`RowLimit`).
-  - `A.1`: Directed circle Schur-complement monotones, 3D transpose obstructions, refutations of Galke Conj. 22 and Lipka-Bartosik Conj. 2/10, and the unconditional positive $d \le 3$ sandwiched Rényi PTP sufficiency theorem.
-  - `A.2` & `A.3`: Boundary power kernels, $\mathrm{GL}_2$ Schur–Weyl duality, exact erasure readout obstructions, and the complete unified theory of general binary exact conversion rates, single-copy pre-perturbation weak comparison, compact-cone regular Borel barycenter representations, and complete identification of all direct-sum additive monotone divergences across all seven finite domains (`BinaryRatesClean`, `DivergenceBarycenter`, `QuantumDivergenceIdentification`).
-  - `A.4`: Analytic joint-path identification, coprime rational conversion rates with physical support-rank bounds, and three-way equivalence between ordinary / fixed-catalyst / varying-catalyst asymptotic reversibility and bounded integer-block exact interconversion.
-- **`B_HypothesisTestingAndExponents/`**:
-  - `B.1`: Finite-block spectral-overlap sandwiches, Legendre–Fenchel zero-intersection duality, composite testing criteria, and Šilov-boundary geometric direct exponents.
-  - `B.2`: Dual CPTP error-exponent spectral kernels, unconditional asymptotic additivity of multi-state discrimination with mixed commuting and non-commuting edges, and common-simulation error sandwiching.
-  - `B.3`: Simultaneous strictness refutation of both published FMVW bounds (`arXiv:2503.13379` Eqs. X.168 & X.169) on a single 2D Pauli qubit family, together with general semidefinite (arbitrary rank and support) necessary and sufficient equality criteria for both X.168 and X.169 (`DirectEquality`).
-- **`C_CatalysisAndAncilla/`**:
-  - `C.1`: Heisenberg fixed-point commutant, minimal central decomposition, and fixed-catalyst Petz rate formulas.
-  - `C.2`: Pure quantum catalytic activation, submonoid length spectra, all-$k \ge 1$ fixed-vs-varying ancilla separation ($n - k$ vs $n - 1$) with $\sqrt{n}$ spectral-shift lower bounds, exact Gaussian-radius limits for all $1 \le d < k$, and the complete arbitrary-support criterion for pure-component non-orthogonal ancillas (`BinaryReturn`).
-  - `C.3`: Exact realization of the multi-hypothesis catalytic synergy ladder $(1, 3, 24, \infty)$.
-  - `C.4`: Physical six-hypothesis task reduction and effective rational encoding for undecidability of universal catalytic comparison.
-- **`D_QuantumMemoryAndRetention/`**:
-  - `D.1`: Coherent vs block-diagonal memory separation, minimal sufficient algebra lossless dimension formulas, and exact $n + 1$ memory dimension for non-commuting full-rank qubits.
-  - `D.2`: Unconditional single-pulse path equality $\iff$ unassisted bidirectional exact integer-block reversibility.
-  - `D.3`: General faithful Lie-adjoint memory exponent matching two-sided bounds $c \max(1, m / (n - m + 1)^3)^e \le \mathrm{cost} \le C (m + 1)^e$ with $e = \frac{1}{2} \max_{Z \in \mathfrak{g}} \mathrm{rank}_{\mathbb{R}}(\mathrm{ad}_Z|\mathfrak{g})$ under arbitrary finite-dimensional exact-return catalysis, and two-state realization of the maximal exponent $d(d-1)/2$.
-  - `D.4`: Post-selected classical tasks vs exact quantum state delivery separation, 4D private-flag $c n \le K \le n$ single-copy-loss memory law under arbitrary varying quantum catalysis, and critical-precision $\Theta(n^{1/3})$ cube-root loss (rank-$\le 2$ Kraus construction) together with $\Theta(1 + n/d^3)$ matching bounds for $d \ge n^{1/5}$.
-- **`E_FiniteRowGeneralization/`**:
-  - `E.1`: Optimal rates and strict-regime conversions for finite-row noncommutative quantum experiments without commutativity, equal-support, or positivity restrictions — explicit two-family circular-arc infimum for common-support experiments (`ArcConversion`), arbitrary-support free pre-perturbation rate across all of $[0,+\infty]$ (`InteriorArcs`, `LayerRepair`), commuting-support block-diagonal targets (`CentralTargetRates`), and the unconditional general noncommuting unequal-support theorem $R(X,Y)=R_{\mathrm{f}}(X,Y)=\inf_b\sup_t\mathrm{arcInf}(X_t,Y_b)$ with strict-regime equal-copy and source-preparable cyclic catalysis (`NoncommutingTargetRates`).
-  - `E.2`: Singular anchor support separation, outer-comparison equivalence, and explicit three-row counterexamples when a fixed singular target anchor does not dominate the remaining target supports (`RowSupport`, `OuterComparison`, `AnchorInterface`).
-  - `E.3`: Whitened maximal-invariant-support necessity for fixed singular anchors with $\delta < 1/32$ coherent neighborhood obstruction (`AnchorCoherenceObstruction`), arbitrary integer high-rate $k \ge 2$ three-row separation between ordinary/free rate and single-copy common-support catalysis (`CatalyticSeparations`), and explicit 11-row 5D faithful diagonal strict catalytic gain (`FiveLabelGain`).
-  - `E.4`: Finite-row common-support catalytic rate equality $R_{\mathrm{cat}}(X,Y) = R(X,Y)$, fixed-anchor kernel completeness, and pure-inside reduction (`CatalyticStructure`), together with the critical feasible-block structure theorem equating critical attainment, finite generation of the block submonoid, eventual tail periodicity, zero auxiliary cost, and uniform fixed-catalyst cover (`CriticalBlockStructure`).
-  - `E.5`: Explicit 8D arithmetic critical obstruction at $R = 1$ with exact residue classification, dense large-dimension witnesses with no universal dimension cap, and obstructions against finite Boolean formulas, Baire-category tests, finite matrix certificates, and finite-precision decision rules (`ArithmeticCriticalObstruction`).
-  - `E.6`: Unified fixed-catalyst all-length conversion law (forward and reversible bidirectional), Sylvester finite-cover bound for restricted catalyst classes, reversible fixed-catalyst and quantum-memory bridge, pure-state critical dichotomy and three-phase separation (`FixedCatalystBridge`), linear $(2a-1)$-copy preparation, minimum-shift bounds, root/tensor-root equivalences, compressed catalyst dimension bounds (`LinearPreparation`), and the collision-free compatibility bridge (`JointWindowBridge`).
+**If $R>1$**, exact $n$-to-$n$ conversion works for every sufficiently large $n$. A single-copy conversion also works with a source-preparable catalyst. [Strict conversion theorem](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/NoncommutingTargetRates/NxRate.lean#L20)
 
----
+**If $0<R<\infty$**, consider each of the three block classes separately. The following conditions are equivalent within that class.
 
-## Complete Package Index (Complete Release: 71 Lean 4 Packages, 43 CI Pipelines, 11234 Modules)
+1. A feasible block $(n,m)$ with $n>0$ attains $m/n=R$.
+2. The additive monoid of feasible blocks is finitely generated.
+3. The rate is rational and the maximal output sizes satisfy the [period law](E_FiniteRowGeneralization/E4_CatalyticStructure/CriticalBlockStructure/CbsPeriodBasic.lean#L16). In particular, if $R=p/q$ in lowest terms and $f(n)$ is the largest feasible output, the deficit $pn-qf(n)$ is eventually periodic.
 
-*(Note: Tag `papers-2-3-release` pins the 39-package, 37-CI snapshot covering domains `F`, `A`–`D`.)*
+[**Lean theorem** `FixedCatalystBridge.three_class_critical`](E_FiniteRowGeneralization/E6_FixedCatalystBridge/FixedCatalystBridge/FcbZCritical.lean#L11)
 
-| Node | Package | Modules | Verified Mathematical Scope | Lean 4 CI |
-| :---: | :--- | :---: | :--- | :---: |
-| `F` | [`QuantumCommonRates`](F_Foundations/QuantumCommonRates) | 58 | Core CPTP conversion, joint Gram matrices, Kraus-rank memory equivalence, finite-block and asymptotic rate interfaces | [![CI F · QuantumCommonRates](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_01_F_quantum_common_rates.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_01_F_quantum_common_rates.yml) |
-| `F` | [`OrderRates`](F_Foundations/OrderRates) | 139 | Unified cross-module rate interfaces, word-rate alignment, and bidirectional PTP vs CPTP separation | [![CI F · OrderRates](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_02_F_order_rates.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_02_F_order_rates.yml) |
+If the common-support catalytic rate is attained, [one fixed family of catalysts](E_FiniteRowGeneralization/E4_CatalyticStructure/CriticalBlockStructure/CbsBound.lean#L33) realizes all feasible blocks in that class. Separately, [zero auxiliary cost](E_FiniteRowGeneralization/E4_CatalyticStructure/CriticalBlockStructure/CriticalBlockStructure.lean#L15) is equivalent to ordinary feasibility for each individual block.
+
+## Examples
+
+| Question | Result |
+| --- | --- |
+| What does $R=1$ decide? | Consider [two rows in dimension eight](E_FiniteRowGeneralization/E5_ArithmeticCriticalObstruction/ArithmeticCriticalObstruction/AcoMain.lean#L84) with [constant rate one](E_FiniteRowGeneralization/E5_ArithmeticCriticalObstruction/ArithmeticCriticalObstruction/AcoMain.lean#L110). For $u>1$, $v>0$ and $\log v/\log u\in[1/3,2/3]$, a positive equal-copy block exists exactly when $\log v/\log u$ is rational. The same test decides eventual equal-copy conversion and single-copy common-support catalysis in this family. |
+| Can a high rate guarantee single-copy common-support catalysis? | For [each integer $k\ge 2$](E_FiniteRowGeneralization/E3_CatalyticSeparations/CatalyticSeparations/CatalyticSeparations.lean#L25), two three-row examples have rate $k$ and matching individual target spectra and supports. Only one admits this conversion. |
+| What does one ordinary block give us? | If an ordinary block $(a,b)$ is feasible with $a,b>0$, [one explicit catalyst family](E_FiniteRowGeneralization/E6_FixedCatalystBridge/FixedCatalystBridge/FcbLExplicit.lean#L69) works for every $(n,m)$ satisfying $am\le bn$. It can be prepared from $2a-1$ source copies. |
+
+## Verify a theorem
+
+Keep the full checkout because packages use relative paths. With [elan](https://github.com/leanprover/elan) installed, start at the repository root. To check the two main declarations, use the following commands.
+
+```bash
+cd E_FiniteRowGeneralization/E6_FixedCatalystBridge/FixedCatalystBridge
+lake exe cache get
+lake build FixedCatalystBridge
+lake env lean --stdin <<'LEAN'
+import FixedCatalystBridge
+#print axioms FixedCatalystBridge.three_class_rates
+#print axioms FixedCatalystBridge.three_class_critical
+LEAN
+```
+
+The project pins Lean 4.36.0 and [Mathlib `fc4f59e`](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). The first build also compiles the required project dependencies. On machines with limited memory, set `LEAN_NUM_THREADS=1` or `2`. The [E.6 workflow](.github/workflows/ci_43_E6_fixed_catalyst_and_linear_prep.yml) includes both declarations in its axiom checks.
+
+<details>
+<summary>Verification by result, with package paths and commands</summary>
+
+Start each example at the repository root. Entries for Domain E link to the full build and verification steps.
+
+**Refutations of Lipka-Bartosik et al. Conj. 2/10 (`PRX Quantum` 2024) & Galke–van Luijk–Wilming Conj. 22 (`IEEE TIT` 2024)**
+
+[`QuantumDichotomyCounterexamples`](A_NoncommutativeComparison/A1_CircleOperatorAndGeomMean/QuantumDichotomyCounterexamples)
+
+```bash
+cd A_NoncommutativeComparison/A1_CircleOperatorAndGeomMean/QuantumDichotomyCounterexamples
+lake exe cache get
+lake build
+```
+
+**PTP sufficiency for equal supports and sandwiched Rényi equality in dimension $d\le 3$**
+
+[`SpectralPairsBridge`](A_NoncommutativeComparison/A1_CircleOperatorAndGeomMean/SpectralPairsBridge)
+
+```bash
+cd A_NoncommutativeComparison/A1_CircleOperatorAndGeomMean/SpectralPairsBridge
+lake exe cache get
+lake build
+```
+
+**Simultaneous Double Strictness of FMVW Bounds (`arXiv:2503.13379` Eqs. X.168 & X.169)**
+
+[`QuantumCriticalFMVW`](B_HypothesisTestingAndExponents/B3_FMVWStrictness/QuantumCriticalFMVW)
+
+```bash
+cd B_HypothesisTestingAndExponents/B3_FMVWStrictness/QuantumCriticalFMVW
+lake exe cache get
+lake build
+```
+
+**General Semidefinite Equality Criteria for FMVW Direct (X.168) & Strong-Converse (X.169) Bounds**
+
+[`DirectEquality`](B_HypothesisTestingAndExponents/B3_FMVWStrictness/DirectEquality)
+
+```bash
+cd B_HypothesisTestingAndExponents/B3_FMVWStrictness/DirectEquality
+lake exe cache get
+lake build
+```
+
+**Multi-State Discrimination Additivity & Common Simulation Sandwich**
+
+[`MixedDecision`](B_HypothesisTestingAndExponents/B2_JointErrorExponents/MixedDecision)
+
+```bash
+cd B_HypothesisTestingAndExponents/B2_JointErrorExponents/MixedDecision
+lake exe cache get
+lake build
+```
+
+**Multi-Hypothesis Catalytic Synergy Ladder $(1, 3, 24, \infty)$**
+
+[`SharpFamilies`](C_CatalysisAndAncilla/C3_MultiHypothesisSynergyLadder/SharpFamilies)
+
+```bash
+cd C_CatalysisAndAncilla/C3_MultiHypothesisSynergyLadder/SharpFamilies
+lake exe cache get
+lake build
+```
+
+**Universal Catalytic Undecidability Physical Reduction ($h = 6$)**
+
+[`RationalComparison`](C_CatalysisAndAncilla/C4_UniversalCatalysisUndecidability/RationalComparison)
+
+```bash
+cd C_CatalysisAndAncilla/C4_UniversalCatalysisUndecidability/RationalComparison
+lake exe cache get
+lake build
+```
+
+**Bounded-Block Reversibility & General Faithful Lie-Adjoint Memory Exponent**
+
+[`JointWindow`](A_NoncommutativeComparison/A4_ReversibilityAndBoundedBlocks/JointWindow)
+
+```bash
+cd A_NoncommutativeComparison/A4_ReversibilityAndBoundedBlocks/JointWindow
+lake exe cache get
+lake build
+```
+
+**Two-State Maximal Lie-Orbit Memory Exponent $d(d-1)/2$**
+
+[`OrbitExtremum`](D_QuantumMemoryAndRetention/D3_LieOrbitAndDimensionGrowth/OrbitExtremum)
+
+```bash
+cd D_QuantumMemoryAndRetention/D3_LieOrbitAndDimensionGrowth/OrbitExtremum
+lake exe cache get
+lake build
+```
+
+**Critical-Precision $\Theta(n^{1/3})$ Cube-Root Loss & Rank-$\le 2$ Construction**
+
+[`SpinPair`](D_QuantumMemoryAndRetention/D4_FiniteBlockMemoryCost/SpinPair)
+
+```bash
+cd D_QuantumMemoryAndRetention/D4_FiniteBlockMemoryCost/SpinPair
+lake exe cache get
+lake build
+```
+
+**Binary conversion rates, barycenter representation and divergence identification (Verhagen 2026)**
+
+[`QuantumDivergenceIdentification`](A_NoncommutativeComparison/A3_BinaryExactConversionRates/QuantumDivergenceIdentification) *(+ [`BinaryRatesClean`](A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean) & [`DivergenceBarycenter`](A_NoncommutativeComparison/A3_BinaryExactConversionRates/DivergenceBarycenter))*
+
+```bash
+cd A_NoncommutativeComparison/A3_BinaryExactConversionRates/QuantumDivergenceIdentification
+lake exe cache get
+lake build
+```
+
+**Explicit Four-Family Optimal Conversion Rate for Arbitrary Finite Classical Experiments**
+
+[`RowLimit`](A_NoncommutativeComparison/A0_FiniteRowSupport/RowLimit)
+
+```bash
+cd A_NoncommutativeComparison/A0_FiniteRowSupport/RowLimit
+lake exe cache get
+lake build
+```
+
+**Complete Arbitrary-Support Criterion for Pure-Component Ancillas & Gaussian-Radius Limits**
+
+[`BinaryReturn`](C_CatalysisAndAncilla/C2_CriticalCatalysisAndRestrictions/BinaryReturn)
+
+```bash
+cd C_CatalysisAndAncilla/C2_CriticalCatalysisAndRestrictions/BinaryReturn
+lake exe cache get
+lake build
+```
+
+**Finite-row optimal conversion rates and strict-regime catalysis (FFHT quantum generalization)**
+
+[`NoncommutingTargetRates`](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/NoncommutingTargetRates) *(+ 19 `E.1` packages & `BinaryRatesClean`)*
+
+[Build and verification steps for all 20 E.1 packages](.github/workflows/ci_38_E1_noncommuting_target_rates.yml)
+
+**Fixed Singular Anchor Coherent Obstruction, Arbitrary High-Rate $k\ge 2$ Three-Row Separation & 5D Strict Catalytic Gain**
+
+[`AnchorCoherenceObstruction`](E_FiniteRowGeneralization/E3_CatalyticSeparations/AnchorCoherenceObstruction), [`CatalyticSeparations`](E_FiniteRowGeneralization/E3_CatalyticSeparations/CatalyticSeparations), [`FiveLabelGain`](E_FiniteRowGeneralization/E3_CatalyticSeparations/FiveLabelGain)
+
+[Build and verification steps for all three E.3 packages](.github/workflows/ci_40_E3_catalytic_separations.yml)
+
+**Finite-Row Catalytic Rate Equality $R_{\mathrm{cat}}=R$ & Critical Blocks and Conditional Uniform Cover**
+
+[`CatalyticStructure`](E_FiniteRowGeneralization/E4_CatalyticStructure/CatalyticStructure), [`CriticalBlockStructure`](E_FiniteRowGeneralization/E4_CatalyticStructure/CriticalBlockStructure)
+
+[Build and verification steps for both E.4 packages](.github/workflows/ci_41_E4_catalytic_and_critical_blocks.yml)
+
+**Arithmetic obstruction at $R=1$ and unbounded witness sizes in dimension eight**
+
+[`ArithmeticCriticalObstruction`](E_FiniteRowGeneralization/E5_ArithmeticCriticalObstruction/ArithmeticCriticalObstruction)
+
+[Build and verification steps for E.5](.github/workflows/ci_42_E5_arithmetic_critical_obstruction.yml)
+
+**Fixed catalysts, all-length conversion, linear preparation, memory and pure-state examples**
+
+[`FixedCatalystBridge`](E_FiniteRowGeneralization/E6_FixedCatalystBridge/FixedCatalystBridge), [`LinearPreparation`](E_FiniteRowGeneralization/E6_FixedCatalystBridge/LinearPreparation) *(+ internal bridge [`JointWindowBridge`](E_FiniteRowGeneralization/E6_FixedCatalystBridge/JointWindowBridge))*
+
+[Build and verification steps for E.6 packages](.github/workflows/ci_43_E6_fixed_catalyst_and_linear_prep.yml)
+
+**Exact Characterization & Convexity of Multiple-Copy Majorization Sets $M_d(y)$**
+
+[`power-majorization-lean4`](https://github.com/Changjian-Zeng/power-majorization-lean4) *(companion repo)*
+
+```bash
+git clone https://github.com/Changjian-Zeng/power-majorization-lean4
+cd power-majorization-lean4
+lake exe cache get
+lake build
+```
+
+</details>
+
+## Package index
+
+The six groups cover finite-row conversion (E), comparison (A), hypothesis testing (B), catalysis (C), memory (D) and foundations (F). E.1 and E.2 show group totals. Expand the list below the table for individual package links.
+
+| Part | Package | Modules | Selected results | CI |
+| --- | --- | ---: | --- | :---: |
+| `E.1` | [20 rate packages](E_FiniteRowGeneralization/E1_NoncommutingTargetRates) | 840 | Ordinary and free pre-perturbation rates for arbitrary supports, the arc formula and strict-regime exact conversion | [![CI E.1 · NoncommutingTargetRates](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_38_E1_noncommuting_target_rates.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_38_E1_noncommuting_target_rates.yml) |
+| `E.2` | [3 anchor packages](E_FiniteRowGeneralization/E2_AnchorInterface) | 66 | Support separation at a singular anchor, outer-comparison equivalence and a three-row threshold counterexample | [![CI E.2 · AnchorInterface](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_39_E2_anchor_interface.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_39_E2_anchor_interface.yml) |
+| `E.3` | [`AnchorCoherenceObstruction`](E_FiniteRowGeneralization/E3_CatalyticSeparations/AnchorCoherenceObstruction), [`CatalyticSeparations`](E_FiniteRowGeneralization/E3_CatalyticSeparations/CatalyticSeparations), [`FiveLabelGain`](E_FiniteRowGeneralization/E3_CatalyticSeparations/FiveLabelGain) | 51 | Fixed singular anchor whitened necessity & $\delta<1/32$ coherent obstruction, arbitrary integer high-rate $k\ge 2$ three-row single-copy catalysis separation, and 5D faithful diagonal strict catalytic gain | [![CI E.3 · CatalyticSeparations](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_40_E3_catalytic_separations.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_40_E3_catalytic_separations.yml) |
+| `E.4` | [`CatalyticStructure`](E_FiniteRowGeneralization/E4_CatalyticStructure/CatalyticStructure), [`CriticalBlockStructure`](E_FiniteRowGeneralization/E4_CatalyticStructure/CriticalBlockStructure) | 31 | Common-support catalytic rate, kernel order and critical attainment. The uniform catalyst follows from catalytic attainment. The zero-cost theorem concerns individual blocks. | [![CI E.4 · CatalyticStructure & CriticalBlockStructure](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_41_E4_catalytic_and_critical_blocks.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_41_E4_catalytic_and_critical_blocks.yml) |
+| `E.5` | [`ArithmeticCriticalObstruction`](E_FiniteRowGeneralization/E5_ArithmeticCriticalObstruction/ArithmeticCriticalObstruction) | 87 | An arithmetic criterion at $R=1$, unbounded witness sizes and limits on specified classes of decision tests | [![CI E.5 · ArithmeticCriticalObstruction](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_42_E5_arithmetic_critical_obstruction.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_42_E5_arithmetic_critical_obstruction.yml) |
+| `E.6` | [`FixedCatalystBridge`](E_FiniteRowGeneralization/E6_FixedCatalystBridge/FixedCatalystBridge), [`LinearPreparation`](E_FiniteRowGeneralization/E6_FixedCatalystBridge/LinearPreparation) *([`JointWindowBridge`](E_FiniteRowGeneralization/E6_FixedCatalystBridge/JointWindowBridge) bridge)* | 397 | The three block classes, fixed catalysts for all lengths, linear preparation, reversibility and memory, and pure-state phase separation | [![CI E.6 · FixedCatalystBridge & LinearPreparation](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_43_E6_fixed_catalyst_and_linear_prep.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_43_E6_fixed_catalyst_and_linear_prep.yml) |
+
+<details>
+<summary>Individual E.1 and E.2 package links and module counts</summary>
+
+| Part | Package | Modules |
+| --- | --- | ---: |
+| E.1 | [`ArcComparison`](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/ArcComparison) | 21 |
+| E.1 | [`ArcConversion`](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/ArcConversion) | 42 |
+| E.1 | [`CentralTargetRates`](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/CentralTargetRates) | 76 |
+| E.1 | [`ChebyshevSelector`](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/ChebyshevSelector) | 40 |
+| E.1 | [`DirectionalCalibration`](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/DirectionalCalibration) | 23 |
+| E.1 | [`InteriorArcs`](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/InteriorArcs) | 8 |
+| E.1 | [`InteriorConversion`](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/InteriorConversion) | 20 |
+| E.1 | [`JointFamilies`](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/JointFamilies) | 21 |
+| E.1 | [`LayerRepair`](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/LayerRepair) | 28 |
+| E.1 | [`LocalPolynomialInterpolation`](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/LocalPolynomialInterpolation) | 76 |
+| E.1 | [`NoncommutingTargetRates`](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/NoncommutingTargetRates) | 277 |
+| E.1 | [`NonorthogonalBalancing`](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/NonorthogonalBalancing) | 49 |
+| E.1 | [`OrbitConversion`](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/OrbitConversion) | 19 |
+| E.1 | [`OrderedExtension`](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/OrderedExtension) | 36 |
+| E.1 | [`RowLists`](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/RowLists) | 3 |
+| E.1 | [`StableComparison`](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/StableComparison) | 34 |
+| E.1 | [`StateMixtures`](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/StateMixtures) | 11 |
+| E.1 | [`SupportCompletion`](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/SupportCompletion) | 27 |
+| E.1 | [`SupportReturn`](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/SupportReturn) | 13 |
+| E.1 | [`SymmetricCondition`](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/SymmetricCondition) | 16 |
+| E.2 | [`AnchorInterface`](E_FiniteRowGeneralization/E2_AnchorInterface/AnchorInterface) | 4 |
+| E.2 | [`OuterComparison`](E_FiniteRowGeneralization/E2_AnchorInterface/OuterComparison) | 49 |
+| E.2 | [`RowSupport`](E_FiniteRowGeneralization/E2_AnchorInterface/RowSupport) | 13 |
+
+</details>
+
+<details>
+<summary>A · Noncommutative comparison and reversibility</summary>
+
+| Part | Package | Modules | Selected results | CI |
+| --- | --- | ---: | --- | :---: |
 | `A.0` | [`SupportCriterion`](A_NoncommutativeComparison/A0_FiniteRowSupport/SupportCriterion) | 81 | Finite-row positive conversion rate criterion and non-orthogonal support intersection | [![CI A.0 · SupportCriterion](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_03_A0_support_criterion.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_03_A0_support_criterion.yml) |
 | `A.0` | [`RowLists`](A_NoncommutativeComparison/A0_FiniteRowSupport/RowLists) | 67 | Decomposition of arbitrary finite normalized quantum row families into maximal non-orthogonal label lists | [![CI A.0 · RowLists](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_04_A0_row_lists.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_04_A0_row_lists.yml) |
 | `A.0` | [`RowLimit`](A_NoncommutativeComparison/A0_FiniteRowSupport/RowLimit) | 191 | Complete explicit four-family optimal conversion rate (upper-set masks, reverse higher-order, peaks, weighted relative entropy) for arbitrary finite classical and diagonal experiments | [![CI A.0 · RowLimit](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_35_A0_row_limit.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_35_A0_row_limit.yml) |
 | `A.1` | [`QuantumDichotomyCounterexamples`](A_NoncommutativeComparison/A1_CircleOperatorAndGeomMean/QuantumDichotomyCounterexamples) | 42 | Explicit refutations of Galke–van Luijk–Wilming Conjecture 22 (9D) and Lipka-Bartosik et al. Conjecture 2/10 (4D-to-2D) | [![CI A.1 · DichotomyCounterexamples](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_05_A1_dichotomy_counterexamples.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_05_A1_dichotomy_counterexamples.yml) |
 | `A.1` | [`QuantumUnified`](A_NoncommutativeComparison/A1_CircleOperatorAndGeomMean/QuantumUnified) | 13 | Directed circle Schur-complement monotone, 3D transpose obstruction, coherence interior jump, and h=2 vs h=3 catalysis transition | [![CI A.1 · QuantumUnified](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_06_A1_quantum_unified.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_06_A1_quantum_unified.yml) |
 | `A.1` | [`PositiveMaps`](A_NoncommutativeComparison/A1_CircleOperatorAndGeomMean/PositiveMaps) | 15 | Unified PTP vs CPTP exact and asymptotic characterization and bidirectional transpose separation | [![CI A.1 · PositiveMaps](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_07_A1_positive_maps.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_07_A1_positive_maps.yml) |
-| `A.1` | [`SpectralPairsBridge`](A_NoncommutativeComparison/A1_CircleOperatorAndGeomMean/SpectralPairsBridge) | 70 | Unconditional positive resolution for d ≤ 3: equal-support sandwiched Rényi equality on an open interval implies bidirectional PTP convertibility | [![CI A.1 · SpectralPairsBridge](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_08_A1_spectral_pairs_bridge.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_08_A1_spectral_pairs_bridge.yml) |
+| `A.1` | [`SpectralPairsBridge`](A_NoncommutativeComparison/A1_CircleOperatorAndGeomMean/SpectralPairsBridge) | 70 | For equal supports in dimension $d\le 3$, equality of sandwiched Rényi divergences on an open interval implies bidirectional PTP conversion | [![CI A.1 · SpectralPairsBridge](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_08_A1_spectral_pairs_bridge.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_08_A1_spectral_pairs_bridge.yml) |
 | `A.2` | [`PureBoundaryPower`](A_NoncommutativeComparison/A2_CompleteMonotonesAndSupport/PureBoundaryPower) | 6 | Boundary power kernel monotonicity and sandwich bounds for singular-support comparisons | [![CI A.2 · PureBoundaryPower](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_09_A2_pure_boundary_power.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_09_A2_pure_boundary_power.yml) |
 | `A.2` | [`SchurWeylBlock`](A_NoncommutativeComparison/A2_CompleteMonotonesAndSupport/SchurWeylBlock) | 7 | GL(2) Schur–Weyl Sym² ⊕ Λ² block decomposition and positive-definite duality | [![CI A.2 · SchurWeylBlock](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_10_A2_schur_weyl_block.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_10_A2_schur_weyl_block.yml) |
 | `A.3` | [`QuantumErasure`](A_NoncommutativeComparison/A3_BinaryExactConversionRates/QuantumErasure) | 22 | Exact erasure readout rates and fidelity-based conversion obstructions | [![CI A.3 · QuantumErasure](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_11_A3_quantum_erasure.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_11_A3_quantum_erasure.yml) |
 | `A.2 / A.3` | [`BinaryRatesClean`](A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean) | 2781 | Unified general binary exact conversion rates, chart/table criteria, all-divergence formulas, and single-copy pre-perturbation weak comparison across all support regimes | [![CI A.2/A.3 · BinaryRates & DivergenceId](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_36_A2_A3_binary_rates_clean.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_36_A2_A3_binary_rates_clean.yml) |
 | `A.3` | [`DivergenceBarycenter`](A_NoncommutativeComparison/A3_BinaryExactConversionRates/DivergenceBarycenter) | 12 | Abstract compact-cone regular Borel probability barycenter representation and third-derivative variance-vanishing criterion for direct-sum additive monotones | [![CI A.2/A.3 · BinaryRates & DivergenceId](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_36_A2_A3_binary_rates_clean.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_36_A2_A3_binary_rates_clean.yml) |
-| `A.3` | [`QuantumDivergenceIdentification`](A_NoncommutativeComparison/A3_BinaryExactConversionRates/QuantumDivergenceIdentification) | 48 | End-to-end Verhagen (2026) resolution: seven-domain classification/realization, five-domain explicit physical barycenter representation, and complete identification of all direct-sum additive monotone quantum divergences (`complete_identification`) | [![CI A.2/A.3 · BinaryRates & DivergenceId](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_36_A2_A3_binary_rates_clean.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_36_A2_A3_binary_rates_clean.yml) |
+| `A.3` | [`QuantumDivergenceIdentification`](A_NoncommutativeComparison/A3_BinaryExactConversionRates/QuantumDivergenceIdentification) | 48 | Seven-domain classification and realization, five-domain physical barycenter representation and identification of direct-sum additive monotone quantum divergences (`complete_identification`) | [![CI A.2/A.3 · BinaryRates & DivergenceId](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_36_A2_A3_binary_rates_clean.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_36_A2_A3_binary_rates_clean.yml) |
 | `A.4` | [`QuantumReversibility`](A_NoncommutativeComparison/A4_ReversibilityAndBoundedBlocks/QuantumReversibility) | 8 | Block interconversion rate lock and global monotone round-trip rigidity | [![CI A.4 · QuantumReversibility](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_12_A4_quantum_reversibility.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_12_A4_quantum_reversibility.yml) |
-| `A.4 / D.3` | [`JointWindow`](A_NoncommutativeComparison/A4_ReversibilityAndBoundedBlocks/JointWindow) | 312 | Unconditional joint-path identification, coprime rational rates with rank bounds, asymptotic reversibility ⇔ bounded integer-block interconversion, and general faithful Lie-adjoint memory exponent bounds | [![CI A.4/D.3 · JointWindow](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_13_A4_D3_joint_window.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_13_A4_D3_joint_window.yml) |
+| `A.4 / D.3` | [`JointWindow`](A_NoncommutativeComparison/A4_ReversibilityAndBoundedBlocks/JointWindow) | 312 | Joint-path identification, coprime rational rates with rank bounds, asymptotic reversibility ⇔ bounded integer-block interconversion, and general faithful Lie-adjoint memory exponent bounds | [![CI A.4/D.3 · JointWindow](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_13_A4_D3_joint_window.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_13_A4_D3_joint_window.yml) |
+
+</details>
+
+<details>
+<summary>B · Hypothesis testing and error exponents</summary>
+
+| Part | Package | Modules | Selected results | CI |
+| --- | --- | ---: | --- | :---: |
 | `B.1` | [`ZeroInterDuality`](B_HypothesisTestingAndExponents/B1_SpectralOverlapAndDiscrimination/ZeroInterDuality) | 8 | Finite-block spectral overlap sandwiches and Legendre–Fenchel zero-intersection duality | [![CI B.1 · ZeroInterDuality](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_14_B1_zero_inter_duality.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_14_B1_zero_inter_duality.yml) |
 | `B.1` | [`SpectralTests`](B_HypothesisTestingAndExponents/B1_SpectralOverlapAndDiscrimination/SpectralTests) | 52 | Composite quantum hypothesis testing spectral-overlap criteria | [![CI B.1 · SpectralTests](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_15_B1_spectral_tests.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_15_B1_spectral_tests.yml) |
 | `B.1` | [`TestingPathsShilov`](B_HypothesisTestingAndExponents/B1_SpectralOverlapAndDiscrimination/TestingPathsShilov) | 192 | Unconditional Šilov-boundary framework and single-copy geometric direct exponent formula | [![CI B.1 · TestingPathsShilov](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_16_B1_testing_paths_shilov.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_16_B1_testing_paths_shilov.yml) |
@@ -104,6 +323,14 @@ You do **not** need to build the entire repository to verify any individual theo
 | `B.1 / B.2` | [`MixedDecision`](B_HypothesisTestingAndExponents/B2_JointErrorExponents/MixedDecision) | 126 | Asymptotic additivity of multi-state discrimination with mixed commuting/non-commuting edges and common-simulation error sandwiching | [![CI B.1/B.2 · MixedDecision](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_19_B2_mixed_decision.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_19_B2_mixed_decision.yml) |
 | `B.3` | [`QuantumCriticalFMVW`](B_HypothesisTestingAndExponents/B3_FMVWStrictness/QuantumCriticalFMVW) | 12 | Simultaneous strictness refutation of both FMVW (arXiv:2503.13379) direct (X.168) and strong-converse (X.169) bounds plus critical catalytic decoupling | [![CI B.3 · QuantumCriticalFMVW](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_20_B3_quantum_critical_fmvw.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_20_B3_quantum_critical_fmvw.yml) |
 | `B.3` | [`DirectEquality`](B_HypothesisTestingAndExponents/B3_FMVWStrictness/DirectEquality) | 469 | General semidefinite (arbitrary rank, support, and non-commutativity) necessary and sufficient equality criteria for FMVW direct (X.168) and strong-converse (X.169) bounds, subsuming the full-rank specialization | [![CI B.3 · DirectEquality](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_21_B3_direct_equality.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_21_B3_direct_equality.yml) |
+
+</details>
+
+<details>
+<summary>C · Catalysts and auxiliary systems</summary>
+
+| Part | Package | Modules | Selected results | CI |
+| --- | --- | ---: | --- | :---: |
 | `C.1` | [`CatalystCenterPetz`](C_CatalysisAndAncilla/C1_FixedCatalystCenterDecomp/CatalystCenterPetz) | 10 | Heisenberg fixed-point commutant, minimal central decomposition, and fixed-catalyst Petz rate formula | [![CI C.1 · CatalystCenterPetz](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_22_C1_catalyst_center_petz.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_22_C1_catalyst_center_petz.yml) |
 | `C.2` | [`LengthSpectraClean`](C_CatalysisAndAncilla/C2_CriticalCatalysisAndRestrictions/LengthSpectraClean) | 99 | Pure quantum catalytic activation for non-commuting qubits and submonoid length-spectrum realization | [![CI C.2 · LengthSpectraClean](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_23_C2_length_spectra.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_23_C2_length_spectra.yml) |
 | `C.2` | [`DirectionalReturn`](C_CatalysisAndAncilla/C2_CriticalCatalysisAndRestrictions/DirectionalReturn) | 303 | All-k ≥ 1 fixed-vs-varying ancilla separation (n−k vs n−1 delivery), reverse rate < 1, minimal dimension 2, and √n spectral-shift lower bounds | [![CI C.2 · DirectionalReturn](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_24_C2_directional_return.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_24_C2_directional_return.yml) |
@@ -111,6 +338,14 @@ You do **not** need to build the entire repository to verify any individual theo
 | `C.3` | [`MultiHypCatalysis`](C_CatalysisAndAncilla/C3_MultiHypothesisSynergyLadder/MultiHypCatalysis) | 6 | Spanning word algebra, exact upper bounds for h = 2, 3, 4, and h ≥ 5 winding construction | [![CI C.3 · MultiHypCatalysis](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_25_C3_multi_hyp_catalysis.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_25_C3_multi_hyp_catalysis.yml) |
 | `C.3` | [`SharpFamilies`](C_CatalysisAndAncilla/C3_MultiHypothesisSynergyLadder/SharpFamilies) | 41 | Exact physical realization of the multi-hypothesis catalytic synergy ladder (1, 3, 24, ∞) | [![CI C.3 · SharpFamilies](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_26_C3_sharp_families.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_26_C3_sharp_families.yml) |
 | `C.4` | [`RationalComparison`](C_CatalysisAndAncilla/C4_UniversalCatalysisUndecidability/RationalComparison) | 85 | Six-hypothesis physical task reduction and effective rational encoding for universal catalytic undecidability (external group-theoretic Mihailova input listed separately) | [![CI C.4 · RationalComparison](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_27_C4_rational_comparison.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_27_C4_rational_comparison.yml) |
+
+</details>
+
+<details>
+<summary>D · Quantum memory and information retention</summary>
+
+| Part | Package | Modules | Selected results | CI |
+| --- | --- | ---: | --- | :---: |
 | `D.1` | [`BlockDiagMemory`](D_QuantumMemoryAndRetention/D1_MinimalSufficientAlgebra/BlockDiagMemory) | 9 | Coherent quantum memory vs block-diagonal classical-quantum memory separation | [![CI D.1 · BlockDiagMemory](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_28_D1_block_diag_memory.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_28_D1_block_diag_memory.yml) |
 | `D.1` | [`QuantumMemoryThresholds`](D_QuantumMemoryAndRetention/D1_MinimalSufficientAlgebra/QuantumMemoryThresholds) | 228 | Minimal sufficient algebra lossless memory dimension formula and exact n+1 dimension for non-commuting full-rank qubits | [![CI D.1 · QuantumMemoryThresholds](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_29_D1_quantum_memory_thresholds.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_29_D1_quantum_memory_thresholds.yml) |
 | `D.2` | [`PulseBoundary`](D_QuantumMemoryAndRetention/D2_PathEqualityAndRecovery/PulseBoundary) | 949 | Unconditional single-pulse equality characterization: physical equality holds iff unassisted bidirectional integer-block reversibility holds | [![CI D.2 · PulseBoundary](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_30_D2_pulse_boundary.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_30_D2_pulse_boundary.yml) |
@@ -118,35 +353,30 @@ You do **not** need to build the entire repository to verify any individual theo
 | `D.4` | [`LinearReadout`](D_QuantumMemoryAndRetention/D4_FiniteBlockMemoryCost/LinearReadout) | 704 | Quantitative separation between post-selected classical tasks and exact quantum state delivery under bounded memory | [![CI D.4 · LinearReadout](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_32_D4_linear_readout.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_32_D4_linear_readout.yml) |
 | `D.4` | [`OrbitFlags`](D_QuantumMemoryAndRetention/D4_FiniteBlockMemoryCost/OrbitFlags) | 610 | Explicit 4D private-flag binary experiment proving c·n ≤ K ≤ n memory dimension when dropping 1 copy (even under arbitrary varying non-orthogonal quantum catalysis) and lossless dimension n+1 | [![CI D.4 · OrbitFlags](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_33_D4_orbit_flags.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_33_D4_orbit_flags.yml) |
 | `D.4` | [`SpinPair`](D_QuantumMemoryAndRetention/D4_FiniteBlockMemoryCost/SpinPair) | 902 | Critical-precision Θ(n^(1/3)) cube-root loss for every fixed k ≥ 2 with explicit rank-≤ 2 Kraus construction, plus matching Θ(1 + n/d³) bounds for d ≥ n^(1/5) | [![CI D.4 · SpinPair](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_34_D4_spin_pair.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_34_D4_spin_pair.yml) |
-| `E.1` | [`NoncommutingTargetRates`](E_FiniteRowGeneralization/E1_NoncommutingTargetRates/NoncommutingTargetRates) *(20 `E.1` packages)* | 840 | Complete finite-row noncommutative conversion chain (`ArcConversion`, `InteriorArcs`, `LayerRepair`, `CentralTargetRates`, `ChebyshevSelector`, `SupportCompletion`, `NonorthogonalBalancing`, `LocalPolynomialInterpolation`, `NoncommutingTargetRates`): unconditional $R(X,Y)=R_{\mathrm{f}}(X,Y)=\inf_b\sup_t\mathrm{arcInf}(X_t,Y_b)$ & strict-regime equal-copy / cyclic catalysis | [![CI E.1 · NoncommutingTargetRates](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_38_E1_noncommuting_target_rates.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_38_E1_noncommuting_target_rates.yml) |
-| `E.2` | [`AnchorInterface`](E_FiniteRowGeneralization/E2_AnchorInterface/AnchorInterface) *(+ `RowSupport`, `OuterComparison`)* | 66 | Non-dominating singular target anchor separation, outer-comparison equivalence, and explicit three-row threshold counterexample | [![CI E.2 · AnchorInterface](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_39_E2_anchor_interface.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_39_E2_anchor_interface.yml) |
-| `E.3` | [`AnchorCoherenceObstruction`](E_FiniteRowGeneralization/E3_CatalyticSeparations/AnchorCoherenceObstruction), [`CatalyticSeparations`](E_FiniteRowGeneralization/E3_CatalyticSeparations/CatalyticSeparations), [`FiveLabelGain`](E_FiniteRowGeneralization/E3_CatalyticSeparations/FiveLabelGain) | 51 | Fixed singular anchor whitened necessity & $\delta<1/32$ coherent obstruction, arbitrary integer high-rate $k\ge 2$ three-row single-copy catalysis separation, and 5D faithful diagonal strict catalytic gain | [![CI E.3 · CatalyticSeparations](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_40_E3_catalytic_separations.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_40_E3_catalytic_separations.yml) |
-| `E.4` | [`CatalyticStructure`](E_FiniteRowGeneralization/E4_CatalyticStructure/CatalyticStructure), [`CriticalBlockStructure`](E_FiniteRowGeneralization/E4_CatalyticStructure/CriticalBlockStructure) | 31 | Common-support catalytic rate equality $R_{\mathrm{cat}}=R$, kernel order/completeness, and critical feasible-block equivalence (attainment $\Leftrightarrow$ finite generation $\Leftrightarrow$ eventual periodicity, zero auxiliary cost, uniform cover) | [![CI E.4 · CatalyticStructure & CriticalBlockStructure](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_41_E4_catalytic_and_critical_blocks.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_41_E4_catalytic_and_critical_blocks.yml) |
-| `E.5` | [`ArithmeticCriticalObstruction`](E_FiniteRowGeneralization/E5_ArithmeticCriticalObstruction/ArithmeticCriticalObstruction) | 87 | 8D arithmetic critical obstruction at $R=1$: exact residue classification, no dimension cap, degree/branch bounds, and finite-Boolean, Baire, matrix-certificate, and finite-precision obstructions | [![CI E.5 · ArithmeticCriticalObstruction](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_42_E5_arithmetic_critical_obstruction.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_42_E5_arithmetic_critical_obstruction.yml) |
-| `E.6` | [`FixedCatalystBridge`](E_FiniteRowGeneralization/E6_FixedCatalystBridge/FixedCatalystBridge), [`LinearPreparation`](E_FiniteRowGeneralization/E6_FixedCatalystBridge/LinearPreparation) *(+ internal bridge [`JointWindowBridge`](E_FiniteRowGeneralization/E6_FixedCatalystBridge/JointWindowBridge))* | 397 *(56 + 16 + 325)* | Fixed-catalyst all-length forward/reverse law, Sylvester finite cover, reversible memory bridge, pure-state three-phase separation, linear $(2a-1)$-copy preparation, root/tensor-root equivalences, and compressed catalyst dimension bounds | [![CI E.6 · FixedCatalystBridge & LinearPreparation](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_43_E6_fixed_catalyst_and_linear_prep.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_43_E6_fixed_catalyst_and_linear_prep.yml) |
 
----
+</details>
 
-## Explicit Scope Notes
+<details>
+<summary>F · Foundations</summary>
 
-1. **Six domains (`F`, `A.0`–`A.4`, `B.1`–`B.3`, `C.1`–`C.4`, `D.1`–`D.4`, `E.1`–`E.6`)** — The repository contains 71 packages (70 theorem packages plus the internal compatibility bridge `JointWindowBridge`) and 43 GitHub Actions workflows. See the workflow run for each commit to confirm which checks have completed. The Domain E workflows include explicit axiom checks for 18 main declarations in E.1, 8 in E.2, 11 in E.3, 15 in E.4, 14 in E.5, and 25 in E.6. These counts refer to the final checks in the workflows. Many source modules also include their own checks.
-2. **External Group-Theoretic Input in `C.4`**: `RationalComparison` formally verifies the complete physical six-hypothesis reduction and effective rational encoding inside Lean 4; the classical group-theoretic Mihailova subgroup-membership undecidability theorem used to conclude algorithmic undecidability is documented separately as an external mathematical input.
-3. **Critical-Boundary Quantifiers**: In `RowLimit` (`A.0`), strict rates below the optimal formula guarantee eventual exact integer-block realization (critical equality is not claimed to be achieved at finite block length in general). In `BinaryReturn` (`C.2`), physical realizations are proved for arbitrary trace-distance perturbations of the first row with exact second row (zero-perturbation exact target attainability is not claimed in general).
+| Part | Package | Modules | Selected results | CI |
+| --- | --- | ---: | --- | :---: |
+| `F` | [`QuantumCommonRates`](F_Foundations/QuantumCommonRates) | 58 | Core CPTP conversion, joint Gram matrices, Kraus-rank memory equivalence, finite-block and asymptotic rate interfaces | [![CI F · QuantumCommonRates](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_01_F_quantum_common_rates.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_01_F_quantum_common_rates.yml) |
+| `F` | [`OrderRates`](F_Foundations/OrderRates) | 139 | Unified cross-module rate interfaces, word-rate alignment, and bidirectional PTP vs CPTP separation | [![CI F · OrderRates](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_02_F_order_rates.yml/badge.svg)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions/workflows/ci_02_F_order_rates.yml) |
 
----
+</details>
 
-## Building Locally
+## Verification scope
 
-Requires [`elan`](https://github.com/leanprover/elan) and `lake`. From a full checkout, enter a package directory and run the following commands.
+The repository contains 71 packages, including the internal `JointWindowBridge` compatibility package, and 11,234 Lean modules. The 43 workflows use path filters. Each linked badge reports the status of its own workflow. The [Actions history](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions) shows which checks ran for each revision.
 
-```bash
-lake exe cache get
-lake build
-```
+- The Domain E workflows scan for forbidden primitives and check selected declarations against the permitted axioms `propext`, `Classical.choice` and `Quot.sound`. The final checks cover 18 declarations in E.1, 8 in E.2, 11 in E.3, 15 in E.4, 14 in E.5 and 25 in E.6.
+- The critical-block equivalences describe the structure of feasible blocks. They do not supply a general terminating algorithm. The [dimension obstruction](E_FiniteRowGeneralization/E5_ArithmeticCriticalObstruction/ArithmeticCriticalObstruction/AcoConsequences.lean#L67) rules out a uniform cutoff based solely on row count and system dimensions.
+- In C.4, [`RationalComparison`](C_CatalysisAndAncilla/C4_UniversalCatalysisUndecidability/RationalComparison) formalizes the physical reduction and rational encoding. The undecidability conclusion uses the external Mihailova subgroup-membership theorem.
+- In A.0, `RowLimit` gives eventual realization strictly below the optimal rate. In C.2, `BinaryReturn` allows arbitrarily small perturbations of the first row while keeping the second row exact. These statements leave the corresponding unperturbed critical equality cases open.
 
-On memory-constrained environments, set `LEAN_NUM_THREADS=1` or `LEAN_NUM_THREADS=2`.
+## Citation and license
 
-## Citation & License
+[Citation metadata](CITATION.cff) · [Apache 2.0 license notice](LICENSE) · [Earlier release of domains F and A–D](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/tree/papers-2-3-release)
 
-- Citation metadata is provided in [`CITATION.cff`](CITATION.cff).
-- Licensed under the [Apache License, Version 2.0](LICENSE).
+The companion repository [`power-majorization-lean4`](https://github.com/Changjian-Zeng/power-majorization-lean4) covers the characterization and convexity of fixed-dimension multiple-copy majorization sets.
