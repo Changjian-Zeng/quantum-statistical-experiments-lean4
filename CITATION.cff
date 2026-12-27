@@ -6,6 +6,7 @@ authors:
   - family-names: "Zeng"
     given-names: "Changjian"
     affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0002-4480-3801"
 repository-code: "https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4"
 license: Apache-2.0
 version: "1.0.0"
