@@ -12,6 +12,10 @@ How many copies of one quantum experiment can be converted exactly into copies o
 
 **[Papers and proofs](papers/)** · [Series overview (PDF)](papers/Overview.pdf) · [1. Majorization](papers/Paper1.pdf) · [2. Testing](papers/Paper2.pdf) · [3. Unified theory](papers/Paper3.pdf) · [4. Critical blocks](papers/Paper4.pdf)
 
+**Preprint DOIs** · [Paper 1](https://doi.org/10.5281/zenodo.25693226) · [Paper 2](https://doi.org/10.5281/zenodo.25693244) · [Paper 3](https://doi.org/10.5281/zenodo.25693247) · [Paper 4](https://doi.org/10.5281/zenodo.25693245)
+
+**Software DOIs** · [Quantum experiments v1.0.0](https://doi.org/10.5281/zenodo.25693185) · [PowerMajorization v1.0.0](https://doi.org/10.5281/zenodo.25693197)
+
 [Rate formula](#rate-formula) · [Critical blocks](#critical-blocks) · [Examples](#examples) · [Verify a theorem](#verify-a-theorem) · [Package index](#package-index) · [Scope](#verification-scope) · [Citation](#citation-and-license)
 
 ## Rate formula
