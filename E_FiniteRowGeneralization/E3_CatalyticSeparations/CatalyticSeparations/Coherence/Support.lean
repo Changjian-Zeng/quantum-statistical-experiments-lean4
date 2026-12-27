@@ -1,5 +1,5 @@
 import Coherence.Stationary
-namespace Anchor
+namespace CatSepAnchor
 open Matrix
 open scoped MatrixOrder ComplexOrder Kronecker
 
@@ -84,4 +84,4 @@ theorem supportOnto {ρ H : Sq G} (pr : ρ.PosSemidef) (ph : H.PosDef)
   exact (Submodule.eq_of_le_of_finrank_le sub
     (rank_mul_eq_right_of_isUnit_det H ρ ((isUnit_iff_isUnit_det H).mp ph.isUnit)).le).symm
 
-end Anchor
+end CatSepAnchor

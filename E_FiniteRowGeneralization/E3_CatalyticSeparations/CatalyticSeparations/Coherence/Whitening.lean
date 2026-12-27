@@ -1,6 +1,6 @@
 import Coherence.Stationary
 
-namespace Anchor
+namespace CatSepAnchor
 open Matrix
 open scoped MatrixOrder ComplexOrder Kronecker
 
@@ -129,4 +129,4 @@ theorem whiten {I J G L R : Type} [Fintype I] [DecidableEq I] [Fintype J] [Decid
   exact ⟨d,H,fun l => ((1 : Sq J) ⊗ₖ C) * U l * ((1 : Sq I) ⊗ₖ E),hd,hr,hp,
     fun i => frameAct (he i) (hc i) (eq i)⟩
 
-end Anchor
+end CatSepAnchor

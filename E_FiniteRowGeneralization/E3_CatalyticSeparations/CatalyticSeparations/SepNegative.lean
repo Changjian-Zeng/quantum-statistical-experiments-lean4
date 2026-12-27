@@ -11,7 +11,7 @@ variable {k : ℕ}
 def P : Sq (Fin 3) := diagonal ![0,0,1]
 def Q : Sq (Fin 2) := !![0,0;0,1]
 
-theorem src_kernel (k : ℕ) : Anchor.KernelProj (src k 0) P := by
+theorem src_kernel (k : ℕ) : CatSepAnchor.KernelProj (src k 0) P := by
   refine ⟨?_,?_,?_⟩
   · ext i j
     fin_cases i <;> fin_cases j <;> simp [P]
@@ -24,7 +24,7 @@ theorem src_kernel (k : ℕ) : Anchor.KernelProj (src k 0) P := by
     funext i
     fin_cases i <;> norm_num [P,mulVec_diagonal,h,g]
 
-theorem dst_kernel : Anchor.KernelProj center Q := by
+theorem dst_kernel : CatSepAnchor.KernelProj center Q := by
   refine ⟨?_,?_,?_⟩
   · ext i j
     fin_cases i <;> fin_cases j <;> simp [Q]
@@ -48,8 +48,8 @@ theorem forced_entry (hk : 2 ≤ k) {Z : Fin 3 → Sq (Fin 2)} (hz : Z 0 = cente
   have mass (i : Fin 2) : 0 < p i := by
     have hp := w_pos hk
     fin_cases i <;> simp [p] <;> positivity
-  have eq := (Anchor.necessary (X := src k) (Y := Z) (U := Φ.kraus) 0 f p
-    (fun i => (src_state hk i).1) (src_kernel k) (by rw [hz]; exact dst_kernel : Anchor.KernelProj (Z 0) Q) mass cap
+  have eq := (CatSepAnchor.necessary (X := src k) (Y := Z) (U := Φ.kraus) 0 f p
+    (fun i => (src_state hk i).1) (src_kernel k) (by rw [hz]; exact dst_kernel : CatSepAnchor.KernelProj (Z 0) Q) mass cap
     (fun i => (hK i).1) (fun i => (hK i).2) hR hΦ).2 ![2,-1]
   have pre : (∑ i : Fin 2, (![2,-1] : Fin 2 → ℂ) i • (src k (f i) * P)) = 0 := by
     ext a b
@@ -77,7 +77,7 @@ theorem fixed_gap (hk : 2 ≤ k) {Z : Fin 3 → Sq (Fin 2)}
   have le (i : Fin 3) (hi : i ≠ 0) :
       |(Z i 0 1).re - (dst k true i 0 1).re| ≤ 2 * δ :=
     (Complex.abs_re_le_norm ((Z i - dst k true i) 0 1)).trans
-      ((Anchor.entryBound _ 0 1).trans (mul_le_mul_of_nonneg_left (he i hi) (by norm_num)))
+      ((CatSepAnchor.entryBound _ 0 1).trans (mul_le_mul_of_nonneg_left (he i hi) (by norm_num)))
   have a := abs_le.mp (le 1 (by decide))
   have b := abs_le.mp (le 2 (by decide))
   linarith [forced_entry hk hz h, gap k]

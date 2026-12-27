@@ -1,6 +1,6 @@
 import Coherence.Domain
 
-namespace Anchor
+namespace CatSepAnchor
 open Matrix
 open scoped Kronecker
 
@@ -18,4 +18,4 @@ theorem kernelLift {I G N : Type} [Fintype I] [DecidableEq I] [Fintype G] [Decid
   rw [← slice,h]
   rfl
 
-end Anchor
+end CatSepAnchor

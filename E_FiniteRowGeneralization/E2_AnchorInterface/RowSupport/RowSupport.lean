@@ -39,7 +39,7 @@ import TraceChannel
 #print axioms QuantumCommon.anchor_average_state
 #print axioms QuantumCommon.anchor_average_test
 #print axioms QuantumCommon.anchor_channel
-#print axioms QuantumCommon.anchor_comparison
+#print axioms QuantumCommon.anchor_sample_comparison
 #print axioms QuantumCommon.anchor_diagonal_pair
 #print axioms QuantumCommon.anchor_distance_bound
 #print axioms QuantumCommon.anchor_events

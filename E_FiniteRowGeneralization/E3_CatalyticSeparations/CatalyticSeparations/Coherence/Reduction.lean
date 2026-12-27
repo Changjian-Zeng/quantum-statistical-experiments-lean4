@@ -1,6 +1,6 @@
 import Coherence.Columns
 
-namespace Anchor
+namespace CatSepAnchor
 open Matrix
 open scoped MatrixOrder ComplexOrder Kronecker
 
@@ -94,4 +94,4 @@ theorem reduceGroup [Nonempty G] (i₀ : E)
   exact afterSlide hp hq r pr (eq i) d
     (fun t => collapse hp (hx i) (grp i) pa (restore _ _ comm t) d)
 
-end Anchor
+end CatSepAnchor

@@ -1,6 +1,6 @@
 import Coherence.Reduction
 
-namespace Anchor
+namespace CatSepAnchor
 open Matrix
 open scoped MatrixOrder ComplexOrder Kronecker
 
@@ -111,4 +111,4 @@ theorem repeated (i j : R) (hx : ∀ i, (X i).PosSemidef) (same : X i = X j)
   obtain ⟨D,hD⟩ := h.1
   simpa [f] using (hD false).trans (hD true).symm
 
-end Anchor
+end CatSepAnchor

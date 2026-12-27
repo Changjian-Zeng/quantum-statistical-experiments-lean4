@@ -32,7 +32,7 @@ theorem anchor_near_return_iff (ε : ℝ) :
 /-- The auxiliary in the second conjunct can be prepared from two
 source copies. The third conjunct quantifies over all finite common
 supports and all output states at the given precision. -/
-theorem anchor_comparison :
+theorem anchor_sample_comparison :
     (∀ n ≥ 2, plainBlocks anchorInput anchorGoal n n) ∧
     (∃ (H : Type) (_ : Fintype H) (_ : DecidableEq H) (K : Fin 3 → Sq H),
       (∀ i, IsQuantumState (K i)) ∧

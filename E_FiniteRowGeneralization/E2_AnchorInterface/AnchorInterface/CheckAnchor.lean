@@ -6,7 +6,7 @@ run_cmd do
   for (name, ci) in env.constants.toList do
     if let some idx := env.getModuleIdxFor? name then
       let mod := env.header.moduleNames[idx.toNat]!
-      if (["AnchorInterface.Sample","AnchorInterface.Results","AnchorComparison","FreeComparison","ReturnRates","OuterComparison.OuterBinary","OuterComparison.OuterEquivalence","OuterComparison.OuterLimit"] : List String).contains mod.toString then
+      if (["RowSupport.AnchorComparison","AnchorInterface.Results","AnchorComparison","FreeComparison","ReturnRates","OuterComparison.OuterBinary","OuterComparison.OuterEquivalence","OuterComparison.OuterLimit"] : List String).contains mod.toString then
         if ci.isAxiom then throwError "Unexpected primitive {name}"
         let axs ← collectAxioms name
         for ax in axs do

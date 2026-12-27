@@ -1,6 +1,6 @@
 import Coherence.Domain
 
-namespace Anchor
+namespace CatSepAnchor
 open Matrix
 open scoped MatrixOrder ComplexOrder Kronecker
 
@@ -76,4 +76,4 @@ theorem slicing {G I J T : Type} [Fintype G] [DecidableEq G] [Fintype I] [Decida
     rw [sliceRight, sliceRight, sliceLeft, sliceRight]
     exact h (t,i,j)
 
-end Anchor
+end CatSepAnchor

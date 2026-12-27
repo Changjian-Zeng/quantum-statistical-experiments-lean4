@@ -1,4 +1,4 @@
-import Obstruction
+import AnchorCoherenceObstruction.Obstruction
 
 namespace Anchor.CrossBoundary
 open Matrix

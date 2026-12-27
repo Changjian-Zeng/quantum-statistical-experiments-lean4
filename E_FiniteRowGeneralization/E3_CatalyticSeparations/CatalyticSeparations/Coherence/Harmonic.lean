@@ -1,6 +1,6 @@
 import Coherence.Support
 import Coherence.Blocks
-namespace Anchor
+namespace CatSepAnchor
 open Matrix
 open scoped MatrixOrder ComplexOrder Kronecker
 
@@ -143,4 +143,4 @@ theorem carry {W : T → Sq G} {ρ H : Sq G} {b : ℂ}
   change H * dual W ρ * H = _
   rw [e,Matrix.mul_smul,Matrix.smul_mul]
 
-end Anchor
+end CatSepAnchor

@@ -1,5 +1,5 @@
 import Mathlib
-namespace Anchor
+namespace CatSepAnchor
 open Matrix
 open scoped MatrixOrder ComplexOrder Kronecker
 
@@ -92,4 +92,4 @@ theorem stationary [Nonempty G] (T : Sq G →ₗ[ℝ] Sq G)
   have br : ‖ρ‖ ≤ c.re := bound 0
   linarith [(div_lt_iff₀ hp).mp hn, norm_sub_le (f n) ρ, bound n]
 
-end Anchor
+end CatSepAnchor

@@ -2,7 +2,7 @@ import AnchorCoherenceObstruction
 open Lean in
 run_cmd do
   let env ← getEnv
-  let mods : Array String := #["Stationary", "Domain", "Whitening", "Support", "Restrict", "Blocks", "Harmonic", "Columns", "Reduction", "Obstruction", "Example", "AnchorCoherenceObstruction"]
+  let mods : Array String := #["Stationary", "Domain", "Whitening", "Support", "Restrict", "AnchorCoherenceObstruction.Blocks", "Harmonic", "Columns", "Reduction", "AnchorCoherenceObstruction.Obstruction", "Example", "AnchorCoherenceObstruction"]
   let mut count := 0
   let mut seen : Array String := #[]
   for (n, ci) in env.constants.toList do

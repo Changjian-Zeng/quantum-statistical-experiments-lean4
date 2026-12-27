@@ -4,6 +4,11 @@ on:
   push:
     branches: [ main ]
     paths:
+      - "A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean/**"
+      - "E_FiniteRowGeneralization/E1_NoncommutingTargetRates/JointFamilies/**"
+      - "E_FiniteRowGeneralization/E1_NoncommutingTargetRates/StateMixtures/**"
+      - "E_FiniteRowGeneralization/E1_NoncommutingTargetRates/SupportReturn/**"
+      - "E_FiniteRowGeneralization/E1_NoncommutingTargetRates/InteriorConversion/**"
       - "E_FiniteRowGeneralization/E3_CatalyticSeparations/**/*.lean"
       - "E_FiniteRowGeneralization/E3_CatalyticSeparations/**/lakefile.toml"
       - "E_FiniteRowGeneralization/E3_CatalyticSeparations/**/lake-manifest.json"
@@ -12,6 +17,11 @@ on:
   pull_request:
     branches: [ main ]
     paths:
+      - "A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean/**"
+      - "E_FiniteRowGeneralization/E1_NoncommutingTargetRates/JointFamilies/**"
+      - "E_FiniteRowGeneralization/E1_NoncommutingTargetRates/StateMixtures/**"
+      - "E_FiniteRowGeneralization/E1_NoncommutingTargetRates/SupportReturn/**"
+      - "E_FiniteRowGeneralization/E1_NoncommutingTargetRates/InteriorConversion/**"
       - "E_FiniteRowGeneralization/E3_CatalyticSeparations/**/*.lean"
       - "E_FiniteRowGeneralization/E3_CatalyticSeparations/**/lakefile.toml"
       - "E_FiniteRowGeneralization/E3_CatalyticSeparations/**/lake-manifest.json"

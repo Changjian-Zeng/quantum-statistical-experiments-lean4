@@ -1,5 +1,5 @@
 import Support
-import Blocks
+import AnchorCoherenceObstruction.Blocks
 namespace Anchor
 open Matrix
 open scoped MatrixOrder ComplexOrder Kronecker

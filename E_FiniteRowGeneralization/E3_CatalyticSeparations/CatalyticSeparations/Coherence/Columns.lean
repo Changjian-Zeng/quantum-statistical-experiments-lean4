@@ -2,7 +2,7 @@ import Coherence.Harmonic
 import Coherence.Whitening
 import Coherence.Restrict
 
-namespace Anchor
+namespace CatSepAnchor
 open Matrix
 open scoped MatrixOrder ComplexOrder Kronecker
 
@@ -127,4 +127,4 @@ lemma collapse {B : Matrix (I × G) (J × G) ℂ} {ρ D : Sq G}
   conv_lhs => lhs; rw [← Matrix.mul_one (X * P), ← Matrix.one_mul H, mul_kronecker_mul]
   simpa only [Matrix.mul_assoc] using u
 
-end Anchor
+end CatSepAnchor

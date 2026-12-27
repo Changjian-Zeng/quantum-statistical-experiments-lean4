@@ -1,0 +1,115 @@
+name = "CatalyticStructure"
+defaultTargets = ["CatalyticStructure"]
+moreLeanArgs = ["-DmaxHeartbeats=3000000"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "BinaryRatesClean"
+path = "../../../A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean"
+
+[[require]]
+name = "JointFamilies"
+path = "../../E1_NoncommutingTargetRates/JointFamilies"
+
+[[require]]
+name = "StateMixtures"
+path = "../../E1_NoncommutingTargetRates/StateMixtures"
+
+[[require]]
+name = "SupportReturn"
+path = "../../E1_NoncommutingTargetRates/SupportReturn"
+
+[[require]]
+name = "InteriorConversion"
+path = "../../E1_NoncommutingTargetRates/InteriorConversion"
+
+[[require]]
+name = "OrbitConversion"
+path = "../../E1_NoncommutingTargetRates/OrbitConversion"
+
+[[require]]
+name = "LayerRepair"
+path = "../../E1_NoncommutingTargetRates/LayerRepair"
+
+[[require]]
+name = "RowLists"
+path = "../../E1_NoncommutingTargetRates/RowLists"
+
+[[require]]
+name = "StableComparison"
+path = "../../E1_NoncommutingTargetRates/StableComparison"
+
+[[require]]
+name = "ArcComparison"
+path = "../../E1_NoncommutingTargetRates/ArcComparison"
+
+[[require]]
+name = "OrderedExtension"
+path = "../../E1_NoncommutingTargetRates/OrderedExtension"
+
+[[require]]
+name = "ArcConversion"
+path = "../../E1_NoncommutingTargetRates/ArcConversion"
+
+[[require]]
+name = "InteriorArcs"
+path = "../../E1_NoncommutingTargetRates/InteriorArcs"
+
+[[require]]
+name = "SymmetricCondition"
+path = "../../E1_NoncommutingTargetRates/SymmetricCondition"
+
+[[require]]
+name = "DirectionalCalibration"
+path = "../../E1_NoncommutingTargetRates/DirectionalCalibration"
+
+[[require]]
+name = "CentralTargetRates"
+path = "../../E1_NoncommutingTargetRates/CentralTargetRates"
+
+[[require]]
+name = "ChebyshevSelector"
+path = "../../E1_NoncommutingTargetRates/ChebyshevSelector"
+
+[[require]]
+name = "SupportCompletion"
+path = "../../E1_NoncommutingTargetRates/SupportCompletion"
+
+[[require]]
+name = "NonorthogonalBalancing"
+path = "../../E1_NoncommutingTargetRates/NonorthogonalBalancing"
+
+[[require]]
+name = "LocalPolynomialInterpolation"
+path = "../../E1_NoncommutingTargetRates/LocalPolynomialInterpolation"
+
+[[require]]
+name = "NoncommutingTargetRates"
+path = "../../E1_NoncommutingTargetRates/NoncommutingTargetRates"
+
+[[require]]
+name = "AnchorCoherenceObstruction"
+path = "../../E3_CatalyticSeparations/AnchorCoherenceObstruction"
+
+[[lean_lib]]
+name = "CatalyticStructure"
+allowNonModules = true
+moreLeanArgs = ["-j1"]
+globs = [
+  "CatColumns",
+  "CatGram",
+  "CatInvariant",
+  "CatKernel",
+  "CatOrder",
+  "CatPowers",
+  "CatRates",
+  "CatRealize",
+  "CatSingle",
+  "CatSupport",
+  "CatTrace",
+  "CatalyticStructure",
+]

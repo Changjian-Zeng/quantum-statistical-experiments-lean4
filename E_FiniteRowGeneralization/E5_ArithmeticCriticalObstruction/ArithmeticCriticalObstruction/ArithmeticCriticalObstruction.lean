@@ -1,0 +1,525 @@
+import AcoAnswers
+import AcoArc
+import AcoBase
+import AcoCAux
+import AcoCBase
+import AcoCClass
+import AcoCCount
+import AcoCIntervals
+import AcoCJoint
+import AcoCLevel
+import AcoCMatch
+import AcoCMix
+import AcoCNec
+import AcoCPair
+import AcoCPlan
+import AcoCPosition
+import AcoCResidue
+import AcoCRetention
+import AcoCRow
+import AcoCSignal
+import AcoCTail
+import AcoCTransport
+import AcoCUpper
+import AcoCWord
+import AcoCertificates
+import AcoConsequences
+import AcoCoordinates
+import AcoCuts
+import AcoExamples
+import AcoFApprox
+import AcoFBlock
+import AcoFCatalyst
+import AcoFCompress
+import AcoFFixed
+import AcoFGap
+import AcoFHeight
+import AcoFLimit
+import AcoFLocal
+import AcoFLower
+import AcoFMatch
+import AcoFMax
+import AcoFPath
+import AcoFRate
+import AcoFRoot
+import AcoFScore
+import AcoFSlope
+import AcoFTrace
+import AcoFVariational
+import AcoLift
+import AcoLinks
+import AcoLog
+import AcoMain
+import AcoMask
+import AcoModel
+import AcoPRelation
+import AcoPower
+import AcoPrecision
+import AcoProjection
+import AcoRegular
+import AcoRoute
+import AcoSpecialize
+import AcoStates
+import AcoSuffices
+import AcoTAxis
+import AcoTBaire
+import AcoTBase
+import AcoTBoolean
+import AcoTCompact
+import AcoTComponents
+import AcoTCurve
+import AcoTDensity
+import AcoTDyadic
+import AcoTEntries
+import AcoTNegative
+import AcoTPaths
+import AcoTPolynomial
+import AcoTPositive
+import AcoTPrecision
+import AcoTPrime
+import AcoTRatio
+import AcoTRational
+import AcoTScan
+import AcoTSignPaths
+import AcoTSlice
+import AcoUGeneric
+import AcoVRoots
+
+#print axioms ArithmeticCriticalObstruction.CriticalQuestion
+#print axioms ArithmeticCriticalObstruction.question_iff
+#print axioms ArithmeticCriticalObstruction.question_accept
+#print axioms ArithmeticCriticalObstruction.answer_set
+#print axioms ArithmeticCriticalObstruction.question_density
+#print axioms ArithmeticCriticalObstruction.finite_boolean_obstruction
+#print axioms ArithmeticCriticalObstruction.baire_obstruction
+#print axioms ArithmeticCriticalObstruction.branch_count
+#print axioms ArithmeticCriticalObstruction.degree_bound
+#print axioms ArithmeticCriticalObstruction.question_curve
+#print axioms ArithmeticCriticalObstruction.certificate_obstruction
+#print axioms ArithmeticCriticalObstruction.precision_obstruction
+#print axioms ArithmeticCriticalObstruction.critical_arc
+#print axioms ArithmeticCriticalObstruction.CommonCatalytic
+#print axioms ArithmeticCriticalObstruction.CatalyticDim
+#print axioms ArithmeticCriticalObstruction.catalytic_iff_dim
+#print axioms ArithmeticCriticalObstruction.cat_value_pos
+#print axioms ArithmeticCriticalObstruction.cat_aux_pd
+#print axioms ArithmeticCriticalObstruction.cat_aux_state
+#print axioms ArithmeticCriticalObstruction.cat_aux_range
+#print axioms ArithmeticCriticalObstruction.cat_level_log
+#print axioms ArithmeticCriticalObstruction.cat_level_swap
+#print axioms ArithmeticCriticalObstruction.Flag
+#print axioms ArithmeticCriticalObstruction.Word
+#print axioms ArithmeticCriticalObstruction.pos
+#print axioms ArithmeticCriticalObstruction.special
+#print axioms ArithmeticCriticalObstruction.spots
+#print axioms ArithmeticCriticalObstruction.free
+#print axioms ArithmeticCriticalObstruction.weight
+#print axioms ArithmeticCriticalObstruction.feasible
+#print axioms ArithmeticCriticalObstruction.residue
+#print axioms ArithmeticCriticalObstruction.gamma
+#print axioms ArithmeticCriticalObstruction.gamma_eq
+#print axioms ArithmeticCriticalObstruction.retention
+#print axioms ArithmeticCriticalObstruction.center_binom
+#print axioms ArithmeticCriticalObstruction.choose_min
+#print axioms ArithmeticCriticalObstruction.replaceSpots
+#print axioms ArithmeticCriticalObstruction.replace_weight
+#print axioms ArithmeticCriticalObstruction.class_card
+#print axioms ArithmeticCriticalObstruction.many_equal
+#print axioms ArithmeticCriticalObstruction.free_mass
+#print axioms ArithmeticCriticalObstruction.free_count
+#print axioms ArithmeticCriticalObstruction.small_scale
+#print axioms ArithmeticCriticalObstruction.intervals_nonneg
+#print axioms ArithmeticCriticalObstruction.intervals_row
+#print axioms ArithmeticCriticalObstruction.intervals_col
+#print axioms ArithmeticCriticalObstruction.intervals_support
+#print axioms ArithmeticCriticalObstruction.Kept
+#print axioms ArithmeticCriticalObstruction.jointMass
+#print axioms ArithmeticCriticalObstruction.keepSize
+#print axioms ArithmeticCriticalObstruction.joint_nonneg
+#print axioms ArithmeticCriticalObstruction.joint_all
+#print axioms ArithmeticCriticalObstruction.joint_total
+#print axioms ArithmeticCriticalObstruction.joint_tail
+#print axioms ArithmeticCriticalObstruction.siteFlags
+#print axioms ArithmeticCriticalObstruction.siteBits
+#print axioms ArithmeticCriticalObstruction.site_bits_le
+#print axioms ArithmeticCriticalObstruction.level_product_log
+#print axioms ArithmeticCriticalObstruction.level_product_match
+#print axioms ArithmeticCriticalObstruction.testSite
+#print axioms ArithmeticCriticalObstruction.test_weight
+#print axioms ArithmeticCriticalObstruction.test_bits
+#print axioms ArithmeticCriticalObstruction.match_of_feasible
+#print axioms ArithmeticCriticalObstruction.word_arithmetic
+#print axioms ArithmeticCriticalObstruction.feasible_of_witness
+#print axioms ArithmeticCriticalObstruction.feasible_of_match
+#print axioms ArithmeticCriticalObstruction.catKeep
+#print axioms ArithmeticCriticalObstruction.catProb
+#print axioms ArithmeticCriticalObstruction.catTag
+#print axioms ArithmeticCriticalObstruction.catPlan
+#print axioms ArithmeticCriticalObstruction.cat_plan_nonneg
+#print axioms ArithmeticCriticalObstruction.cat_plan_total
+#print axioms ArithmeticCriticalObstruction.cat_amp_swap
+#print axioms ArithmeticCriticalObstruction.cat_mix
+#print axioms ArithmeticCriticalObstruction.block_not_irrational
+#print axioms ArithmeticCriticalObstruction.positive_fraction
+#print axioms ArithmeticCriticalObstruction.block_necessary
+#print axioms ArithmeticCriticalObstruction.Carrier
+#print axioms ArithmeticCriticalObstruction.catPair
+#print axioms ArithmeticCriticalObstruction.cat_pair_not
+#print axioms ArithmeticCriticalObstruction.cat_pair_inj
+#print axioms ArithmeticCriticalObstruction.catBack
+#print axioms ArithmeticCriticalObstruction.cat_back_pair
+#print axioms ArithmeticCriticalObstruction.catSwap
+#print axioms ArithmeticCriticalObstruction.cat_swap_special
+#print axioms ArithmeticCriticalObstruction.cat_swap_pair
+#print axioms ArithmeticCriticalObstruction.cat_swap_twice
+#print axioms ArithmeticCriticalObstruction.catPlaceCore
+#print axioms ArithmeticCriticalObstruction.cat_place_pair
+#print axioms ArithmeticCriticalObstruction.cat_place_swap
+#print axioms ArithmeticCriticalObstruction.coupling
+#print axioms ArithmeticCriticalObstruction.rational_shift
+#print axioms ArithmeticCriticalObstruction.full_witness_rational
+#print axioms ArithmeticCriticalObstruction.feasible_of_positions
+#print axioms ArithmeticCriticalObstruction.feasible_div
+#print axioms ArithmeticCriticalObstruction.feasible_lower
+#print axioms ArithmeticCriticalObstruction.residue_of_feasible
+#print axioms ArithmeticCriticalObstruction.feasible_of_residue
+#print axioms ArithmeticCriticalObstruction.feasible_iff_residue
+#print axioms ArithmeticCriticalObstruction.feasible_large
+#print axioms ArithmeticCriticalObstruction.gamma_bounds
+#print axioms ArithmeticCriticalObstruction.retention_nonneg
+#print axioms ArithmeticCriticalObstruction.retention_sum
+#print axioms ArithmeticCriticalObstruction.retention_cap
+#print axioms ArithmeticCriticalObstruction.retention_complement
+#print axioms ArithmeticCriticalObstruction.catShuffle
+#print axioms ArithmeticCriticalObstruction.cat_row_value
+#print axioms ArithmeticCriticalObstruction.cat_row_zero
+#print axioms ArithmeticCriticalObstruction.cat_factor_swap
+#print axioms ArithmeticCriticalObstruction.test_signal
+#print axioms ArithmeticCriticalObstruction.one_signal
+#print axioms ArithmeticCriticalObstruction.site_signal
+#print axioms ArithmeticCriticalObstruction.block_signal
+#print axioms ArithmeticCriticalObstruction.small_tail
+#print axioms ArithmeticCriticalObstruction.large_scale
+#print axioms ArithmeticCriticalObstruction.large_tail
+#print axioms ArithmeticCriticalObstruction.tail_dominance
+#print axioms ArithmeticCriticalObstruction.cut_balance
+#print axioms ArithmeticCriticalObstruction.cut_zero
+#print axioms ArithmeticCriticalObstruction.cut_order
+#print axioms ArithmeticCriticalObstruction.cat_exact
+#print axioms ArithmeticCriticalObstruction.catalytic_upper
+#print axioms ArithmeticCriticalObstruction.ones
+#print axioms ArithmeticCriticalObstruction.tags
+#print axioms ArithmeticCriticalObstruction.weight_eq
+#print axioms ArithmeticCriticalObstruction.spots_sum
+#print axioms ArithmeticCriticalObstruction.letter_counts
+#print axioms ArithmeticCriticalObstruction.spots_le
+#print axioms ArithmeticCriticalObstruction.free_add
+#print axioms ArithmeticCriticalObstruction.packed
+#print axioms ArithmeticCriticalObstruction.prefix_sum
+#print axioms ArithmeticCriticalObstruction.packed_counts
+#print axioms ArithmeticCriticalObstruction.MatrixCertificate
+#print axioms ArithmeticCriticalObstruction.matrix_stability
+#print axioms ArithmeticCriticalObstruction.no_matrix_certificates
+#print axioms ArithmeticCriticalObstruction.catalytic_card
+#print axioms ArithmeticCriticalObstruction.CriticalData
+#print axioms ArithmeticCriticalObstruction.rational_critical
+#print axioms ArithmeticCriticalObstruction.LargeWitnesses
+#print axioms ArithmeticCriticalObstruction.large_witnesses_dense
+#print axioms ArithmeticCriticalObstruction.no_dimension_cap
+#print axioms ArithmeticCriticalObstruction.Coord
+#print axioms ArithmeticCriticalObstruction.entryAt
+#print axioms ArithmeticCriticalObstruction.entry_axis
+#print axioms ArithmeticCriticalObstruction.eval_lift
+#print axioms ArithmeticCriticalObstruction.eval_ratio
+#print axioms ArithmeticCriticalObstruction.cutLen
+#print axioms ArithmeticCriticalObstruction.cut_swap
+#print axioms ArithmeticCriticalObstruction.cut_diff
+#print axioms ArithmeticCriticalObstruction.prior
+#print axioms ArithmeticCriticalObstruction.telescopes
+#print axioms ArithmeticCriticalObstruction.cut_sum
+#print axioms ArithmeticCriticalObstruction.prior_le
+#print axioms ArithmeticCriticalObstruction.key
+#print axioms ArithmeticCriticalObstruction.key_inj
+#print axioms ArithmeticCriticalObstruction.key_lt
+#print axioms ArithmeticCriticalObstruction.rational_instance
+#print axioms ArithmeticCriticalObstruction.four_eleven
+#print axioms ArithmeticCriticalObstruction.f_near_rat
+#print axioms ArithmeticCriticalObstruction.f_near
+#print axioms ArithmeticCriticalObstruction.f_diag_power
+#print axioms ArithmeticCriticalObstruction.f_power
+#print axioms ArithmeticCriticalObstruction.f_block
+#print axioms ArithmeticCriticalObstruction.f_block_bound
+#print axioms ArithmeticCriticalObstruction.f_diag_kron
+#print axioms ArithmeticCriticalObstruction.f_kron
+#print axioms ArithmeticCriticalObstruction.f_joint
+#print axioms ArithmeticCriticalObstruction.f_catalyst
+#print axioms ArithmeticCriticalObstruction.f_compress
+#print axioms ArithmeticCriticalObstruction.f_fixed
+#print axioms ArithmeticCriticalObstruction.f_gap_term
+#print axioms ArithmeticCriticalObstruction.f_gap
+#print axioms ArithmeticCriticalObstruction.f_link
+#print axioms ArithmeticCriticalObstruction.f_height
+#print axioms ArithmeticCriticalObstruction.f_limit_rate
+#print axioms ArithmeticCriticalObstruction.f_continuous_rate
+#print axioms ArithmeticCriticalObstruction.f_recover
+#print axioms ArithmeticCriticalObstruction.f_word_near
+#print axioms ArithmeticCriticalObstruction.f_lower
+#print axioms ArithmeticCriticalObstruction.f_mono
+#print axioms ArithmeticCriticalObstruction.f_force
+#print axioms ArithmeticCriticalObstruction.f_pair
+#print axioms ArithmeticCriticalObstruction.f_match
+#print axioms ArithmeticCriticalObstruction.f_max
+#print axioms ArithmeticCriticalObstruction.f_aux
+#print axioms ArithmeticCriticalObstruction.f_path
+#print axioms ArithmeticCriticalObstruction.f_cycle
+#print axioms ArithmeticCriticalObstruction.f_reduce
+#print axioms ArithmeticCriticalObstruction.f_rational
+#print axioms ArithmeticCriticalObstruction.f_upper
+#print axioms ArithmeticCriticalObstruction.f_vertical
+#print axioms ArithmeticCriticalObstruction.f_rate
+#print axioms ArithmeticCriticalObstruction.f_square
+#print axioms ArithmeticCriticalObstruction.f_sand_pd
+#print axioms ArithmeticCriticalObstruction.f_root
+#print axioms ArithmeticCriticalObstruction.f_rebase
+#print axioms ArithmeticCriticalObstruction.f_score
+#print axioms ArithmeticCriticalObstruction.f_connect
+#print axioms ArithmeticCriticalObstruction.f_slope
+#print axioms ArithmeticCriticalObstruction.f_diag_conj
+#print axioms ArithmeticCriticalObstruction.f_diag_cancel
+#print axioms ArithmeticCriticalObstruction.f_row_zero
+#print axioms ArithmeticCriticalObstruction.f_weight_nonneg
+#print axioms ArithmeticCriticalObstruction.f_weight_zero
+#print axioms ArithmeticCriticalObstruction.f_weighted_square
+#print axioms ArithmeticCriticalObstruction.f_variational
+#print axioms ArithmeticCriticalObstruction.f_solution_value
+#print axioms ArithmeticCriticalObstruction.f_unique
+#print axioms ArithmeticCriticalObstruction.f_unique_root
+#print axioms ArithmeticCriticalObstruction.f_tensor_root
+#print axioms ArithmeticCriticalObstruction.f_tensor_value
+#print axioms ArithmeticCriticalObstruction.Preserves
+#print axioms ArithmeticCriticalObstruction.polynomial_constants
+#print axioms ArithmeticCriticalObstruction.Specializes
+#print axioms ArithmeticCriticalObstruction.sign_limit
+#print axioms ArithmeticCriticalObstruction.Certifies
+#print axioms ArithmeticCriticalObstruction.links
+#print axioms ArithmeticCriticalObstruction.links_tp
+#print axioms ArithmeticCriticalObstruction.links_eval
+#print axioms ArithmeticCriticalObstruction.exact_routing
+#print axioms ArithmeticCriticalObstruction.log_level
+#print axioms ArithmeticCriticalObstruction.AnyBlock
+#print axioms ArithmeticCriticalObstruction.AllLarge
+#print axioms ArithmeticCriticalObstruction.Cat
+#print axioms ArithmeticCriticalObstruction.fraction_unique
+#print axioms ArithmeticCriticalObstruction.fraction_bounds
+#print axioms ArithmeticCriticalObstruction.block_large
+#print axioms ArithmeticCriticalObstruction.block_iff_residue
+#print axioms ArithmeticCriticalObstruction.block_lower
+#print axioms ArithmeticCriticalObstruction.catalytic_least
+#print axioms ArithmeticCriticalObstruction.classification
+#print axioms ArithmeticCriticalObstruction.rate_one
+#print axioms ArithmeticCriticalObstruction.irrational_failure
+#print axioms ArithmeticCriticalObstruction.Bits
+#print axioms ArithmeticCriticalObstruction.mask
+#print axioms ArithmeticCriticalObstruction.piece
+#print axioms ArithmeticCriticalObstruction.bitsFactor
+#print axioms ArithmeticCriticalObstruction.mask_match
+#print axioms ArithmeticCriticalObstruction.mask_zero
+#print axioms ArithmeticCriticalObstruction.mask_perm
+#print axioms ArithmeticCriticalObstruction.retain_split
+#print axioms ArithmeticCriticalObstruction.Site
+#print axioms ArithmeticCriticalObstruction.height
+#print axioms ArithmeticCriticalObstruction.horiz
+#print axioms ArithmeticCriticalObstruction.raw
+#print axioms ArithmeticCriticalObstruction.normSq
+#print axioms ArithmeticCriticalObstruction.gain
+#print axioms ArithmeticCriticalObstruction.level
+#print axioms ArithmeticCriticalObstruction.amp
+#print axioms ArithmeticCriticalObstruction.chip
+#print axioms ArithmeticCriticalObstruction.basic
+#print axioms ArithmeticCriticalObstruction.scaleDiag
+#print axioms ArithmeticCriticalObstruction.experiment
+#print axioms ArithmeticCriticalObstruction.src
+#print axioms ArithmeticCriticalObstruction.tgt
+#print axioms ArithmeticCriticalObstruction.site_card
+#print axioms ArithmeticCriticalObstruction.retain_bounds
+#print axioms ArithmeticCriticalObstruction.amp_bounds
+#print axioms ArithmeticCriticalObstruction.basic_diag
+#print axioms ArithmeticCriticalObstruction.basic_eq
+#print axioms ArithmeticCriticalObstruction.basic_pd
+#print axioms ArithmeticCriticalObstruction.basic_floor
+#print axioms ArithmeticCriticalObstruction.raw_pos
+#print axioms ArithmeticCriticalObstruction.normSq_pos
+#print axioms ArithmeticCriticalObstruction.gain_pos
+#print axioms ArithmeticCriticalObstruction.level_pos
+#print axioms ArithmeticCriticalObstruction.level_sum
+#print axioms ArithmeticCriticalObstruction.stable_zero_poly
+#print axioms ArithmeticCriticalObstruction.simple_degree
+#print axioms ArithmeticCriticalObstruction.cancel_lead_degree
+#print axioms ArithmeticCriticalObstruction.simple_relation
+#print axioms ArithmeticCriticalObstruction.bundle
+#print axioms ArithmeticCriticalObstruction.scene
+#print axioms ArithmeticCriticalObstruction.stacked
+#print axioms ArithmeticCriticalObstruction.coeff
+#print axioms ArithmeticCriticalObstruction.scene_zero
+#print axioms ArithmeticCriticalObstruction.scene_value
+#print axioms ArithmeticCriticalObstruction.permBits
+#print axioms ArithmeticCriticalObstruction.stacked_perm
+#print axioms ArithmeticCriticalObstruction.perm_source
+#print axioms ArithmeticCriticalObstruction.MatrixName
+#print axioms ArithmeticCriticalObstruction.strict_name
+#print axioms ArithmeticCriticalObstruction.matrix_finite_precision
+#print axioms ArithmeticCriticalObstruction.projected_stability
+#print axioms ArithmeticCriticalObstruction.no_projected_cover
+#print axioms ArithmeticCriticalObstruction.no_algebraic_certificates
+#print axioms ArithmeticCriticalObstruction.level_ne
+#print axioms ArithmeticCriticalObstruction.row_conflict
+#print axioms ArithmeticCriticalObstruction.rows_distinct
+#print axioms ArithmeticCriticalObstruction.entry_formula
+#print axioms ArithmeticCriticalObstruction.family_cont
+#print axioms ArithmeticCriticalObstruction.route
+#print axioms ArithmeticCriticalObstruction.route_gram
+#print axioms ArithmeticCriticalObstruction.route_value
+#print axioms ArithmeticCriticalObstruction.enter_axis
+#print axioms ArithmeticCriticalObstruction.adjoin_value
+#print axioms ArithmeticCriticalObstruction.specialize_family
+#print axioms ArithmeticCriticalObstruction.gain_sq
+#print axioms ArithmeticCriticalObstruction.level_floor
+#print axioms ArithmeticCriticalObstruction.diag_herm
+#print axioms ArithmeticCriticalObstruction.sandwich_floor
+#print axioms ArithmeticCriticalObstruction.experiment_floor
+#print axioms ArithmeticCriticalObstruction.experiment_faithful
+#print axioms ArithmeticCriticalObstruction.target_average
+#print axioms ArithmeticCriticalObstruction.source_edge
+#print axioms ArithmeticCriticalObstruction.block_sufficient
+#print axioms ArithmeticCriticalObstruction.raw_axis
+#print axioms ArithmeticCriticalObstruction.axis_forms
+#print axioms ArithmeticCriticalObstruction.axis_rational_function
+#print axioms ArithmeticCriticalObstruction.no_pointwise_extension
+#print axioms ArithmeticCriticalObstruction.Omega
+#print axioms ArithmeticCriticalObstruction.RatPoint
+#print axioms ArithmeticCriticalObstruction.Accept
+#print axioms ArithmeticCriticalObstruction.RatRegion
+#print axioms ArithmeticCriticalObstruction.omega_open
+#print axioms ArithmeticCriticalObstruction.omega_exists
+#print axioms ArithmeticCriticalObstruction.region_exists
+#print axioms ArithmeticCriticalObstruction.omega_bounds
+#print axioms ArithmeticCriticalObstruction.dense_away_open
+#print axioms ArithmeticCriticalObstruction.boundaryAlgebra
+#print axioms ArithmeticCriticalObstruction.finiteTests
+#print axioms ArithmeticCriticalObstruction.finite_tests_bound
+#print axioms ArithmeticCriticalObstruction.no_finite_tests
+#print axioms ArithmeticCriticalObstruction.no_finite_extension
+#print axioms ArithmeticCriticalObstruction.finite_atom
+#print axioms ArithmeticCriticalObstruction.weak_readings
+#print axioms ArithmeticCriticalObstruction.strict_readings
+#print axioms ArithmeticCriticalObstruction.continuous_maximum
+#print axioms ArithmeticCriticalObstruction.continuous_minimum
+#print axioms ArithmeticCriticalObstruction.closed_every
+#print axioms ArithmeticCriticalObstruction.open_some
+#print axioms ArithmeticCriticalObstruction.compact_closed_some
+#print axioms ArithmeticCriticalObstruction.compact_open_every
+#print axioms ArithmeticCriticalObstruction.rejection_sides
+#print axioms ArithmeticCriticalObstruction.slice_component_single
+#print axioms ArithmeticCriticalObstruction.slice_marks_mem
+#print axioms ArithmeticCriticalObstruction.slice_components
+#print axioms ArithmeticCriticalObstruction.CurveBand
+#print axioms ArithmeticCriticalObstruction.CurveYes
+#print axioms ArithmeticCriticalObstruction.CurveNo
+#print axioms ArithmeticCriticalObstruction.log_five_two
+#print axioms ArithmeticCriticalObstruction.curve_anti
+#print axioms ArithmeticCriticalObstruction.curve_continuous
+#print axioms ArithmeticCriticalObstruction.curve_interval
+#print axioms ArithmeticCriticalObstruction.curve_positive_iff
+#print axioms ArithmeticCriticalObstruction.curve_negative_iff
+#print axioms ArithmeticCriticalObstruction.curve_split
+#print axioms ArithmeticCriticalObstruction.curve_countable
+#print axioms ArithmeticCriticalObstruction.curve_uncountable
+#print axioms ArithmeticCriticalObstruction.curve_dense
+#print axioms ArithmeticCriticalObstruction.curve_no_open
+#print axioms ArithmeticCriticalObstruction.Yes
+#print axioms ArithmeticCriticalObstruction.RealSamples
+#print axioms ArithmeticCriticalObstruction.region_dense
+#print axioms ArithmeticCriticalObstruction.yes_density
+#print axioms ArithmeticCriticalObstruction.no_density
+#print axioms ArithmeticCriticalObstruction.large_denominator_density
+#print axioms ArithmeticCriticalObstruction.rational_boundary
+#print axioms ArithmeticCriticalObstruction.real_boundary
+#print axioms ArithmeticCriticalObstruction.rootApprox
+#print axioms ArithmeticCriticalObstruction.signalApprox
+#print axioms ArithmeticCriticalObstruction.root_approx_bounds
+#print axioms ArithmeticCriticalObstruction.root_two_upper
+#print axioms ArithmeticCriticalObstruction.signal_tail
+#print axioms ArithmeticCriticalObstruction.signal_mem
+#print axioms ArithmeticCriticalObstruction.signal_irrat
+#print axioms ArithmeticCriticalObstruction.signal_close
+#print axioms ArithmeticCriticalObstruction.rawFrac
+#print axioms ArithmeticCriticalObstruction.ampFrac
+#print axioms ArithmeticCriticalObstruction.basicFrac
+#print axioms ArithmeticCriticalObstruction.entryFrac
+#print axioms ArithmeticCriticalObstruction.raw_frac
+#print axioms ArithmeticCriticalObstruction.basic_frac
+#print axioms ArithmeticCriticalObstruction.entry_frac
+#print axioms ArithmeticCriticalObstruction.rational_entries
+#print axioms ArithmeticCriticalObstruction.continuous_family
+#print axioms ArithmeticCriticalObstruction.rational_near
+#print axioms ArithmeticCriticalObstruction.rejected_fiber
+#print axioms ArithmeticCriticalObstruction.rejected_open
+#print axioms ArithmeticCriticalObstruction.curve_no_paths
+#print axioms ArithmeticCriticalObstruction.curve_no_certificates
+#print axioms ArithmeticCriticalObstruction.curve_log
+#print axioms ArithmeticCriticalObstruction.sign_stable
+#print axioms ArithmeticCriticalObstruction.slice_mark_root
+#print axioms ArithmeticCriticalObstruction.slice_degree_bound
+#print axioms ArithmeticCriticalObstruction.no_uniform_components
+#print axioms ArithmeticCriticalObstruction.rat_point_pow
+#print axioms ArithmeticCriticalObstruction.large_accept_open
+#print axioms ArithmeticCriticalObstruction.accepted_open
+#print axioms ArithmeticCriticalObstruction.WithinSteps
+#print axioms ArithmeticCriticalObstruction.within_limit
+#print axioms ArithmeticCriticalObstruction.precision_reduction
+#print axioms ArithmeticCriticalObstruction.precision_curve
+#print axioms ArithmeticCriticalObstruction.no_finite_precision_rule
+#print axioms ArithmeticCriticalObstruction.large_prime_fraction
+#print axioms ArithmeticCriticalObstruction.large_fraction_near
+#print axioms ArithmeticCriticalObstruction.log_ratio_pow
+#print axioms ArithmeticCriticalObstruction.accept_pow
+#print axioms ArithmeticCriticalObstruction.ratio_powers
+#print axioms ArithmeticCriticalObstruction.log_five_irrational
+#print axioms ArithmeticCriticalObstruction.accepted_denominator
+#print axioms ArithmeticCriticalObstruction.accepted_integer
+#print axioms ArithmeticCriticalObstruction.step_gt_two
+#print axioms ArithmeticCriticalObstruction.slice_bounds_two
+#print axioms ArithmeticCriticalObstruction.slice_irrat
+#print axioms ArithmeticCriticalObstruction.slice_log
+#print axioms ArithmeticCriticalObstruction.slice_power
+#print axioms ArithmeticCriticalObstruction.slice_inverse_power
+#print axioms ArithmeticCriticalObstruction.rational_slice
+#print axioms ArithmeticCriticalObstruction.slice_entries
+#print axioms ArithmeticCriticalObstruction.stopScan
+#print axioms ArithmeticCriticalObstruction.precisionData
+#print axioms ArithmeticCriticalObstruction.FirstHit
+#print axioms ArithmeticCriticalObstruction.scan_prefix
+#print axioms ArithmeticCriticalObstruction.precision_prefix
+#print axioms ArithmeticCriticalObstruction.scan_silent
+#print axioms ArithmeticCriticalObstruction.scan_first
+#print axioms ArithmeticCriticalObstruction.precision_first
+#print axioms ArithmeticCriticalObstruction.precision_still
+#print axioms ArithmeticCriticalObstruction.signLocus
+#print axioms ArithmeticCriticalObstruction.sign_interval_alternative
+#print axioms ArithmeticCriticalObstruction.no_countable_sign_paths
+#print axioms ArithmeticCriticalObstruction.curve_no_sign_cover
+#print axioms ArithmeticCriticalObstruction.sliceCount
+#print axioms ArithmeticCriticalObstruction.SliceCorrect
+#print axioms ArithmeticCriticalObstruction.step_gt
+#print axioms ArithmeticCriticalObstruction.step_rational
+#print axioms ArithmeticCriticalObstruction.slice_rational
+#print axioms ArithmeticCriticalObstruction.slice_bounds
+#print axioms ArithmeticCriticalObstruction.slice_marks_card
+#print axioms ArithmeticCriticalObstruction.slice_count_unbounded
+#print axioms ArithmeticCriticalObstruction.slice_mark
+#print axioms ArithmeticCriticalObstruction.curve_ring_countable
+#print axioms ArithmeticCriticalObstruction.curve_generic
+#print axioms ArithmeticCriticalObstruction.basic_relation
+#print axioms ArithmeticCriticalObstruction.eval_limit
+#print axioms ArithmeticCriticalObstruction.simple_root_signs
+#print axioms ArithmeticCriticalObstruction.approximate_roots

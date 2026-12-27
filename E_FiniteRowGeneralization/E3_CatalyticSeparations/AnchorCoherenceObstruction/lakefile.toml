@@ -12,13 +12,13 @@ allowNonModules = true
 moreLeanArgs = ["-j1"]
 globs = [
   "AnchorCoherenceObstruction",
-  "Blocks",
+  "AnchorCoherenceObstruction.Blocks",
   "Columns",
   "Domain",
   "Example",
   "Harmonic",
   "Modules",
-  "Obstruction",
+  "AnchorCoherenceObstruction.Obstruction",
   "Reduction",
   "Restrict",
   "Results",
