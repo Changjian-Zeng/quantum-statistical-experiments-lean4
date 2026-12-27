@@ -1,0 +1,1391 @@
+import NcAction
+import NcChoice
+import NcChoiceBase
+import NcChoiceBounds
+import NcChoiceEntropy
+import NcChoiceGamma
+import NcCost
+import NcCostBase
+import NcCostBasis
+import NcCostDef
+import NcCostExtend
+import NcCostFactors
+import NcCostFloor
+import NcCostLaws
+import NcCostLift
+import NcCostNoise
+import NcCostProduct
+import NcCostRebase
+import NcCostSingle
+import NcCostSpan
+import NcCostSuper
+import NcCostTensor
+import NcCostWeight
+import NcDecode
+import NcDecodeBase
+import NcDecodeDimension
+import NcDecodeEnv
+import NcDecodeIso
+import NcDecodeJoint
+import NcDecodeLocal
+import NcDecodeMatrix
+import NcDecodeSwap
+import NcDelta
+import NcDeltaBound
+import NcDeltaChannel
+import NcDim
+import NcDimBasis
+import NcDimBound
+import NcDimChannel
+import NcDimCount
+import NcDimDual
+import NcDimEntropy
+import NcDimLabels
+import NcDimLocal
+import NcDimNu
+import NcDimTape
+import NcDimZero
+import NcExtend
+import NcFloor
+import NcFloorAtom
+import NcFloorBase
+import NcFloorBound
+import NcFloorCP
+import NcFloorChannel
+import NcFloorChoi
+import NcFloorDecay
+import NcFloorDrop
+import NcFloorEstimate
+import NcFloorFactor
+import NcFloorHermitian
+import NcFloorLetter
+import NcFloorLower
+import NcFloorMix
+import NcFloorNorm
+import NcFloorOrder
+import NcFloorPower
+import NcFloorProjection
+import NcFloorRange
+import NcFloorRelative
+import NcFloorShuffle
+import NcFloorSupport
+import NcFloorTensor
+import NcFloorVectors
+import NcFloorWeighted
+import NcLayer
+import NcLayerChannel
+import NcLayerLocal
+import NcLayerSlice
+import NcLayerSupport
+import NcLift
+import NcLiftBound
+import NcLiftGrid
+import NcLiftLaws
+import NcLiftSupport
+import NcLiftTrace
+import NcManyRestrict
+import NcManyRestrictAction
+import NcManyRestrictFlip
+import NcManyRestrictHermitian
+import NcManyRestrictIdentity
+import NcManyRestrictInset
+import NcManyRestrictRange
+import NcManyRestrictStar
+import NcManyRestrictTensor
+import NcManySupport
+import NcManySupportLift
+import NcManySupportPair
+import NcManySupportPower
+import NcManySupportVec
+import NcManyTP
+import NcManyTrace
+import NcNoise
+import NcNoiseChannel
+import NcNoisePower
+import NcNoisePull
+import NcNoiseRange
+import NcPath
+import NcPathAlign
+import NcPathBound
+import NcPathCap
+import NcPathCorner
+import NcPathCost
+import NcPathCut
+import NcPathFrame
+import NcPathInduction
+import NcPathMix
+import NcPathPacket
+import NcPathReady
+import NcPathSlots
+import NcPathTree
+import NcPathWeights
+import NcRep
+import NcRepEquation
+import NcRepInverse
+import NcRepReport
+import NcRepSmall
+import NcReset
+import NcResetAbsorb
+import NcResetFloor
+import NcResetTrace
+import NxAdapt
+import NxAlpha
+import NxAlphaBounds
+import NxAlphaEntropy
+import NxAlphaScale
+import NxAlphaSmall
+import NxAlphaWindow
+import NxBalance
+import NxChain
+import NxChainDefs
+import NxChainExact
+import NxChainGoal
+import NxChainReserve
+import NxChainRow
+import NxCross
+import NxCrossEffect
+import NxCrossMask
+import NxCrossNear
+import NxCrossScale
+import NxCrossState
+import NxDegree
+import NxDegreeBase
+import NxDegreeBound
+import NxDegreeCarry
+import NxDegreeSide
+import NxDegreeState
+import NxDegreeTrace
+import NxFrame
+import NxFrameChannel
+import NxFrameLocal
+import NxGoal
+import NxGoalDelta
+import NxGoalIso
+import NxGoalSlot
+import NxGroup
+import NxGroupBase
+import NxGroupPath
+import NxGroupRec
+import NxGroupReport
+import NxGroupSolve
+import NxHigh
+import NxHighBalance
+import NxHighBase
+import NxHighDegree
+import NxHighFill
+import NxHighLegal
+import NxHighRare
+import NxHighSelect
+import NxHighSplit
+import NxHighTest
+import NxHighUnits
+import NxInd
+import NxIndAction
+import NxIndBase
+import NxIndProj
+import NxIndRec
+import NxIndUniform
+import NxIndUpper
+import NxLimit
+import NxLimitCost
+import NxLimitRate
+import NxLowBase
+import NxLowCode
+import NxLowCodeEncode
+import NxLowCodeMode
+import NxLowCodePick
+import NxLowEffect
+import NxLowGram
+import NxLowMap
+import NxLowPick
+import NxLowRare
+import NxLowSlots
+import NxLower
+import NxLowerEntry
+import NxLowerMap
+import NxRare
+import NxRareAction
+import NxRareBalance
+import NxRareDelta
+import NxRareFactor
+import NxRareRecord
+import NxRareSpace
+import NxRate
+import NxRateBase
+import NxRateRows
+import NxRebase
+import NxRestore
+import NxReturn
+import NxReturnBlocks
+import NxReturnChannel
+import NxReturnReport
+import NxRot
+import NxRotBase
+import NxRotDegree
+import NxRotFrame
+import NxRotReturn
+import NxRotTrace
+import NxSafe
+import NxSchedule
+import NxScheduleBase
+import NxScheduleDrive
+import NxScheduleReady
+import NxScheduleStep
+import NxSelect
+import NxSelectBalance
+import NxSelectBase
+import NxSelectChannel
+import NxSelectCoherent
+import NxSelectColumns
+import NxSelectDegree
+import NxSelectGram
+import NxSelectGroup
+import NxSelectHead
+import NxSelectJunk
+import NxSelectLow
+import NxSelectMerge
+import NxSelectPack
+import NxSelectPath
+import NxSelectPhysical
+import NxSelectPost
+import NxSelectRare
+import NxSelectRecord
+import NxSelectSplit
+import NxSelectTest
+import NxSelectUnion
+import NxSelectUnit
+import NxSheet
+import NxSheetHigh
+import NxSheetMain
+import NxSheetReady
+import NxSheetRot
+import NxSpectral
+import NxStep
+import NxUp
+import NxUpGood
+import NxWord
+import NxWordRare
+import NxZero
+import NxZeroBase
+import NxZeroInduction
+import NxZeroJoin
+import NxZeroPad
+import NxZeroPre
+import NxZeroSmall
+import NxZeroStage
+import NxZeroTape
+
+#print axioms NoncommutingTargetRates.action_add
+#print axioms NoncommutingTargetRates.action_smul
+#print axioms NoncommutingTargetRates.action_apply
+#print axioms NoncommutingTargetRates.action_grid
+#print axioms NoncommutingTargetRates.action_recover
+#print axioms NoncommutingTargetRates.ChoiceData
+#print axioms NoncommutingTargetRates.choice_parameters
+#print axioms NoncommutingTargetRates.ChoiceData.weight
+#print axioms NoncommutingTargetRates.ChoiceData.one_le
+#print axioms NoncommutingTargetRates.ChoiceData.series
+#print axioms NoncommutingTargetRates.choice_path
+#print axioms NoncommutingTargetRates.upper_count_lt
+#print axioms NoncommutingTargetRates.upper_count_eq
+#print axioms NoncommutingTargetRates.choice_gap_pos
+#print axioms NoncommutingTargetRates.choice_ratio
+#print axioms NoncommutingTargetRates.choice_seed
+#print axioms NoncommutingTargetRates.choice_log
+#print axioms NoncommutingTargetRates.ChoiceData.decay
+#print axioms NoncommutingTargetRates.ChoiceData.terminal
+#print axioms NoncommutingTargetRates.ChoiceData.series_at
+#print axioms NoncommutingTargetRates.choice_path_exp
+#print axioms NoncommutingTargetRates.choice_radius
+#print axioms NoncommutingTargetRates.choice_entropy
+#print axioms NoncommutingTargetRates.choice_series
+#print axioms NoncommutingTargetRates.ChoiceSpec
+#print axioms NoncommutingTargetRates.choice_rate
+#print axioms NoncommutingTargetRates.choice_rate_cancel
+#print axioms NoncommutingTargetRates.choice_lower_bound
+#print axioms NoncommutingTargetRates.choice_gamma
+#print axioms NoncommutingTargetRates.nu_test
+#print axioms NoncommutingTargetRates.nu_map_le
+#print axioms NoncommutingTargetRates.nu_norm_le
+#print axioms NoncommutingTargetRates.Space
+#print axioms NoncommutingTargetRates.OpIndex
+#print axioms NoncommutingTargetRates.Super
+#print axioms NoncommutingTargetRates.Letter
+#print axioms NoncommutingTargetRates.Atom
+#print axioms NoncommutingTargetRates.opPair
+#print axioms NoncommutingTargetRates.letter_weight_ge
+#print axioms NoncommutingTargetRates.atom_weight_ge
+#print axioms NoncommutingTargetRates.iso_entry
+#print axioms NoncommutingTargetRates.basis_grid_iso
+#print axioms NoncommutingTargetRates.basis_grid_vec
+#print axioms NoncommutingTargetRates.basis_grid_adj
+#print axioms NoncommutingTargetRates.Decomp
+#print axioms NoncommutingTargetRates.decomp_nonneg
+#print axioms NoncommutingTargetRates.nu_le
+#print axioms NoncommutingTargetRates.nu_le_decomp
+#print axioms NoncommutingTargetRates.nu_atom_le
+#print axioms NoncommutingTargetRates.dim_cd_entry
+#print axioms NoncommutingTargetRates.letter_extend
+#print axioms NoncommutingTargetRates.nu_extend_atom
+#print axioms NoncommutingTargetRates.nu_extend
+#print axioms NoncommutingTargetRates.tensor_expansion
+#print axioms NoncommutingTargetRates.nu_tensor
+#print axioms NoncommutingTargetRates.floor_tau_entry
+#print axioms NoncommutingTargetRates.noise_slot_bound
+#print axioms NoncommutingTargetRates.noise_slot_eq
+#print axioms NoncommutingTargetRates.floor_letter_cost
+#print axioms NoncommutingTargetRates.le_mul_nu
+#print axioms NoncommutingTargetRates.nu_add_le
+#print axioms NoncommutingTargetRates.nu_smul_le
+#print axioms NoncommutingTargetRates.nu_zero
+#print axioms NoncommutingTargetRates.nu_sum_le
+#print axioms NoncommutingTargetRates.nu_atom_sum
+#print axioms NoncommutingTargetRates.nu_lift
+#print axioms NoncommutingTargetRates.super_trace_sum
+#print axioms NoncommutingTargetRates.nu_floor_trace
+#print axioms NoncommutingTargetRates.nu_floor
+#print axioms NoncommutingTargetRates.nu_atom_mul
+#print axioms NoncommutingTargetRates.nu_mul_atom_right
+#print axioms NoncommutingTargetRates.nu_mul_le
+#print axioms NoncommutingTargetRates.rebase_add
+#print axioms NoncommutingTargetRates.rebase_smul
+#print axioms NoncommutingTargetRates.rebase_apply
+#print axioms NoncommutingTargetRates.rebase_one
+#print axioms NoncommutingTargetRates.rebase_unit
+#print axioms NoncommutingTargetRates.nu_rebase
+#print axioms NoncommutingTargetRates.LetterCost
+#print axioms NoncommutingTargetRates.LetterCost.atom
+#print axioms NoncommutingTargetRates.LetterCost.one
+#print axioms NoncommutingTargetRates.LetterCost.mono
+#print axioms NoncommutingTargetRates.LetterCost.add
+#print axioms NoncommutingTargetRates.LetterCost.smul
+#print axioms NoncommutingTargetRates.LetterCost.entry
+#print axioms NoncommutingTargetRates.basisAtom
+#print axioms NoncommutingTargetRates.letter_grid
+#print axioms NoncommutingTargetRates.basis_atom_eq
+#print axioms NoncommutingTargetRates.basis_atom_sum
+#print axioms NoncommutingTargetRates.decomp_exists
+#print axioms NoncommutingTargetRates.nu_nonneg
+#print axioms NoncommutingTargetRates.le_nu
+#print axioms NoncommutingTargetRates.super_apply
+#print axioms NoncommutingTargetRates.super_comp
+#print axioms NoncommutingTargetRates.super_injective
+#print axioms NoncommutingTargetRates.unit_join
+#print axioms NoncommutingTargetRates.letter_join
+#print axioms NoncommutingTargetRates.tensor_multiply
+#print axioms NoncommutingTargetRates.tensor_scalars
+#print axioms NoncommutingTargetRates.atom_join
+#print axioms NoncommutingTargetRates.letter_weight_mono
+#print axioms NoncommutingTargetRates.atom_weight_mono
+#print axioms NoncommutingTargetRates.nu_mono
+#print axioms NoncommutingTargetRates.dim_cd_mono
+#print axioms NoncommutingTargetRates.dim_cd_one
+#print axioms NoncommutingTargetRates.dim_cd_weight
+#print axioms NoncommutingTargetRates.iso_card
+#print axioms NoncommutingTargetRates.nu_rebase_dim
+#print axioms NoncommutingTargetRates.nu_rebase_lift
+#print axioms NoncommutingTargetRates.decode_support
+#print axioms NoncommutingTargetRates.decode_reverse
+#print axioms NoncommutingTargetRates.decode_channel
+#print axioms NoncommutingTargetRates.sparseMask
+#print axioms NoncommutingTargetRates.Sparse
+#print axioms NoncommutingTargetRates.Register
+#print axioms NoncommutingTargetRates.sparseMask_mem
+#print axioms NoncommutingTargetRates.sparseEncode
+#print axioms NoncommutingTargetRates.sparseTape
+#print axioms NoncommutingTargetRates.sparseRead
+#print axioms NoncommutingTargetRates.sparseDecode
+#print axioms NoncommutingTargetRates.sparseWrite
+#print axioms NoncommutingTargetRates.sparseExtend
+#print axioms NoncommutingTargetRates.sparseRead_mask
+#print axioms NoncommutingTargetRates.sparseRead_valid
+#print axioms NoncommutingTargetRates.sparseTape_eq
+#print axioms NoncommutingTargetRates.register_dim
+#print axioms NoncommutingTargetRates.register_dim_le
+#print axioms NoncommutingTargetRates.sparse_dimensions
+#print axioms NoncommutingTargetRates.tape_kraus
+#print axioms NoncommutingTargetRates.tape_apply
+#print axioms NoncommutingTargetRates.tape_restrict
+#print axioms NoncommutingTargetRates.tape_embed
+#print axioms NoncommutingTargetRates.sparse_encode_iso
+#print axioms NoncommutingTargetRates.sparse_decode_iso
+#print axioms NoncommutingTargetRates.sparse_extend_iso
+#print axioms NoncommutingTargetRates.sparse_extend_matrix
+#print axioms NoncommutingTargetRates.wide_decode_block
+#print axioms NoncommutingTargetRates.wide_decode_local
+#print axioms NoncommutingTargetRates.wide_decode_restrict
+#print axioms NoncommutingTargetRates.SlotsOn
+#print axioms NoncommutingTargetRates.tapeOn
+#print axioms NoncommutingTargetRates.sparseTape_on
+#print axioms NoncommutingTargetRates.sparseWrite_iff
+#print axioms NoncommutingTargetRates.slots_diag
+#print axioms NoncommutingTargetRates.sparseExtend_local
+#print axioms NoncommutingTargetRates.bmat_gram
+#print axioms NoncommutingTargetRates.bmat_comp
+#print axioms NoncommutingTargetRates.bmat_fixed
+#print axioms NoncommutingTargetRates.bmat_channel_reverse
+#print axioms NoncommutingTargetRates.bmat_channel_support
+#print axioms NoncommutingTargetRates.sparseRead_record
+#print axioms NoncommutingTargetRates.sparseDecode_injective
+#print axioms NoncommutingTargetRates.sparseExtend_injective
+#print axioms NoncommutingTargetRates.sparseExtend_restrict
+#print axioms NoncommutingTargetRates.sparseEncode_fill
+#print axioms NoncommutingTargetRates.sparseDecode_reverse
+#print axioms NoncommutingTargetRates.sparseEncode_injective
+#print axioms NoncommutingTargetRates.delta_correct
+#print axioms NoncommutingTargetRates.delta_exact
+#print axioms NoncommutingTargetRates.delta_inverse
+#print axioms NoncommutingTargetRates.delta_exp
+#print axioms NoncommutingTargetRates.delta_support
+#print axioms NoncommutingTargetRates.delta_star
+#print axioms NoncommutingTargetRates.delta_trace
+#print axioms NoncommutingTargetRates.delta_norm
+#print axioms NoncommutingTargetRates.delta_mix
+#print axioms NoncommutingTargetRates.delta_channel
+#print axioms NoncommutingTargetRates.delta_identity
+#print axioms NoncommutingTargetRates.register_exp
+#print axioms NoncommutingTargetRates.dim_decode_nu
+#print axioms NoncommutingTargetRates.dim_decode_exp
+#print axioms NoncommutingTargetRates.dim_channel_exp
+#print axioms NoncommutingTargetRates.dim_channel_log
+#print axioms NoncommutingTargetRates.dim_transform_norm
+#print axioms NoncommutingTargetRates.dim_basis_unit
+#print axioms NoncommutingTargetRates.dim_transform_sum
+#print axioms NoncommutingTargetRates.dim_decomp
+#print axioms NoncommutingTargetRates.dim_super_bound
+#print axioms NoncommutingTargetRates.dim_scale
+#print axioms NoncommutingTargetRates.dim_scale_one
+#print axioms NoncommutingTargetRates.dim_super_pair
+#print axioms NoncommutingTargetRates.dim_cp_entry
+#print axioms NoncommutingTargetRates.dim_cp_diagonal
+#print axioms NoncommutingTargetRates.dim_cp_partial
+#print axioms NoncommutingTargetRates.dim_cp_norm
+#print axioms NoncommutingTargetRates.KrausDegree
+#print axioms NoncommutingTargetRates.dim_cp_vanish
+#print axioms NoncommutingTargetRates.smallSets
+#print axioms NoncommutingTargetRates.mem_smallSets
+#print axioms NoncommutingTargetRates.dim_sets
+#print axioms NoncommutingTargetRates.dim_series_pair
+#print axioms NoncommutingTargetRates.SlotPair
+#print axioms NoncommutingTargetRates.dimSupport
+#print axioms NoncommutingTargetRates.mem_dimSupport
+#print axioms NoncommutingTargetRates.dual_size
+#print axioms NoncommutingTargetRates.dual_diag
+#print axioms NoncommutingTargetRates.dual_sum
+#print axioms NoncommutingTargetRates.dual_norm_prod
+#print axioms NoncommutingTargetRates.dim_weight
+#print axioms NoncommutingTargetRates.dim_series_nonneg
+#print axioms NoncommutingTargetRates.dim_series_mono
+#print axioms NoncommutingTargetRates.dim_pow
+#print axioms NoncommutingTargetRates.dim_entropy_pos
+#print axioms NoncommutingTargetRates.dim_entropy
+#print axioms NoncommutingTargetRates.dim_fiber
+#print axioms NoncommutingTargetRates.dim_labels
+#print axioms NoncommutingTargetRates.SlotsOn.dim_low
+#print axioms NoncommutingTargetRates.dim_local_zero
+#print axioms NoncommutingTargetRates.dim_low_zero
+#print axioms NoncommutingTargetRates.dim_cp_nu
+#print axioms NoncommutingTargetRates.dim_channel_nu
+#print axioms NoncommutingTargetRates.dim_cp_exp
+#print axioms NoncommutingTargetRates.dim_cp_log
+#print axioms NoncommutingTargetRates.tape_unit_gram
+#print axioms NoncommutingTargetRates.tape_unit_apply
+#print axioms NoncommutingTargetRates.tape_block_diagonal
+#print axioms NoncommutingTargetRates.tape_degree
+#print axioms NoncommutingTargetRates.dim_decode_degree
+#print axioms NoncommutingTargetRates.dim_decode_norm
+#print axioms NoncommutingTargetRates.dim_zero_at
+#print axioms NoncommutingTargetRates.dim_slots_off
+#print axioms NoncommutingTargetRates.extend_add
+#print axioms NoncommutingTargetRates.extend_smul
+#print axioms NoncommutingTargetRates.unit_expansion
+#print axioms NoncommutingTargetRates.extend_at
+#print axioms NoncommutingTargetRates.extend_tensor
+#print axioms NoncommutingTargetRates.floor_scale_mul
+#print axioms NoncommutingTargetRates.floor_recover
+#print axioms NoncommutingTargetRates.floor_estimate
+#print axioms NoncommutingTargetRates.floor_relative
+#print axioms NoncommutingTargetRates.floor_atom_choi
+#print axioms NoncommutingTargetRates.floor_tensor_sandwich
+#print axioms NoncommutingTargetRates.floor_scale_star
+#print axioms NoncommutingTargetRates.FloorFactor.atom
+#print axioms NoncommutingTargetRates.floor_slot_lift
+#print axioms NoncommutingTargetRates.floor_atom_support
+#print axioms NoncommutingTargetRates.floor_map_apply
+#print axioms NoncommutingTargetRates.floor_p_adj
+#print axioms NoncommutingTargetRates.floor_p_idem
+#print axioms NoncommutingTargetRates.floor_p_trace
+#print axioms NoncommutingTargetRates.floor_map_trace
+#print axioms NoncommutingTargetRates.floor_vec_bound
+#print axioms NoncommutingTargetRates.floor_vec_diff
+#print axioms NoncommutingTargetRates.floor_k_cap
+#print axioms NoncommutingTargetRates.floor_choi_scale
+#print axioms NoncommutingTargetRates.floor_choi_le
+#print axioms NoncommutingTargetRates.floor_choi_adj
+#print axioms NoncommutingTargetRates.floor_lower
+#print axioms NoncommutingTargetRates.floor_cp_from_lower
+#print axioms NoncommutingTargetRates.floor_residual_half
+#print axioms NoncommutingTargetRates.floor_one_trace
+#print axioms NoncommutingTargetRates.floor_tr_pair
+#print axioms NoncommutingTargetRates.floor_super_trace
+#print axioms NoncommutingTargetRates.floor_super_channel
+#print axioms NoncommutingTargetRates.floor_choi
+#print axioms NoncommutingTargetRates.floor_h_mulvec
+#print axioms NoncommutingTargetRates.floor_h_adj
+#print axioms NoncommutingTargetRates.floor_h_idem
+#print axioms NoncommutingTargetRates.floor_h_psd
+#print axioms NoncommutingTargetRates.floor_choi_psd
+#print axioms NoncommutingTargetRates.floor_channel
+#print axioms NoncommutingTargetRates.floor_decay_bound
+#print axioms NoncommutingTargetRates.floor_decay_eventually
+#print axioms NoncommutingTargetRates.floor_mix_decay
+#print axioms NoncommutingTargetRates.floor_symm
+#print axioms NoncommutingTargetRates.floor_symm_image
+#print axioms NoncommutingTargetRates.floor_error_le
+#print axioms NoncommutingTargetRates.floor_matrix_drop
+#print axioms NoncommutingTargetRates.floor_choi_sum
+#print axioms NoncommutingTargetRates.floor_decomp
+#print axioms NoncommutingTargetRates.floor_lift_support
+#print axioms NoncommutingTargetRates.FloorFactor.estimate
+#print axioms NoncommutingTargetRates.FloorFactor
+#print axioms NoncommutingTargetRates.floor_root
+#print axioms NoncommutingTargetRates.floor_factor
+#print axioms NoncommutingTargetRates.floor_of_star
+#print axioms NoncommutingTargetRates.floor_channel_star
+#print axioms NoncommutingTargetRates.floor_extend_hermitian
+#print axioms NoncommutingTargetRates.floor_weighted_hermitian
+#print axioms NoncommutingTargetRates.floor_mix_hermitian
+#print axioms NoncommutingTargetRates.floor_mix_cp
+#print axioms NoncommutingTargetRates.floor_dim_cap
+#print axioms NoncommutingTargetRates.floor_local_factor
+#print axioms NoncommutingTargetRates.floor_lift_bound
+#print axioms NoncommutingTargetRates.floor_slot_id
+#print axioms NoncommutingTargetRates.FloorFactor.letter
+#print axioms NoncommutingTargetRates.floor_mix_estimate
+#print axioms NoncommutingTargetRates.floor_mix_lower
+#print axioms NoncommutingTargetRates.floor_mix_channel
+#print axioms NoncommutingTargetRates.floor_mix_apply
+#print axioms NoncommutingTargetRates.floor_norm_iff
+#print axioms NoncommutingTargetRates.floor_order_norm
+#print axioms NoncommutingTargetRates.floor_tensor_norm
+#print axioms NoncommutingTargetRates.floor_sandwich_le
+#print axioms NoncommutingTargetRates.floor_order_convert
+#print axioms NoncommutingTargetRates.floor_scalar
+#print axioms NoncommutingTargetRates.floor_order
+#print axioms NoncommutingTargetRates.floor_range_eq
+#print axioms NoncommutingTargetRates.floor_tensor_scale
+#print axioms NoncommutingTargetRates.floor_tensor_one
+#print axioms NoncommutingTargetRates.floor_const_mono
+#print axioms NoncommutingTargetRates.floor_power_order
+#print axioms NoncommutingTargetRates.floor_power_adj
+#print axioms NoncommutingTargetRates.floor_power_idem
+#print axioms NoncommutingTargetRates.floor_power_fixed
+#print axioms NoncommutingTargetRates.floor_k_adj
+#print axioms NoncommutingTargetRates.floor_hk
+#print axioms NoncommutingTargetRates.floor_kh
+#print axioms NoncommutingTargetRates.floor_kq
+#print axioms NoncommutingTargetRates.floor_kv
+#print axioms NoncommutingTargetRates.floor_k_idem
+#print axioms NoncommutingTargetRates.floor_k_psd
+#print axioms NoncommutingTargetRates.floor_k_choi
+#print axioms NoncommutingTargetRates.floor_choi_k
+#print axioms NoncommutingTargetRates.floor_p_iff
+#print axioms NoncommutingTargetRates.floor_k_out
+#print axioms NoncommutingTargetRates.floor_combo
+#print axioms NoncommutingTargetRates.floor_vec_combo
+#print axioms NoncommutingTargetRates.floor_k_iff
+#print axioms NoncommutingTargetRates.floor_range_fixed
+#print axioms NoncommutingTargetRates.floor_choi_support
+#print axioms NoncommutingTargetRates.FloorFactor.restore
+#print axioms NoncommutingTargetRates.FloorFactor.norm
+#print axioms NoncommutingTargetRates.FloorFactor.dom
+#print axioms NoncommutingTargetRates.floor_single_norm
+#print axioms NoncommutingTargetRates.floor_entry_norm
+#print axioms NoncommutingTargetRates.FloorIndex
+#print axioms NoncommutingTargetRates.floorPair
+#print axioms NoncommutingTargetRates.floor_slot_choi
+#print axioms NoncommutingTargetRates.floor_shuffle
+#print axioms NoncommutingTargetRates.floor_shuffle_tensor
+#print axioms NoncommutingTargetRates.floor_tensor_const
+#print axioms NoncommutingTargetRates.floor_power
+#print axioms NoncommutingTargetRates.floor_action_shuffle
+#print axioms NoncommutingTargetRates.floor_action_pos
+#print axioms NoncommutingTargetRates.floor_power_psd
+#print axioms NoncommutingTargetRates.floor_power_range
+#print axioms NoncommutingTargetRates.floor_tensor_mul
+#print axioms NoncommutingTargetRates.floor_tensor_star
+#print axioms NoncommutingTargetRates.floor_tensor_step
+#print axioms NoncommutingTargetRates.floor_tensor_empty
+#print axioms NoncommutingTargetRates.floor_tensor_psd
+#print axioms NoncommutingTargetRates.floor_submatrix_mono
+#print axioms NoncommutingTargetRates.floor_tensor_mono
+#print axioms NoncommutingTargetRates.floor_dot
+#print axioms NoncommutingTargetRates.floor_u_dot
+#print axioms NoncommutingTargetRates.floor_q_dot
+#print axioms NoncommutingTargetRates.floor_q_orth
+#print axioms NoncommutingTargetRates.floor_fixed
+#print axioms NoncommutingTargetRates.floor_vec_sub
+#print axioms NoncommutingTargetRates.floor_vec_act
+#print axioms NoncommutingTargetRates.floor_vec_square
+#print axioms NoncommutingTargetRates.floor_vec_left
+#print axioms NoncommutingTargetRates.floor_vec_right
+#print axioms NoncommutingTargetRates.floor_combo_bound
+#print axioms NoncommutingTargetRates.floor_weight_sandwich
+#print axioms NoncommutingTargetRates.floor_mix_choi
+#print axioms NoncommutingTargetRates.decode_grid_channel
+#print axioms NoncommutingTargetRates.local_balance
+#print axioms NoncommutingTargetRates.local_layer
+#print axioms NoncommutingTargetRates.layer_channel
+#print axioms NoncommutingTargetRates.sparseSafe
+#print axioms NoncommutingTargetRates.local_slice_tp
+#print axioms NoncommutingTargetRates.local_slice_reverse
+#print axioms NoncommutingTargetRates.slice_apply
+#print axioms NoncommutingTargetRates.slice_channel
+#print axioms NoncommutingTargetRates.slice_back
+#print axioms NoncommutingTargetRates.layer_support
+#print axioms NoncommutingTargetRates.layer_carries
+#print axioms NoncommutingTargetRates.inset_add
+#print axioms NoncommutingTargetRates.inset_smul
+#print axioms NoncommutingTargetRates.pull_add
+#print axioms NoncommutingTargetRates.pull_smul
+#print axioms NoncommutingTargetRates.lift_add
+#print axioms NoncommutingTargetRates.lift_smul
+#print axioms NoncommutingTargetRates.single_entry
+#print axioms NoncommutingTargetRates.grid_unit
+#print axioms NoncommutingTargetRates.inset_bound
+#print axioms NoncommutingTargetRates.pull_unit
+#print axioms NoncommutingTargetRates.pair_le_unit
+#print axioms NoncommutingTargetRates.grid_unit_trace
+#print axioms NoncommutingTargetRates.lift_slot_bound
+#print axioms NoncommutingTargetRates.grid_add
+#print axioms NoncommutingTargetRates.grid_smul
+#print axioms NoncommutingTargetRates.grid_apply
+#print axioms NoncommutingTargetRates.grid_one
+#print axioms NoncommutingTargetRates.grid_id
+#print axioms NoncommutingTargetRates.grid_inverse
+#print axioms NoncommutingTargetRates.grid_recover
+#print axioms NoncommutingTargetRates.lift_grid_entry
+#print axioms NoncommutingTargetRates.lift_grid_sum
+#print axioms NoncommutingTargetRates.lift_grid_scale
+#print axioms NoncommutingTargetRates.lift_slot_apply
+#print axioms NoncommutingTargetRates.lift_slot_one
+#print axioms NoncommutingTargetRates.inset_star
+#print axioms NoncommutingTargetRates.pull_star
+#print axioms NoncommutingTargetRates.pull_inset
+#print axioms NoncommutingTargetRates.inset_trace
+#print axioms NoncommutingTargetRates.pull_trace
+#print axioms NoncommutingTargetRates.lift_apply
+#print axioms NoncommutingTargetRates.lift_restrict
+#print axioms NoncommutingTargetRates.lift_trace
+#print axioms NoncommutingTargetRates.lift_tp
+#print axioms NoncommutingTargetRates.lift_identity
+#print axioms NoncommutingTargetRates.lift_star
+#print axioms NoncommutingTargetRates.corner_choi
+#print axioms NoncommutingTargetRates.choi_sub_id
+#print axioms NoncommutingTargetRates.lift_choi_support
+#print axioms NoncommutingTargetRates.super_trace_at
+#print axioms NoncommutingTargetRates.trace_characterization
+#print axioms NoncommutingTargetRates.tr_tensor
+#print axioms NoncommutingTargetRates.tr_lift_slot
+#print axioms NoncommutingTargetRates.many_hermitian
+#print axioms NoncommutingTargetRates.many_corner
+#print axioms NoncommutingTargetRates.many_support
+#print axioms NoncommutingTargetRates.action_sum_super
+#print axioms NoncommutingTargetRates.action_smul_super
+#print axioms NoncommutingTargetRates.many_inset_sum
+#print axioms NoncommutingTargetRates.many_inset_smul
+#print axioms NoncommutingTargetRates.lift_grid_restrict
+#print axioms NoncommutingTargetRates.many_restrict_tensor
+#print axioms NoncommutingTargetRates.many_restrict_simple
+#print axioms NoncommutingTargetRates.flipOp
+#print axioms NoncommutingTargetRates.flip_grid_apply
+#print axioms NoncommutingTargetRates.flip_lift
+#print axioms NoncommutingTargetRates.lift_flip_grid
+#print axioms NoncommutingTargetRates.flip_super_tensor
+#print axioms NoncommutingTargetRates.flip_star_unit
+#print axioms NoncommutingTargetRates.flip_star_action
+#print axioms NoncommutingTargetRates.many_star
+#print axioms NoncommutingTargetRates.linear_star_of_hermitian
+#print axioms NoncommutingTargetRates.super_id
+#print axioms NoncommutingTargetRates.super_tensor_one
+#print axioms NoncommutingTargetRates.many_extend_one
+#print axioms NoncommutingTargetRates.many_identity
+#print axioms NoncommutingTargetRates.manyIn
+#print axioms NoncommutingTargetRates.many_injective
+#print axioms NoncommutingTargetRates.many_inset_inside
+#print axioms NoncommutingTargetRates.many_inset_away
+#print axioms NoncommutingTargetRates.many_in_bad
+#print axioms NoncommutingTargetRates.many_inset_tensor
+#print axioms NoncommutingTargetRates.many_restrict_super
+#print axioms NoncommutingTargetRates.many_restrict
+#print axioms NoncommutingTargetRates.flip_super_sum
+#print axioms NoncommutingTargetRates.flip_super_smul
+#print axioms NoncommutingTargetRates.extend_flip_super
+#print axioms NoncommutingTargetRates.star_flip_super
+#print axioms NoncommutingTargetRates.space_unit_tensor
+#print axioms NoncommutingTargetRates.action_tensor
+#print axioms NoncommutingTargetRates.super_unit_tensor
+#print axioms NoncommutingTargetRates.many_kraus_support
+#print axioms NoncommutingTargetRates.many_kraus_range
+#print axioms NoncommutingTargetRates.many_cp_support
+#print axioms NoncommutingTargetRates.many_cp_range
+#print axioms NoncommutingTargetRates.many_fixed_of_range
+#print axioms NoncommutingTargetRates.many_cp_contains
+#print axioms NoncommutingTargetRates.many_unit_support
+#print axioms NoncommutingTargetRates.many_atom_both
+#print axioms NoncommutingTargetRates.many_extend_both
+#print axioms NoncommutingTargetRates.many_action_both
+#print axioms NoncommutingTargetRates.many_lift_support
+#print axioms NoncommutingTargetRates.manyPair
+#print axioms NoncommutingTargetRates.many_shuffle
+#print axioms NoncommutingTargetRates.many_shuffle_tensor
+#print axioms NoncommutingTargetRates.many_adj
+#print axioms NoncommutingTargetRates.many_idem
+#print axioms NoncommutingTargetRates.many_support_pair
+#print axioms NoncommutingTargetRates.many_unit_pair
+#print axioms NoncommutingTargetRates.many_fixed_pair
+#print axioms NoncommutingTargetRates.many_slot_contain
+#print axioms NoncommutingTargetRates.many_space_shuffle
+#print axioms NoncommutingTargetRates.many_space_one
+#print axioms NoncommutingTargetRates.many_space_mul
+#print axioms NoncommutingTargetRates.many_space_support
+#print axioms NoncommutingTargetRates.many_vec_sum
+#print axioms NoncommutingTargetRates.many_vec_sandwich
+#print axioms NoncommutingTargetRates.many_vec_zero
+#print axioms NoncommutingTargetRates.many_kraus_vec
+#print axioms NoncommutingTargetRates.many_vec_consequence
+#print axioms NoncommutingTargetRates.many_tp
+#print axioms NoncommutingTargetRates.tr_extend_tensor
+#print axioms NoncommutingTargetRates.tr_extend
+#print axioms NoncommutingTargetRates.noise_power_channel
+#print axioms NoncommutingTargetRates.noise_power_cptp
+#print axioms NoncommutingTargetRates.noise_power_apply
+#print axioms NoncommutingTargetRates.noise_power_support
+#print axioms NoncommutingTargetRates.noise_power_comp
+#print axioms NoncommutingTargetRates.noise_tensor_range
+#print axioms NoncommutingTargetRates.noise_space_state
+#print axioms NoncommutingTargetRates.noise_delta
+#print axioms NoncommutingTargetRates.noise_p_positive
+#print axioms NoncommutingTargetRates.noise_q_positive
+#print axioms NoncommutingTargetRates.noise_single_positive
+#print axioms NoncommutingTargetRates.noise_pull_channel
+#print axioms NoncommutingTargetRates.noise_tau_state
+#print axioms NoncommutingTargetRates.noise_apply
+#print axioms NoncommutingTargetRates.noise_formula
+#print axioms NoncommutingTargetRates.noise_trace
+#print axioms NoncommutingTargetRates.noise_choi
+#print axioms NoncommutingTargetRates.noise_channel
+#print axioms NoncommutingTargetRates.noise_supported
+#print axioms NoncommutingTargetRates.noise_lift_tensor
+#print axioms NoncommutingTargetRates.noise_lift_power
+#print axioms NoncommutingTargetRates.noise_lift_trace
+#print axioms NoncommutingTargetRates.noise_lift_channel
+#print axioms NoncommutingTargetRates.noise_lift_support
+#print axioms NoncommutingTargetRates.noise_lift_comp
+#print axioms NoncommutingTargetRates.noise_pull_add
+#print axioms NoncommutingTargetRates.noise_pull_scale
+#print axioms NoncommutingTargetRates.noise_pull_trace
+#print axioms NoncommutingTargetRates.noise_pull_supported
+#print axioms NoncommutingTargetRates.noise_pull_fixed
+#print axioms NoncommutingTargetRates.noise_q_trace
+#print axioms NoncommutingTargetRates.noise_pull_choi
+#print axioms NoncommutingTargetRates.noise_state_norm
+#print axioms NoncommutingTargetRates.noise_mix_state
+#print axioms NoncommutingTargetRates.noise_mix_dist
+#print axioms NoncommutingTargetRates.noise_state
+#print axioms NoncommutingTargetRates.noise_dominates
+#print axioms NoncommutingTargetRates.noise_range
+#print axioms NoncommutingTargetRates.noise_mixed
+#print axioms NoncommutingTargetRates.path_layer
+#print axioms NoncommutingTargetRates.PathReady.branch
+#print axioms NoncommutingTargetRates.path_aligned_cost
+#print axioms NoncommutingTargetRates.path_mix_eq
+#print axioms NoncommutingTargetRates.PathForm.aligned
+#print axioms NoncommutingTargetRates.path_limit_final
+#print axioms NoncommutingTargetRates.path_root
+#print axioms NoncommutingTargetRates.path_root_exp
+#print axioms NoncommutingTargetRates.path_coefficients
+#print axioms NoncommutingTargetRates.PathCap
+#print axioms NoncommutingTargetRates.path_register_one
+#print axioms NoncommutingTargetRates.path_series_one
+#print axioms NoncommutingTargetRates.path_register_series
+#print axioms NoncommutingTargetRates.PathCap.reduce
+#print axioms NoncommutingTargetRates.PathCap.register
+#print axioms NoncommutingTargetRates.PathCap.plain
+#print axioms NoncommutingTargetRates.frame_in
+#print axioms NoncommutingTargetRates.path_action_corner
+#print axioms NoncommutingTargetRates.path_action_mul
+#print axioms NoncommutingTargetRates.path_hcost
+#print axioms NoncommutingTargetRates.path_report_cost
+#print axioms NoncommutingTargetRates.path_decoder_apply
+#print axioms NoncommutingTargetRates.PathAligned
+#print axioms NoncommutingTargetRates.path_down_apply
+#print axioms NoncommutingTargetRates.path_down_grid
+#print axioms NoncommutingTargetRates.PathFrame
+#print axioms NoncommutingTargetRates.PathFrame.rev
+#print axioms NoncommutingTargetRates.PathFrame.card
+#print axioms NoncommutingTargetRates.path_down_cost
+#print axioms NoncommutingTargetRates.path_up_cost
+#print axioms NoncommutingTargetRates.PathWeights.step
+#print axioms NoncommutingTargetRates.path_induction
+#print axioms NoncommutingTargetRates.nu_sub_le
+#print axioms NoncommutingTargetRates.nu_real_le
+#print axioms NoncommutingTargetRates.nu_weighted_le
+#print axioms NoncommutingTargetRates.nu_floor_mix
+#print axioms NoncommutingTargetRates.path_scale
+#print axioms NoncommutingTargetRates.path_packet_cost
+#print axioms NoncommutingTargetRates.PathReady
+#print axioms NoncommutingTargetRates.choice_ready
+#print axioms NoncommutingTargetRates.PathReady.cost
+#print axioms NoncommutingTargetRates.PathFrame.q_card
+#print axioms NoncommutingTargetRates.PathCap.encoder
+#print axioms NoncommutingTargetRates.PathCap.encoder_le
+#print axioms NoncommutingTargetRates.PathCap.decoder
+#print axioms NoncommutingTargetRates.path_down_bound
+#print axioms NoncommutingTargetRates.PathForm
+#print axioms NoncommutingTargetRates.path_rank_lt
+#print axioms NoncommutingTargetRates.path_rank_le
+#print axioms NoncommutingTargetRates.path_limit_succ
+#print axioms NoncommutingTargetRates.path_limit_one
+#print axioms NoncommutingTargetRates.path_limit_mono
+#print axioms NoncommutingTargetRates.path_weight_succ
+#print axioms NoncommutingTargetRates.PathWeights
+#print axioms NoncommutingTargetRates.ChoiceData.path
+#print axioms NoncommutingTargetRates.PathWeights.down
+#print axioms NoncommutingTargetRates.rep_sum
+#print axioms NoncommutingTargetRates.rep_missing
+#print axioms NoncommutingTargetRates.rep_dist
+#print axioms NoncommutingTargetRates.action_sub_row
+#print axioms NoncommutingTargetRates.row_apply
+#print axioms NoncommutingTargetRates.row_mass
+#print axioms NoncommutingTargetRates.row_trace
+#print axioms NoncommutingTargetRates.row_balance
+#print axioms NoncommutingTargetRates.rep_row_le
+#print axioms NoncommutingTargetRates.rep_norm_le
+#print axioms NoncommutingTargetRates.rep_cut
+#print axioms NoncommutingTargetRates.rep_inverse
+#print axioms NoncommutingTargetRates.rep_exponential
+#print axioms NoncommutingTargetRates.rep_deviation
+#print axioms NoncommutingTargetRates.rep_weights
+#print axioms NoncommutingTargetRates.rep_small
+#print axioms NoncommutingTargetRates.reset_half
+#print axioms NoncommutingTargetRates.reset_support_unit
+#print axioms NoncommutingTargetRates.reset_support
+#print axioms NoncommutingTargetRates.reset_sum_support
+#print axioms NoncommutingTargetRates.reset_hermitian_le
+#print axioms NoncommutingTargetRates.reset_reserve
+#print axioms NoncommutingTargetRates.reset_absorb
+#print axioms NoncommutingTargetRates.reset_floor_shuffle
+#print axioms NoncommutingTargetRates.reset_floor_slot
+#print axioms NoncommutingTargetRates.reset_floor_lower
+#print axioms NoncommutingTargetRates.reset_half_lower
+#print axioms NoncommutingTargetRates.reset_apply
+#print axioms NoncommutingTargetRates.reset_choi
+#print axioms NoncommutingTargetRates.reset_choi_add
+#print axioms NoncommutingTargetRates.reset_tensor_mono
+#print axioms NoncommutingTargetRates.reset_choi_norm
+#print axioms NoncommutingTargetRates.reset_tp
+#print axioms NoncommutingTargetRates.slice_diagonal
+#print axioms NoncommutingTargetRates.frame_exists
+#print axioms NoncommutingTargetRates.alpha_parameters
+#print axioms NoncommutingTargetRates.AlphaBounds.child_length
+#print axioms NoncommutingTargetRates.AlphaBounds.selector_degree
+#print axioms NoncommutingTargetRates.AlphaBounds.shared_degree
+#print axioms NoncommutingTargetRates.AlphaBounds
+#print axioms NoncommutingTargetRates.alpha_bounds
+#print axioms NoncommutingTargetRates.AlphaBounds.selector
+#print axioms NoncommutingTargetRates.AlphaBounds.child
+#print axioms NoncommutingTargetRates.AlphaBounds.hit
+#print axioms NoncommutingTargetRates.AlphaBounds.shared
+#print axioms NoncommutingTargetRates.AlphaBounds.supplied
+#print axioms NoncommutingTargetRates.alpha_recursion
+#print axioms NoncommutingTargetRates.alpha_entropy_counts
+#print axioms NoncommutingTargetRates.alpha_entropy
+#print axioms NoncommutingTargetRates.alpha_scale
+#print axioms NoncommutingTargetRates.alpha_cap
+#print axioms NoncommutingTargetRates.alpha_eventual
+#print axioms NoncommutingTargetRates.alpha_small
+#print axioms NoncommutingTargetRates.AlphaWindow
+#print axioms NoncommutingTargetRates.alpha_width
+#print axioms NoncommutingTargetRates.alpha_floor
+#print axioms NoncommutingTargetRates.alpha_window
+#print axioms NoncommutingTargetRates.global_balance
+#print axioms NoncommutingTargetRates.chain_build
+#print axioms NoncommutingTargetRates.ChainRow
+#print axioms NoncommutingTargetRates.ChainGoal
+#print axioms NoncommutingTargetRates.encoderFor
+#print axioms NoncommutingTargetRates.frame_feed
+#print axioms NoncommutingTargetRates.chain_exact
+#print axioms NoncommutingTargetRates.chain_goal
+#print axioms NoncommutingTargetRates.chain_exp_bound
+#print axioms NoncommutingTargetRates.chain_reserve
+#print axioms NoncommutingTargetRates.chain_row
+#print axioms NoncommutingTargetRates.cross_free
+#print axioms NoncommutingTargetRates.cross_word_norm
+#print axioms NoncommutingTargetRates.cross_unit_bound
+#print axioms NoncommutingTargetRates.cross_effect
+#print axioms NoncommutingTargetRates.cross_hit
+#print axioms NoncommutingTargetRates.cross_kill
+#print axioms NoncommutingTargetRates.cross_mask
+#print axioms NoncommutingTargetRates.cross_pair
+#print axioms NoncommutingTargetRates.cross_adaptive
+#print axioms NoncommutingTargetRates.cross_near
+#print axioms NoncommutingTargetRates.cross_scale
+#print axioms NoncommutingTargetRates.cross_width
+#print axioms NoncommutingTargetRates.cross_cp_mem
+#print axioms NoncommutingTargetRates.cross_rare
+#print axioms NoncommutingTargetRates.cross_unit
+#print axioms NoncommutingTargetRates.cross_original
+#print axioms NoncommutingTargetRates.degree_carry
+#print axioms NoncommutingTargetRates.carry_super
+#print axioms NoncommutingTargetRates.degree_carry_nu
+#print axioms NoncommutingTargetRates.degree_embed
+#print axioms NoncommutingTargetRates.degree_slots
+#print axioms NoncommutingTargetRates.degree_space
+#print axioms NoncommutingTargetRates.SideDegree
+#print axioms NoncommutingTargetRates.side_degree_iff
+#print axioms NoncommutingTargetRates.degree_side
+#print axioms NoncommutingTargetRates.degree_tape
+#print axioms NoncommutingTargetRates.degree_env
+#print axioms NoncommutingTargetRates.degree_side_nu
+#print axioms NoncommutingTargetRates.degree_env_nu
+#print axioms NoncommutingTargetRates.degree_plain_nu
+#print axioms NoncommutingTargetRates.degree_state_trace_nu
+#print axioms NoncommutingTargetRates.carryAtom
+#print axioms NoncommutingTargetRates.carryStep
+#print axioms NoncommutingTargetRates.carrySide
+#print axioms NoncommutingTargetRates.carry_atom_apply
+#print axioms NoncommutingTargetRates.carry_atom_sum
+#print axioms NoncommutingTargetRates.carry_nu
+#print axioms NoncommutingTargetRates.side_relabel
+#print axioms NoncommutingTargetRates.side_scalar
+#print axioms NoncommutingTargetRates.degree_side_channel
+#print axioms NoncommutingTargetRates.side_mul
+#print axioms NoncommutingTargetRates.degree_comp
+#print axioms NoncommutingTargetRates.degree_pre
+#print axioms NoncommutingTargetRates.degree_post
+#print axioms NoncommutingTargetRates.degree_tape_channel
+#print axioms NoncommutingTargetRates.degree_state
+#print axioms NoncommutingTargetRates.degree_plain
+#print axioms NoncommutingTargetRates.degree_state_trace
+#print axioms NoncommutingTargetRates.degree_trace_apply
+#print axioms NoncommutingTargetRates.degree_trace
+#print axioms NoncommutingTargetRates.box_mul
+#print axioms NoncommutingTargetRates.frame_star
+#print axioms NoncommutingTargetRates.frame_conj
+#print axioms NoncommutingTargetRates.frame_identity
+#print axioms NoncommutingTargetRates.frame_gram
+#print axioms NoncommutingTargetRates.frame_rows
+#print axioms NoncommutingTargetRates.iso_channel
+#print axioms NoncommutingTargetRates.frame_unitary_channel
+#print axioms NoncommutingTargetRates.frame_image
+#print axioms NoncommutingTargetRates.frame_sparse
+#print axioms NoncommutingTargetRates.ChainGoal.target
+#print axioms NoncommutingTargetRates.chain_targets
+#print axioms NoncommutingTargetRates.goal_power
+#print axioms NoncommutingTargetRates.goal_power_cost
+#print axioms NoncommutingTargetRates.goal_space
+#print axioms NoncommutingTargetRates.goal_send
+#print axioms NoncommutingTargetRates.goal_delta
+#print axioms NoncommutingTargetRates.goal_state
+#print axioms NoncommutingTargetRates.goal_cost
+#print axioms NoncommutingTargetRates.goal_norm
+#print axioms NoncommutingTargetRates.goal_range_le
+#print axioms NoncommutingTargetRates.goal_range
+#print axioms NoncommutingTargetRates.goal_cancel
+#print axioms NoncommutingTargetRates.goal_mixed
+#print axioms NoncommutingTargetRates.goal_slot_state
+#print axioms NoncommutingTargetRates.goal_slot
+#print axioms NoncommutingTargetRates.group_solve_path
+#print axioms NoncommutingTargetRates.GroupRows
+#print axioms NoncommutingTargetRates.GroupBelow
+#print axioms NoncommutingTargetRates.GroupRest
+#print axioms NoncommutingTargetRates.groupSelf
+#print axioms NoncommutingTargetRates.GroupWeight
+#print axioms NoncommutingTargetRates.GroupFeed
+#print axioms NoncommutingTargetRates.group_partition
+#print axioms NoncommutingTargetRates.group_off
+#print axioms NoncommutingTargetRates.group_total
+#print axioms NoncommutingTargetRates.group_nonneg
+#print axioms NoncommutingTargetRates.group_path
+#print axioms NoncommutingTargetRates.group_plain
+#print axioms NoncommutingTargetRates.PathReady.group_branch
+#print axioms NoncommutingTargetRates.PathReady.group_layer
+#print axioms NoncommutingTargetRates.GroupStep
+#print axioms NoncommutingTargetRates.GroupPartial
+#print axioms NoncommutingTargetRates.group_extend
+#print axioms NoncommutingTargetRates.group_partial
+#print axioms NoncommutingTargetRates.group_recursion
+#print axioms NoncommutingTargetRates.group_norm
+#print axioms NoncommutingTargetRates.group_deviation
+#print axioms NoncommutingTargetRates.group_inverse
+#print axioms NoncommutingTargetRates.group_inverse_rows
+#print axioms NoncommutingTargetRates.group_weights
+#print axioms NoncommutingTargetRates.group_weighted
+#print axioms NoncommutingTargetRates.group_global
+#print axioms NoncommutingTargetRates.GroupTail
+#print axioms NoncommutingTargetRates.group_solve
+#print axioms NoncommutingTargetRates.high_shuffle
+#print axioms NoncommutingTargetRates.HighBranch
+#print axioms NoncommutingTargetRates.high_branch
+#print axioms NoncommutingTargetRates.high_plain
+#print axioms NoncommutingTargetRates.high_pair_cut
+#print axioms NoncommutingTargetRates.high_balance
+#print axioms NoncommutingTargetRates.HighPair
+#print axioms NoncommutingTargetRates.HighPair.back
+#print axioms NoncommutingTargetRates.HighPair.test_star
+#print axioms NoncommutingTargetRates.HighPair.test_square
+#print axioms NoncommutingTargetRates.HighPair.test_hit
+#print axioms NoncommutingTargetRates.HighPair.gap
+#print axioms NoncommutingTargetRates.HighChild
+#print axioms NoncommutingTargetRates.HighSplit.simple
+#print axioms NoncommutingTargetRates.HighSplit.degree
+#print axioms NoncommutingTargetRates.high_fill_gram
+#print axioms NoncommutingTargetRates.high_fill_fix
+#print axioms NoncommutingTargetRates.high_pow_gram
+#print axioms NoncommutingTargetRates.high_pow_fix
+#print axioms NoncommutingTargetRates.high_fill_expand
+#print axioms NoncommutingTargetRates.HighSplit.fill_degree
+#print axioms NoncommutingTargetRates.high_merge
+#print axioms NoncommutingTargetRates.HighSplit.merge
+#print axioms NoncommutingTargetRates.high_fill_cp
+#print axioms NoncommutingTargetRates.high_rare_part
+#print axioms NoncommutingTargetRates.HighSplit.rare_mode
+#print axioms NoncommutingTargetRates.HighSplit.rare
+#print axioms NoncommutingTargetRates.HighLayer
+#print axioms NoncommutingTargetRates.high_layer
+#print axioms NoncommutingTargetRates.HighLayer.main
+#print axioms NoncommutingTargetRates.HighLayer.test
+#print axioms NoncommutingTargetRates.HighSplit
+#print axioms NoncommutingTargetRates.high_split
+#print axioms NoncommutingTargetRates.HighSplit.word
+#print axioms NoncommutingTargetRates.HighSplit.sel
+#print axioms NoncommutingTargetRates.HighSplit.rest
+#print axioms NoncommutingTargetRates.HighSplit.reach
+#print axioms NoncommutingTargetRates.HighSplit.other
+#print axioms NoncommutingTargetRates.HighSplit.tensor
+#print axioms NoncommutingTargetRates.HighSplit.tens
+#print axioms NoncommutingTargetRates.HighSplit.embed
+#print axioms NoncommutingTargetRates.HighSplit.truncate
+#print axioms NoncommutingTargetRates.HighSplit.norm
+#print axioms NoncommutingTargetRates.HighSplit.test
+#print axioms NoncommutingTargetRates.high_reindex
+#print axioms NoncommutingTargetRates.high_unit
+#print axioms NoncommutingTargetRates.high_child
+#print axioms NoncommutingTargetRates.high_pair
+#print axioms NoncommutingTargetRates.high_pair_apply
+#print axioms NoncommutingTargetRates.ind_supplied
+#print axioms NoncommutingTargetRates.ind_at_target
+#print axioms NoncommutingTargetRates.ind_encode
+#print axioms NoncommutingTargetRates.ind_action
+#print axioms NoncommutingTargetRates.ind_fills
+#print axioms NoncommutingTargetRates.ind_tape
+#print axioms NoncommutingTargetRates.IndPlain.shared
+#print axioms NoncommutingTargetRates.Step
+#print axioms NoncommutingTargetRates.ind_proj_star
+#print axioms NoncommutingTargetRates.ind_proj_square
+#print axioms NoncommutingTargetRates.ind_proj_ne
+#print axioms NoncommutingTargetRates.ind_target_frame
+#print axioms NoncommutingTargetRates.IndRot.plain
+#print axioms NoncommutingTargetRates.ind_recurse
+#print axioms NoncommutingTargetRates.ind_plain
+#print axioms NoncommutingTargetRates.ind_shared
+#print axioms NoncommutingTargetRates.ind_rotate
+#print axioms NoncommutingTargetRates.IndPlain
+#print axioms NoncommutingTargetRates.IndRot
+#print axioms NoncommutingTargetRates.ind_empty
+#print axioms NoncommutingTargetRates.ind_common
+#print axioms NoncommutingTargetRates.ind_uniform
+#print axioms NoncommutingTargetRates.ind_rot
+#print axioms NoncommutingTargetRates.IndUp
+#print axioms NoncommutingTargetRates.ind_up_pair
+#print axioms NoncommutingTargetRates.ind_up_frame
+#print axioms NoncommutingTargetRates.IndEncoder
+#print axioms NoncommutingTargetRates.ind_up_encoder
+#print axioms NoncommutingTargetRates.ind_encode_uniform
+#print axioms NoncommutingTargetRates.limit_choice
+#print axioms NoncommutingTargetRates.limit_bound
+#print axioms NoncommutingTargetRates.limit_cost
+#print axioms NoncommutingTargetRates.limit_scales
+#print axioms NoncommutingTargetRates.limit_eventual
+#print axioms NoncommutingTargetRates.limit_parameters
+#print axioms NoncommutingTargetRates.limit_slope
+#print axioms NoncommutingTargetRates.limit_lower
+#print axioms NoncommutingTargetRates.low_product
+#print axioms NoncommutingTargetRates.low_tensor_single
+#print axioms NoncommutingTargetRates.low_code_mul
+#print axioms NoncommutingTargetRates.low_code
+#print axioms NoncommutingTargetRates.low_code_in
+#print axioms NoncommutingTargetRates.low_code_out
+#print axioms NoncommutingTargetRates.low_code_select
+#print axioms NoncommutingTargetRates.low_code_fix
+#print axioms NoncommutingTargetRates.low_code_mode_hit
+#print axioms NoncommutingTargetRates.low_code_mode
+#print axioms NoncommutingTargetRates.low_code_entry
+#print axioms NoncommutingTargetRates.low_code_inside
+#print axioms NoncommutingTargetRates.low_code_outside
+#print axioms NoncommutingTargetRates.low_code_pick
+#print axioms NoncommutingTargetRates.low_slide
+#print axioms NoncommutingTargetRates.low_disjoint
+#print axioms NoncommutingTargetRates.low_pick_gram
+#print axioms NoncommutingTargetRates.low_map_gram
+#print axioms NoncommutingTargetRates.low_degree
+#print axioms NoncommutingTargetRates.low_legal
+#print axioms NoncommutingTargetRates.low_pick_slot
+#print axioms NoncommutingTargetRates.low_diag
+#print axioms NoncommutingTargetRates.low_diag_tensor
+#print axioms NoncommutingTargetRates.low_pick_rare
+#print axioms NoncommutingTargetRates.low_p_col
+#print axioms NoncommutingTargetRates.low_p_fix
+#print axioms NoncommutingTargetRates.low_overlap
+#print axioms NoncommutingTargetRates.low_fixed
+#print axioms NoncommutingTargetRates.lower_frame
+#print axioms NoncommutingTargetRates.path_up_lower
+#print axioms NoncommutingTargetRates.lower_single
+#print axioms NoncommutingTargetRates.lower_post_entry
+#print axioms NoncommutingTargetRates.lower_pre_entry
+#print axioms NoncommutingTargetRates.lower_sandwich
+#print axioms NoncommutingTargetRates.lower_pre_choi
+#print axioms NoncommutingTargetRates.lower_pre
+#print axioms NoncommutingTargetRates.lower_post
+#print axioms NoncommutingTargetRates.rare_layer
+#print axioms NoncommutingTargetRates.rare_bmat_unit
+#print axioms NoncommutingTargetRates.rare_unit_single
+#print axioms NoncommutingTargetRates.rare_unit_encode
+#print axioms NoncommutingTargetRates.rare_floor_single
+#print axioms NoncommutingTargetRates.rare_noise_single
+#print axioms NoncommutingTargetRates.rare_unit_sum
+#print axioms NoncommutingTargetRates.rare_balance_single
+#print axioms NoncommutingTargetRates.rare_balance_code
+#print axioms NoncommutingTargetRates.rare_balance
+#print axioms NoncommutingTargetRates.rare_unit_state
+#print axioms NoncommutingTargetRates.rare_unit_cost
+#print axioms NoncommutingTargetRates.rare_delta_norm
+#print axioms NoncommutingTargetRates.rare_delta
+#print axioms NoncommutingTargetRates.rare_factor_aux
+#print axioms NoncommutingTargetRates.rare_factor
+#print axioms NoncommutingTargetRates.rare_encoded_state
+#print axioms NoncommutingTargetRates.rarePart
+#print axioms NoncommutingTargetRates.rareMain
+#print axioms NoncommutingTargetRates.rare_part_on
+#print axioms NoncommutingTargetRates.rare_record
+#print axioms NoncommutingTargetRates.rare_pull_single
+#print axioms NoncommutingTargetRates.rare_col_on
+#print axioms NoncommutingTargetRates.rare_col_off
+#print axioms NoncommutingTargetRates.rare_basis_col
+#print axioms NoncommutingTargetRates.rare_space_eq
+#print axioms NoncommutingTargetRates.rare_space_span
+#print axioms NoncommutingTargetRates.noncommuting_target_rate
+#print axioms NoncommutingTargetRates.noncommuting_target_strict
+#print axioms NoncommutingTargetRates.rate_empty
+#print axioms NoncommutingTargetRates.rate_arc_empty
+#print axioms NoncommutingTargetRates.rate_interior
+#print axioms NoncommutingTargetRates.prepared_of_free
+#print axioms NoncommutingTargetRates.rate_schedule
+#print axioms NoncommutingTargetRates.strict_rate
+#print axioms NoncommutingTargetRates.rate_injective
+#print axioms NoncommutingTargetRates.noncommuting_rate_eq_free
+#print axioms NoncommutingTargetRates.frame_tensor
+#print axioms NoncommutingTargetRates.frame_simple
+#print axioms NoncommutingTargetRates.frame_rebase
+#print axioms NoncommutingTargetRates.aligned_restore
+#print axioms NoncommutingTargetRates.word_back_state
+#print axioms NoncommutingTargetRates.return_calibrated
+#print axioms NoncommutingTargetRates.return_table
+#print axioms NoncommutingTargetRates.return_count
+#print axioms NoncommutingTargetRates.return_copies
+#print axioms NoncommutingTargetRates.return_registers
+#print axioms NoncommutingTargetRates.return_plain
+#print axioms NoncommutingTargetRates.return_blocks
+#print axioms NoncommutingTargetRates.return_finish
+#print axioms NoncommutingTargetRates.return_attach
+#print axioms NoncommutingTargetRates.return_side
+#print axioms NoncommutingTargetRates.return_channel
+#print axioms NoncommutingTargetRates.return_exact
+#print axioms NoncommutingTargetRates.return_super
+#print axioms NoncommutingTargetRates.return_exponent
+#print axioms NoncommutingTargetRates.return_report
+#print axioms NoncommutingTargetRates.rot_plain
+#print axioms NoncommutingTargetRates.PlainAt
+#print axioms NoncommutingTargetRates.RotAt
+#print axioms NoncommutingTargetRates.HighSplit.frame
+#print axioms NoncommutingTargetRates.rot_local
+#print axioms NoncommutingTargetRates.rot_degree
+#print axioms NoncommutingTargetRates.rot_meet
+#print axioms NoncommutingTargetRates.rot_pair
+#print axioms NoncommutingTargetRates.rot_frame
+#print axioms NoncommutingTargetRates.rot_rows
+#print axioms NoncommutingTargetRates.rot_pass
+#print axioms NoncommutingTargetRates.rot_rare
+#print axioms NoncommutingTargetRates.rot_fix
+#print axioms NoncommutingTargetRates.rot_channel
+#print axioms NoncommutingTargetRates.rot_gram
+#print axioms NoncommutingTargetRates.rot_trace
+#print axioms NoncommutingTargetRates.rot_slice_mul
+#print axioms NoncommutingTargetRates.rot_slice_right
+#print axioms NoncommutingTargetRates.RotAt.plain
+#print axioms NoncommutingTargetRates.goodAt
+#print axioms NoncommutingTargetRates.unit_attach
+#print axioms NoncommutingTargetRates.path_frame_aligned
+#print axioms NoncommutingTargetRates.frame_push
+#print axioms NoncommutingTargetRates.path_frame_safe
+#print axioms NoncommutingTargetRates.schedule_blocks
+#print axioms NoncommutingTargetRates.EncodersAt
+#print axioms NoncommutingTargetRates.CanEncode
+#print axioms NoncommutingTargetRates.EncodersAt.mono
+#print axioms NoncommutingTargetRates.schedule_equal
+#print axioms NoncommutingTargetRates.schedule_sub
+#print axioms NoncommutingTargetRates.schedule_drive
+#print axioms NoncommutingTargetRates.schedule_ready
+#print axioms NoncommutingTargetRates.schedule_step
+#print axioms NoncommutingTargetRates.select_sparse_fix
+#print axioms NoncommutingTargetRates.select_encode_mul
+#print axioms NoncommutingTargetRates.select_sparse
+#print axioms NoncommutingTargetRates.select_encode_channel
+#print axioms NoncommutingTargetRates.select_sum_right
+#print axioms NoncommutingTargetRates.select_add_right
+#print axioms NoncommutingTargetRates.select_scale_right
+#print axioms NoncommutingTargetRates.select_balance
+#print axioms NoncommutingTargetRates.select_slots
+#print axioms NoncommutingTargetRates.select_occup_degree
+#print axioms NoncommutingTargetRates.select_rest
+#print axioms NoncommutingTargetRates.select_rare
+#print axioms NoncommutingTargetRates.select_commute
+#print axioms NoncommutingTargetRates.select_channel
+#print axioms NoncommutingTargetRates.select_coherent
+#print axioms NoncommutingTargetRates.SelectLegal
+#print axioms NoncommutingTargetRates.select_legal
+#print axioms NoncommutingTargetRates.select_main
+#print axioms NoncommutingTargetRates.select_test
+#print axioms NoncommutingTargetRates.select_degree_mono
+#print axioms NoncommutingTargetRates.select_degree_slice
+#print axioms NoncommutingTargetRates.SelectPath.degree
+#print axioms NoncommutingTargetRates.SelectPath.degree_plain
+#print axioms NoncommutingTargetRates.select_gram_col
+#print axioms NoncommutingTargetRates.select_gram_mode
+#print axioms NoncommutingTargetRates.select_gram_part
+#print axioms NoncommutingTargetRates.select_counts_commute
+#print axioms NoncommutingTargetRates.select_by_size
+#print axioms NoncommutingTargetRates.select_by_pair
+#print axioms NoncommutingTargetRates.select_gram_add
+#print axioms NoncommutingTargetRates.select_gram_sum
+#print axioms NoncommutingTargetRates.select_group_aux
+#print axioms NoncommutingTargetRates.select_group_additive
+#print axioms NoncommutingTargetRates.select_group
+#print axioms NoncommutingTargetRates.select_record_gram
+#print axioms NoncommutingTargetRates.select_head_mul
+#print axioms NoncommutingTargetRates.select_head
+#print axioms NoncommutingTargetRates.select_front
+#print axioms NoncommutingTargetRates.select_junk
+#print axioms NoncommutingTargetRates.select_low_miss
+#print axioms NoncommutingTargetRates.select_low_hit
+#print axioms NoncommutingTargetRates.select_low_main
+#print axioms NoncommutingTargetRates.select_low_test
+#print axioms NoncommutingTargetRates.select_low_rare
+#print axioms NoncommutingTargetRates.select_test_rare
+#print axioms NoncommutingTargetRates.select_rows_gram
+#print axioms NoncommutingTargetRates.select_at_gram
+#print axioms NoncommutingTargetRates.select_rows_mul
+#print axioms NoncommutingTargetRates.select_at_zero
+#print axioms NoncommutingTargetRates.select_merge
+#print axioms NoncommutingTargetRates.select_stack
+#print axioms NoncommutingTargetRates.select_blocks
+#print axioms NoncommutingTargetRates.select_join
+#print axioms NoncommutingTargetRates.select_pre
+#print axioms NoncommutingTargetRates.SelectPath.run
+#print axioms NoncommutingTargetRates.select_safe_col
+#print axioms NoncommutingTargetRates.SelectPath.safe
+#print axioms NoncommutingTargetRates.SelectPath.low
+#print axioms NoncommutingTargetRates.SelectPath
+#print axioms NoncommutingTargetRates.select_physical
+#print axioms NoncommutingTargetRates.select_off_post
+#print axioms NoncommutingTargetRates.select_main_post
+#print axioms NoncommutingTargetRates.select_test_post
+#print axioms NoncommutingTargetRates.select_off
+#print axioms NoncommutingTargetRates.select_rare_ker
+#print axioms NoncommutingTargetRates.select_rare_zero
+#print axioms NoncommutingTargetRates.select_rare_off
+#print axioms NoncommutingTargetRates.select_rare_mode
+#print axioms NoncommutingTargetRates.select_rare_sum
+#print axioms NoncommutingTargetRates.select_rare_fix
+#print axioms NoncommutingTargetRates.select_main_eq
+#print axioms NoncommutingTargetRates.select_main_top
+#print axioms NoncommutingTargetRates.selectPad
+#print axioms NoncommutingTargetRates.select_pad_sum
+#print axioms NoncommutingTargetRates.select_drop_eq
+#print axioms NoncommutingTargetRates.select_drop
+#print axioms NoncommutingTargetRates.select_slots_mono
+#print axioms NoncommutingTargetRates.select_slots_mix
+#print axioms NoncommutingTargetRates.select_test_slots
+#print axioms NoncommutingTargetRates.select_test_bound
+#print axioms NoncommutingTargetRates.select_union
+#print axioms NoncommutingTargetRates.select_post_sum
+#print axioms NoncommutingTargetRates.select_unit_apply
+#print axioms NoncommutingTargetRates.select_unit_exact
+#print axioms NoncommutingTargetRates.select_unit_left
+#print axioms NoncommutingTargetRates.select_unit_right
+#print axioms NoncommutingTargetRates.select_unit_safe
+#print axioms NoncommutingTargetRates.sheet_projection
+#print axioms NoncommutingTargetRates.Sheet
+#print axioms NoncommutingTargetRates.sheet_extend
+#print axioms NoncommutingTargetRates.sheet_exists
+#print axioms NoncommutingTargetRates.sheet_slots
+#print axioms NoncommutingTargetRates.DirectBranch
+#print axioms NoncommutingTargetRates.sheet_top
+#print axioms NoncommutingTargetRates.sheet_main
+#print axioms NoncommutingTargetRates.sheet_high
+#print axioms NoncommutingTargetRates.sheet_child
+#print axioms NoncommutingTargetRates.sheet_vector
+#print axioms NoncommutingTargetRates.sheet_ready
+#print axioms NoncommutingTargetRates.sheet_rot
+#print axioms NoncommutingTargetRates.spectral_projection
+#print axioms NoncommutingTargetRates.encoder_step
+#print axioms NoncommutingTargetRates.path_up_apply
+#print axioms NoncommutingTargetRates.path_up_channel
+#print axioms NoncommutingTargetRates.frame_pull_word
+#print axioms NoncommutingTargetRates.frame_pull_rare
+#print axioms NoncommutingTargetRates.fills
+#print axioms NoncommutingTargetRates.keepsCode
+#print axioms NoncommutingTargetRates.path_up_good
+#print axioms NoncommutingTargetRates.frame_covers
+#print axioms NoncommutingTargetRates.word_frame_mul
+#print axioms NoncommutingTargetRates.word_frame_star
+#print axioms NoncommutingTargetRates.frame_word
+#print axioms NoncommutingTargetRates.frame_pass_slot
+#print axioms NoncommutingTargetRates.frame_rare
+#print axioms NoncommutingTargetRates.word_gram
+#print axioms NoncommutingTargetRates.zero_action
+#print axioms NoncommutingTargetRates.SuppliedAt.realize
+#print axioms NoncommutingTargetRates.SharedSmall
+#print axioms NoncommutingTargetRates.SharedSmall.supplied
+#print axioms NoncommutingTargetRates.supplied_of_shared
+#print axioms NoncommutingTargetRates.SuppliedAt
+#print axioms NoncommutingTargetRates.Supplied
+#print axioms NoncommutingTargetRates.supplied_cut
+#print axioms NoncommutingTargetRates.zero_factor
+#print axioms NoncommutingTargetRates.zero_degree_mono
+#print axioms NoncommutingTargetRates.SuppliedCommon
+#print axioms NoncommutingTargetRates.zero_drop
+#print axioms NoncommutingTargetRates.zero_drop_size
+#print axioms NoncommutingTargetRates.zero_induction
+#print axioms NoncommutingTargetRates.supplied_of_common
+#print axioms NoncommutingTargetRates.zero_join
+#print axioms NoncommutingTargetRates.zero_domain
+#print axioms NoncommutingTargetRates.zero_cut
+#print axioms NoncommutingTargetRates.SuppliedAt.pad
+#print axioms NoncommutingTargetRates.zero_split
+#print axioms NoncommutingTargetRates.zero_reorder
+#print axioms NoncommutingTargetRates.zero_side_degree
+#print axioms NoncommutingTargetRates.zero_side_fix
+#print axioms NoncommutingTargetRates.zero_side_pre
+#print axioms NoncommutingTargetRates.zero_uniform
+#print axioms NoncommutingTargetRates.zero_small
+#print axioms NoncommutingTargetRates.zero_stage
+#print axioms NoncommutingTargetRates.DropRow
+#print axioms NoncommutingTargetRates.zero_step
+#print axioms NoncommutingTargetRates.zero_kraus
+#print axioms NoncommutingTargetRates.zero_rare_psd
+#print axioms NoncommutingTargetRates.zeroUnit
+#print axioms NoncommutingTargetRates.zeroSide
+#print axioms NoncommutingTargetRates.zero_view
+#print axioms NoncommutingTargetRates.zero_relabel

@@ -1,0 +1,103 @@
+import AnchorCoherenceObstruction
+
+#print axioms Anchor.closedCone
+#print axioms Anchor.Sq
+#print axioms Anchor.gramNorm
+#print axioms Anchor.psdBound
+#print axioms Anchor.entryBound
+#print axioms Anchor.stationary
+#print axioms Anchor.KernelProj
+#print axioms Anchor.act
+#print axioms Anchor.supportFrame
+#print axioms Anchor.factorCols
+#print axioms Anchor.frameState
+#print axioms Anchor.whitenedFrame
+#print axioms Anchor.frameAct
+#print axioms Anchor.whiten
+#print axioms Anchor.rightFactor
+#print axioms Anchor.kerAdd
+#print axioms Anchor.maximal
+#print axioms Anchor.supportOnto
+#print axioms Anchor.kernelLift
+#print axioms Anchor.L
+#print axioms Anchor.slice
+#print axioms Anchor.sliceMul
+#print axioms Anchor.sliceStar
+#print axioms Anchor.sliceTensor
+#print axioms Anchor.sliceLeft
+#print axioms Anchor.sliceRight
+#print axioms Anchor.sliceSum
+#print axioms Anchor.sliceExt
+#print axioms Anchor.slicing
+#print axioms Anchor.psdSum
+#print axioms Anchor.splitZero
+#print axioms Anchor.rootGram
+#print axioms Anchor.rootOther
+#print axioms Anchor.zeroPair
+#print axioms Anchor.dual
+#print axioms Anchor.pairing
+#print axioms Anchor.invariant
+#print axioms Anchor.sameScale
+#print axioms Anchor.variance
+#print axioms Anchor.intertwine
+#print axioms Anchor.carry
+#print axioms Anchor.killGram
+#print axioms Anchor.columnEq
+#print axioms Anchor.bothEq
+#print axioms Anchor.anchorKill
+#print axioms Anchor.insertP
+#print axioms Anchor.compressEq
+#print axioms Anchor.sandwich
+#print axioms Anchor.columnKill
+#print axioms Anchor.commuteRoot
+#print axioms Anchor.collapse
+#print axioms Anchor.tensorCancel
+#print axioms Anchor.afterSlide
+#print axioms Anchor.reduceGroup
+#print axioms Anchor.tensorSum
+#print axioms Anchor.normalized
+#print axioms Anchor.linearTransfer
+#print axioms Anchor.groupResult
+#print axioms Anchor.necessary
+#print axioms Anchor.zeroOuter
+#print axioms Anchor.repeated
+#print axioms Anchor.CrossBoundary.Qubit
+#print axioms Anchor.CrossBoundary.Rows
+#print axioms Anchor.CrossBoundary.P
+#print axioms Anchor.CrossBoundary.Q
+#print axioms Anchor.CrossBoundary.mix
+#print axioms Anchor.CrossBoundary.X
+#print axioms Anchor.CrossBoundary.Y
+#print axioms Anchor.CrossBoundary.f
+#print axioms Anchor.CrossBoundary.z
+#print axioms Anchor.CrossBoundary.centerKernel
+#print axioms Anchor.CrossBoundary.centerState
+#print axioms Anchor.CrossBoundary.mixState
+#print axioms Anchor.CrossBoundary.outerStates
+#print axioms Anchor.CrossBoundary.states
+#print axioms Anchor.CrossBoundary.noncommuting
+#print axioms Anchor.CrossBoundary.outerBlocks
+#print axioms Anchor.CrossBoundary.outerTests
+#print axioms Anchor.CrossBoundary.residual
+#print axioms Anchor.CrossBoundary.sourceRelation
+#print axioms Anchor.CrossBoundary.targetResidual
+#print axioms Anchor.CrossBoundary.residualEntry
+#print axioms Anchor.CrossBoundary.upperEntry
+#print axioms Anchor.CrossBoundary.residualDeviation
+#print axioms Anchor.CrossBoundary.stable
+#print axioms Anchor.CrossBoundary.exactResidual
+#print axioms Anchor.CrossBoundary.Returns
+#print axioms Anchor.CrossBoundary.forced
+#print axioms Anchor.CrossBoundary.noExact
+#print axioms Anchor.CrossBoundary.noNear
+#print axioms Anchor.CrossBoundary.noRadius
+#print axioms Anchor.CrossBoundary.crossBoundary
+#print axioms Anchor.mass
+#print axioms Anchor.coherence
+
+#check Anchor.coherence
+#check Anchor.necessary
+#check Anchor.whiten
+#check Anchor.supportOnto
+#check Anchor.CrossBoundary.crossBoundary
+#check Anchor.CrossBoundary.noRadius

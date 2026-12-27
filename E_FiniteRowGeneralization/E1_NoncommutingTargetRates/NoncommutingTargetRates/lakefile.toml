@@ -1,0 +1,372 @@
+name = "NoncommutingTargetRates"
+defaultTargets = ["NoncommutingTargetRates"]
+moreLeanArgs = ["-DmaxHeartbeats=1800000"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "BinaryRatesClean"
+path = "../../../A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean"
+
+[[require]]
+name = "JointFamilies"
+path = "../JointFamilies"
+
+[[require]]
+name = "StateMixtures"
+path = "../StateMixtures"
+
+[[require]]
+name = "SupportReturn"
+path = "../SupportReturn"
+
+[[require]]
+name = "InteriorConversion"
+path = "../InteriorConversion"
+
+[[require]]
+name = "OrbitConversion"
+path = "../OrbitConversion"
+
+[[require]]
+name = "LayerRepair"
+path = "../LayerRepair"
+
+[[require]]
+name = "RowLists"
+path = "../RowLists"
+
+[[require]]
+name = "StableComparison"
+path = "../StableComparison"
+
+[[require]]
+name = "ArcComparison"
+path = "../ArcComparison"
+
+[[require]]
+name = "OrderedExtension"
+path = "../OrderedExtension"
+
+[[require]]
+name = "ArcConversion"
+path = "../ArcConversion"
+
+[[require]]
+name = "InteriorArcs"
+path = "../InteriorArcs"
+
+[[require]]
+name = "SymmetricCondition"
+path = "../SymmetricCondition"
+
+[[require]]
+name = "DirectionalCalibration"
+path = "../DirectionalCalibration"
+
+[[require]]
+name = "CentralTargetRates"
+path = "../CentralTargetRates"
+
+[[require]]
+name = "ChebyshevSelector"
+path = "../ChebyshevSelector"
+
+[[require]]
+name = "SupportCompletion"
+path = "../SupportCompletion"
+
+[[require]]
+name = "NonorthogonalBalancing"
+path = "../NonorthogonalBalancing"
+
+[[require]]
+name = "LocalPolynomialInterpolation"
+path = "../LocalPolynomialInterpolation"
+
+[[lean_lib]]
+name = "NoncommutingTargetRates"
+allowNonModules = true
+moreLeanArgs = ["-j1"]
+globs = [
+  "NcAction",
+  "NcChoice",
+  "NcChoiceBase",
+  "NcChoiceBounds",
+  "NcChoiceEntropy",
+  "NcChoiceGamma",
+  "NcCost",
+  "NcCostBase",
+  "NcCostBasis",
+  "NcCostDef",
+  "NcCostExtend",
+  "NcCostFactors",
+  "NcCostFloor",
+  "NcCostLaws",
+  "NcCostLift",
+  "NcCostNoise",
+  "NcCostProduct",
+  "NcCostRebase",
+  "NcCostSingle",
+  "NcCostSpan",
+  "NcCostSuper",
+  "NcCostTensor",
+  "NcCostWeight",
+  "NcDecode",
+  "NcDecodeBase",
+  "NcDecodeDimension",
+  "NcDecodeEnv",
+  "NcDecodeIso",
+  "NcDecodeJoint",
+  "NcDecodeLocal",
+  "NcDecodeMatrix",
+  "NcDecodeSwap",
+  "NcDelta",
+  "NcDeltaBound",
+  "NcDeltaChannel",
+  "NcDim",
+  "NcDimBasis",
+  "NcDimBound",
+  "NcDimChannel",
+  "NcDimCount",
+  "NcDimDual",
+  "NcDimEntropy",
+  "NcDimLabels",
+  "NcDimLocal",
+  "NcDimNu",
+  "NcDimTape",
+  "NcDimZero",
+  "NcExtend",
+  "NcFloor",
+  "NcFloorAtom",
+  "NcFloorBase",
+  "NcFloorBound",
+  "NcFloorCP",
+  "NcFloorChannel",
+  "NcFloorChoi",
+  "NcFloorDecay",
+  "NcFloorDrop",
+  "NcFloorEstimate",
+  "NcFloorFactor",
+  "NcFloorHermitian",
+  "NcFloorLetter",
+  "NcFloorLower",
+  "NcFloorMix",
+  "NcFloorNorm",
+  "NcFloorOrder",
+  "NcFloorPower",
+  "NcFloorProjection",
+  "NcFloorRange",
+  "NcFloorRelative",
+  "NcFloorShuffle",
+  "NcFloorSupport",
+  "NcFloorTensor",
+  "NcFloorVectors",
+  "NcFloorWeighted",
+  "NcLayer",
+  "NcLayerChannel",
+  "NcLayerLocal",
+  "NcLayerSlice",
+  "NcLayerSupport",
+  "NcLift",
+  "NcLiftBound",
+  "NcLiftGrid",
+  "NcLiftLaws",
+  "NcLiftSupport",
+  "NcLiftTrace",
+  "NcManyRestrict",
+  "NcManyRestrictAction",
+  "NcManyRestrictFlip",
+  "NcManyRestrictHermitian",
+  "NcManyRestrictIdentity",
+  "NcManyRestrictInset",
+  "NcManyRestrictRange",
+  "NcManyRestrictStar",
+  "NcManyRestrictTensor",
+  "NcManySupport",
+  "NcManySupportLift",
+  "NcManySupportPair",
+  "NcManySupportPower",
+  "NcManySupportVec",
+  "NcManyTP",
+  "NcManyTrace",
+  "NcNoise",
+  "NcNoiseChannel",
+  "NcNoisePower",
+  "NcNoisePull",
+  "NcNoiseRange",
+  "NcPath",
+  "NcPathAlign",
+  "NcPathBound",
+  "NcPathCap",
+  "NcPathCorner",
+  "NcPathCost",
+  "NcPathCut",
+  "NcPathFrame",
+  "NcPathInduction",
+  "NcPathMix",
+  "NcPathPacket",
+  "NcPathReady",
+  "NcPathSlots",
+  "NcPathTree",
+  "NcPathWeights",
+  "NcRep",
+  "NcRepEquation",
+  "NcRepInverse",
+  "NcRepReport",
+  "NcRepSmall",
+  "NcReset",
+  "NcResetAbsorb",
+  "NcResetFloor",
+  "NcResetTrace",
+  "NoncommutingTargetRates",
+  "NxAdapt",
+  "NxAlpha",
+  "NxAlphaBounds",
+  "NxAlphaEntropy",
+  "NxAlphaScale",
+  "NxAlphaSmall",
+  "NxAlphaWindow",
+  "NxBalance",
+  "NxChain",
+  "NxChainDefs",
+  "NxChainExact",
+  "NxChainGoal",
+  "NxChainReserve",
+  "NxChainRow",
+  "NxCross",
+  "NxCrossEffect",
+  "NxCrossMask",
+  "NxCrossNear",
+  "NxCrossScale",
+  "NxCrossState",
+  "NxDegree",
+  "NxDegreeBase",
+  "NxDegreeBound",
+  "NxDegreeCarry",
+  "NxDegreeSide",
+  "NxDegreeState",
+  "NxDegreeTrace",
+  "NxFrame",
+  "NxFrameChannel",
+  "NxFrameLocal",
+  "NxGoal",
+  "NxGoalDelta",
+  "NxGoalIso",
+  "NxGoalSlot",
+  "NxGroup",
+  "NxGroupBase",
+  "NxGroupPath",
+  "NxGroupRec",
+  "NxGroupReport",
+  "NxGroupSolve",
+  "NxHigh",
+  "NxHighBalance",
+  "NxHighBase",
+  "NxHighDegree",
+  "NxHighFill",
+  "NxHighLegal",
+  "NxHighRare",
+  "NxHighSelect",
+  "NxHighSplit",
+  "NxHighTest",
+  "NxHighUnits",
+  "NxInd",
+  "NxIndAction",
+  "NxIndBase",
+  "NxIndProj",
+  "NxIndRec",
+  "NxIndUniform",
+  "NxIndUpper",
+  "NxLimit",
+  "NxLimitCost",
+  "NxLimitRate",
+  "NxLowBase",
+  "NxLowCode",
+  "NxLowCodeEncode",
+  "NxLowCodeMode",
+  "NxLowCodePick",
+  "NxLowEffect",
+  "NxLowGram",
+  "NxLowMap",
+  "NxLowPick",
+  "NxLowRare",
+  "NxLowSlots",
+  "NxLower",
+  "NxLowerEntry",
+  "NxLowerMap",
+  "NxRare",
+  "NxRareAction",
+  "NxRareBalance",
+  "NxRareDelta",
+  "NxRareFactor",
+  "NxRareRecord",
+  "NxRareSpace",
+  "NxRate",
+  "NxRateBase",
+  "NxRateRows",
+  "NxRebase",
+  "NxRestore",
+  "NxReturn",
+  "NxReturnBlocks",
+  "NxReturnChannel",
+  "NxReturnReport",
+  "NxRot",
+  "NxRotBase",
+  "NxRotDegree",
+  "NxRotFrame",
+  "NxRotReturn",
+  "NxRotTrace",
+  "NxSafe",
+  "NxSchedule",
+  "NxScheduleBase",
+  "NxScheduleDrive",
+  "NxScheduleReady",
+  "NxScheduleStep",
+  "NxSelect",
+  "NxSelectBalance",
+  "NxSelectBase",
+  "NxSelectChannel",
+  "NxSelectCoherent",
+  "NxSelectColumns",
+  "NxSelectDegree",
+  "NxSelectGram",
+  "NxSelectGroup",
+  "NxSelectHead",
+  "NxSelectJunk",
+  "NxSelectLow",
+  "NxSelectMerge",
+  "NxSelectPack",
+  "NxSelectPath",
+  "NxSelectPhysical",
+  "NxSelectPost",
+  "NxSelectRare",
+  "NxSelectRecord",
+  "NxSelectSplit",
+  "NxSelectTest",
+  "NxSelectUnion",
+  "NxSelectUnit",
+  "NxSheet",
+  "NxSheetHigh",
+  "NxSheetMain",
+  "NxSheetReady",
+  "NxSheetRot",
+  "NxSpectral",
+  "NxStep",
+  "NxUp",
+  "NxUpGood",
+  "NxWord",
+  "NxWordRare",
+  "NxZero",
+  "NxZeroBase",
+  "NxZeroInduction",
+  "NxZeroJoin",
+  "NxZeroPad",
+  "NxZeroPre",
+  "NxZeroSmall",
+  "NxZeroStage",
+  "NxZeroTape",
+]

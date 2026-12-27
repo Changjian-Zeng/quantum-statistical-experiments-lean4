@@ -1,0 +1,66 @@
+name = "LayerRepair"
+defaultTargets = ["LayerRepair"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "BinaryRatesClean"
+path = "../../../A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean"
+
+[[require]]
+name = "JointFamilies"
+path = "../JointFamilies"
+
+[[require]]
+name = "StateMixtures"
+path = "../StateMixtures"
+
+[[require]]
+name = "SupportReturn"
+path = "../SupportReturn"
+
+[[require]]
+name = "InteriorConversion"
+path = "../InteriorConversion"
+
+[[require]]
+name = "OrbitConversion"
+path = "../OrbitConversion"
+
+[[lean_lib]]
+name = "LayerRepair"
+allowNonModules = true
+moreLeanArgs = ["-j1"]
+globs = [
+  "BranchRepair",
+  "CrossBranch",
+  "CrossTransfer",
+  "FlagPreparation",
+  "GrowthSeed",
+  "LayerCenter",
+  "LayerCompatibility",
+  "LayerConstant",
+  "LayerGain",
+  "LayerLimit",
+  "LayerNeighborhood",
+  "LayerPreparation",
+  "LayerRange",
+  "LayerRepair",
+  "LayerReturn",
+  "LayerSlope",
+  "LayerTransfer",
+  "LayerWitness",
+  "LineRate",
+  "MixtureBranch",
+  "ModulesLayerRepair",
+  "ReserveEmission",
+  "ReserveGroups",
+  "ReserveGrowth",
+  "ReserveWords",
+  "ResultsLayerRepair",
+  "SourceProjection",
+  "SupportLetter",
+]

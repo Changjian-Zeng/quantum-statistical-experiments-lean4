@@ -1,0 +1,315 @@
+import LpiAct
+import LpiBridgeLift
+import LpiBridgeMove
+import LpiBridgeRare
+import LpiBridgeSymm
+import LpiChoose
+import LpiCompatible
+import LpiEffBase
+import LpiEffBound
+import LpiEffComm
+import LpiEffFiber
+import LpiEffLift
+import LpiEffMap
+import LpiEffMask
+import LpiEffMode
+import LpiEffResult
+import LpiEffSplit
+import LpiEffSymbol
+import LpiEncode
+import LpiFill
+import LpiGlueCoord
+import LpiGlueExpansion
+import LpiGlueFinal
+import LpiGlueGain
+import LpiGlueInduct
+import LpiGlueIntersect
+import LpiGlueMass
+import LpiGlueProduct
+import LpiGlueSpan
+import LpiGlueSplit
+import LpiGlueStep
+import LpiGlueTerms
+import LpiGrid
+import LpiIdeal
+import LpiKillCoeff
+import LpiKillImage
+import LpiKillMain
+import LpiKillPerm
+import LpiLift
+import LpiLiftInject
+import LpiLiftOrbit
+import LpiLiftUnit
+import LpiMeet
+import LpiMoveMass
+import LpiNode
+import LpiPlan
+import LpiPlane
+import LpiProject
+import LpiRaise
+import LpiRaiseGrid
+import LpiRecursion
+import LpiReesBase
+import LpiReesIdeal
+import LpiReesLift
+import LpiReesLoss
+import LpiReesMain
+import LpiReesPack
+import LpiReesReduce
+import LpiReesShape
+import LpiReesStrip
+import LpiReesTable
+import LpiReesWitness
+import LpiRemaining
+import LpiResult
+import LpiSandSymbol
+import LpiSeries
+import LpiSeriesResult
+import LpiSheet
+import LpiSheetBlock
+import LpiSheetBound
+import LpiSheetMain
+import LpiSheetSeries
+import LpiStage
+import LpiSymbol
+import LpiTerms
+
+#print axioms LocalPolynomialInterpolation.swap_pairs
+#print axioms LocalPolynomialInterpolation.sand_letter
+#print axioms LocalPolynomialInterpolation.letter_single
+#print axioms LocalPolynomialInterpolation.sand_basis
+#print axioms LocalPolynomialInterpolation.sand_comp
+#print axioms LocalPolynomialInterpolation.sand_hom
+#print axioms LocalPolynomialInterpolation.bridge_zero
+#print axioms LocalPolynomialInterpolation.bridge_sand
+#print axioms LocalPolynomialInterpolation.bridge_lift_mass
+#print axioms LocalPolynomialInterpolation.bridge_lift
+#print axioms LocalPolynomialInterpolation.bridge_shift
+#print axioms LocalPolynomialInterpolation.bridge_difference
+#print axioms LocalPolynomialInterpolation.bridge_rare
+#print axioms LocalPolynomialInterpolation.bridge_tens
+#print axioms LocalPolynomialInterpolation.bridge_mul
+#print axioms LocalPolynomialInterpolation.bridge_sub
+#print axioms LocalPolynomialInterpolation.bridge_symbol_sub
+#print axioms LocalPolynomialInterpolation.bridge_tens_unit
+#print axioms LocalPolynomialInterpolation.sand_move
+#print axioms LocalPolynomialInterpolation.sand_repeat
+#print axioms LocalPolynomialInterpolation.sand_gain
+#print axioms LocalPolynomialInterpolation.move_zero
+#print axioms LocalPolynomialInterpolation.move_initial
+#print axioms LocalPolynomialInterpolation.match_self
+#print axioms LocalPolynomialInterpolation.move_transfer
+#print axioms LocalPolynomialInterpolation.move_pair
+#print axioms LocalPolynomialInterpolation.SlotSymm
+#print axioms LocalPolynomialInterpolation.localSort
+#print axioms LocalPolynomialInterpolation.localTerm
+#print axioms LocalPolynomialInterpolation.localSum
+#print axioms LocalPolynomialInterpolation.eff_coeff_star
+#print axioms LocalPolynomialInterpolation.eff_term_zero
+#print axioms LocalPolynomialInterpolation.eff_local_degree
+#print axioms LocalPolynomialInterpolation.eff_coeff_zero
+#print axioms LocalPolynomialInterpolation.eff_lift_norm
+#print axioms LocalPolynomialInterpolation.eff_coeff_bound
+#print axioms LocalPolynomialInterpolation.eff_term_fix
+#print axioms LocalPolynomialInterpolation.eff_term_comm
+#print axioms LocalPolynomialInterpolation.eff_masks_zero
+#print axioms LocalPolynomialInterpolation.eff_term_other
+#print axioms LocalPolynomialInterpolation.eff_sum_comm
+#print axioms LocalPolynomialInterpolation.eff_local_symm
+#print axioms LocalPolynomialInterpolation.effFiber
+#print axioms LocalPolynomialInterpolation.effCoeff
+#print axioms LocalPolynomialInterpolation.eff_lift_coeff
+#print axioms LocalPolynomialInterpolation.eff_coeff_symm
+#print axioms LocalPolynomialInterpolation.eff_fiber_all
+#print axioms LocalPolynomialInterpolation.eff_coeff_sum
+#print axioms LocalPolynomialInterpolation.slotIndex
+#print axioms LocalPolynomialInterpolation.effLift
+#print axioms LocalPolynomialInterpolation.eff_lift_apply
+#print axioms LocalPolynomialInterpolation.eff_lift_one
+#print axioms LocalPolynomialInterpolation.eff_lift_zero
+#print axioms LocalPolynomialInterpolation.eff_lift_mul
+#print axioms LocalPolynomialInterpolation.eff_lift_star
+#print axioms LocalPolynomialInterpolation.eff_lift_sum
+#print axioms LocalPolynomialInterpolation.eff_lift_symm
+#print axioms LocalPolynomialInterpolation.eff_map_eq
+#print axioms LocalPolynomialInterpolation.eff_lift_term
+#print axioms LocalPolynomialInterpolation.effFull
+#print axioms LocalPolynomialInterpolation.eff_lift_univ
+#print axioms LocalPolynomialInterpolation.eff_map_sum
+#print axioms LocalPolynomialInterpolation.eff_lift_local
+#print axioms LocalPolynomialInterpolation.effMask
+#print axioms LocalPolynomialInterpolation.eff_mask_lift
+#print axioms LocalPolynomialInterpolation.eff_mask_embed
+#print axioms LocalPolynomialInterpolation.eff_mask_full
+#print axioms LocalPolynomialInterpolation.eff_mask_union
+#print axioms LocalPolynomialInterpolation.eff_mask_disjoint
+#print axioms LocalPolynomialInterpolation.eff_term_empty
+#print axioms LocalPolynomialInterpolation.eff_local_fix
+#print axioms LocalPolynomialInterpolation.eff_local_mode
+#print axioms LocalPolynomialInterpolation.eff_coeff_fix
+#print axioms LocalPolynomialInterpolation.eff_coeff_initial
+#print axioms LocalPolynomialInterpolation.eff_coeff_exp
+#print axioms LocalPolynomialInterpolation.eff_expansion
+#print axioms LocalPolynomialInterpolation.effect_expansion
+#print axioms LocalPolynomialInterpolation.effSplit
+#print axioms LocalPolynomialInterpolation.eff_split_prod
+#print axioms LocalPolynomialInterpolation.eff_split_lift
+#print axioms LocalPolynomialInterpolation.eff_split_map
+#print axioms LocalPolynomialInterpolation.eff_letter_power
+#print axioms LocalPolynomialInterpolation.symbol_local_term
+#print axioms LocalPolynomialInterpolation.symbol_local_sum
+#print axioms LocalPolynomialInterpolation.letter_hom
+#print axioms LocalPolynomialInterpolation.letter_sub
+#print axioms LocalPolynomialInterpolation.letter_add
+#print axioms LocalPolynomialInterpolation.symbol_add
+#print axioms LocalPolynomialInterpolation.symbol_smul
+#print axioms LocalPolynomialInterpolation.symbol_sum
+#print axioms LocalPolynomialInterpolation.symbol_tensor
+#print axioms LocalPolynomialInterpolation.node_fill
+#print axioms LocalPolynomialInterpolation.glue_coordinates
+#print axioms LocalPolynomialInterpolation.glue_expansion
+#print axioms LocalPolynomialInterpolation.glue_power
+#print axioms LocalPolynomialInterpolation.glue_power_expansion
+#print axioms LocalPolynomialInterpolation.glue_homogeneous_family
+#print axioms LocalPolynomialInterpolation.glue_homogeneous
+#print axioms LocalPolynomialInterpolation.glue_uniform
+#print axioms LocalPolynomialInterpolation.GlueStep
+#print axioms LocalPolynomialInterpolation.glue_gain
+#print axioms LocalPolynomialInterpolation.glue_induct
+#print axioms LocalPolynomialInterpolation.glue_intersect
+#print axioms LocalPolynomialInterpolation.glue_cross
+#print axioms LocalPolynomialInterpolation.glue_joint
+#print axioms LocalPolynomialInterpolation.glue_variable
+#print axioms LocalPolynomialInterpolation.glue_term_mass
+#print axioms LocalPolynomialInterpolation.glue_product
+#print axioms LocalPolynomialInterpolation.glue_linear_span
+#print axioms LocalPolynomialInterpolation.glue_span_ideal
+#print axioms LocalPolynomialInterpolation.glue_pow_mono
+#print axioms LocalPolynomialInterpolation.glue_linear_action
+#print axioms LocalPolynomialInterpolation.glue_split
+#print axioms LocalPolynomialInterpolation.glue_step
+#print axioms LocalPolynomialInterpolation.glue_mono_prod
+#print axioms LocalPolynomialInterpolation.glue_alt_prod
+#print axioms LocalPolynomialInterpolation.glue_eval_term
+#print axioms LocalPolynomialInterpolation.glue_alt_term
+#print axioms LocalPolynomialInterpolation.glue_term_homogeneous
+#print axioms LocalPolynomialInterpolation.Grid
+#print axioms LocalPolynomialInterpolation.Jet
+#print axioms LocalPolynomialInterpolation.MatchJet
+#print axioms LocalPolynomialInterpolation.letter_sum
+#print axioms LocalPolynomialInterpolation.letter_smul
+#print axioms LocalPolynomialInterpolation.letter_mem
+#print axioms LocalPolynomialInterpolation.defect_map
+#print axioms LocalPolynomialInterpolation.kill_mask
+#print axioms LocalPolynomialInterpolation.kill_perms
+#print axioms LocalPolynomialInterpolation.kill_prod
+#print axioms LocalPolynomialInterpolation.kill_coeff
+#print axioms LocalPolynomialInterpolation.kill_letter
+#print axioms LocalPolynomialInterpolation.kill_map
+#print axioms LocalPolynomialInterpolation.kill_entry
+#print axioms LocalPolynomialInterpolation.kill_tensor
+#print axioms LocalPolynomialInterpolation.symbol_kill
+#print axioms LocalPolynomialInterpolation.kill_reindex
+#print axioms LocalPolynomialInterpolation.kill_identity
+#print axioms LocalPolynomialInterpolation.row_orbit_bound
+#print axioms LocalPolynomialInterpolation.symbol_lift_one
+#print axioms LocalPolynomialInterpolation.symbol_lift_mass
+#print axioms LocalPolynomialInterpolation.symbol_lift
+#print axioms LocalPolynomialInterpolation.symbol_coeff_rows
+#print axioms LocalPolynomialInterpolation.word_rows_nonempty
+#print axioms LocalPolynomialInterpolation.symbol_coeff_read
+#print axioms LocalPolynomialInterpolation.symbol_injective
+#print axioms LocalPolynomialInterpolation.pair_word_perm
+#print axioms LocalPolynomialInterpolation.pair_word_exists
+#print axioms LocalPolynomialInterpolation.pair_word_card
+#print axioms LocalPolynomialInterpolation.pair_word_perm_exists
+#print axioms LocalPolynomialInterpolation.pair_word_monomial
+#print axioms LocalPolynomialInterpolation.symbol_single
+#print axioms LocalPolynomialInterpolation.slot_single_bound
+#print axioms LocalPolynomialInterpolation.row_orbit_apply
+#print axioms LocalPolynomialInterpolation.row_orbit_symm
+#print axioms LocalPolynomialInterpolation.row_orbit_symbol
+#print axioms LocalPolynomialInterpolation.defect_meet
+#print axioms LocalPolynomialInterpolation.mass_nat
+#print axioms LocalPolynomialInterpolation.mass_move
+#print axioms LocalPolynomialInterpolation.move_tail
+#print axioms LocalPolynomialInterpolation.node_glue
+#print axioms LocalPolynomialInterpolation.GridBounds
+#print axioms LocalPolynomialInterpolation.grid_bounds
+#print axioms LocalPolynomialInterpolation.Below
+#print axioms LocalPolynomialInterpolation.Below.trans
+#print axioms LocalPolynomialInterpolation.below_diff
+#print axioms LocalPolynomialInterpolation.diff_idem
+#print axioms LocalPolynomialInterpolation.compatible_map
+#print axioms LocalPolynomialInterpolation.compatible_left
+#print axioms LocalPolynomialInterpolation.project_move
+#print axioms LocalPolynomialInterpolation.project_node
+#print axioms LocalPolynomialInterpolation.raise_bound
+#print axioms LocalPolynomialInterpolation.raise_grid
+#print axioms LocalPolynomialInterpolation.grid_stages
+#print axioms LocalPolynomialInterpolation.ReesVar
+#print axioms LocalPolynomialInterpolation.reesT
+#print axioms LocalPolynomialInterpolation.reesZ
+#print axioms LocalPolynomialInterpolation.reesX
+#print axioms LocalPolynomialInterpolation.reesU
+#print axioms LocalPolynomialInterpolation.reesDegree
+#print axioms LocalPolynomialInterpolation.reesLevel
+#print axioms LocalPolynomialInterpolation.reesValid
+#print axioms LocalPolynomialInterpolation.reesShape
+#print axioms LocalPolynomialInterpolation.rees_add
+#print axioms LocalPolynomialInterpolation.rees_valid_shift
+#print axioms LocalPolynomialInterpolation.rees_lex
+#print axioms LocalPolynomialInterpolation.rees_coordinates
+#print axioms LocalPolynomialInterpolation.rees_product_mem
+#print axioms LocalPolynomialInterpolation.rees_convert
+#print axioms LocalPolynomialInterpolation.rees_lift
+#print axioms LocalPolynomialInterpolation.rees_T_mono
+#print axioms LocalPolynomialInterpolation.rees_X_mono
+#print axioms LocalPolynomialInterpolation.rees_X_step
+#print axioms LocalPolynomialInterpolation.rees_degree_diff
+#print axioms LocalPolynomialInterpolation.rees_combined
+#print axioms LocalPolynomialInterpolation.rees_intersection
+#print axioms LocalPolynomialInterpolation.rees_expansion
+#print axioms LocalPolynomialInterpolation.rees_word
+#print axioms LocalPolynomialInterpolation.rees_eval_strip
+#print axioms LocalPolynomialInterpolation.rees_eval_word
+#print axioms LocalPolynomialInterpolation.rees_reduce
+#print axioms LocalPolynomialInterpolation.rees_shape_sum
+#print axioms LocalPolynomialInterpolation.rees_shape_sub
+#print axioms LocalPolynomialInterpolation.rees_mem_shift
+#print axioms LocalPolynomialInterpolation.rees_shape_const
+#print axioms LocalPolynomialInterpolation.rees_shape_step
+#print axioms LocalPolynomialInterpolation.rees_strip
+#print axioms LocalPolynomialInterpolation.reesRule
+#print axioms LocalPolynomialInterpolation.rees_pivots
+#print axioms LocalPolynomialInterpolation.rees_table
+#print axioms LocalPolynomialInterpolation.rees_tag_degree
+#print axioms LocalPolynomialInterpolation.rees_witness
+#print axioms LocalPolynomialInterpolation.expansion_by_size
+#print axioms LocalPolynomialInterpolation.remaining_effect
+#print axioms LocalPolynomialInterpolation.local_interpolation
+#print axioms LocalPolynomialInterpolation.sand_symbol
+#print axioms LocalPolynomialInterpolation.move_move
+#print axioms LocalPolynomialInterpolation.move_congr
+#print axioms LocalPolynomialInterpolation.move_hom
+#print axioms LocalPolynomialInterpolation.grid_series
+#print axioms LocalPolynomialInterpolation.Sheet
+#print axioms LocalPolynomialInterpolation.sheet_mono
+#print axioms LocalPolynomialInterpolation.sheet_meet
+#print axioms LocalPolynomialInterpolation.sheet_empty
+#print axioms LocalPolynomialInterpolation.sheet_row
+#print axioms LocalPolynomialInterpolation.sheet_top
+#print axioms LocalPolynomialInterpolation.sheet_grid
+#print axioms LocalPolynomialInterpolation.sheet_block
+#print axioms LocalPolynomialInterpolation.sheet_support
+#print axioms LocalPolynomialInterpolation.sheet_exponent
+#print axioms LocalPolynomialInterpolation.sheet_perp
+#print axioms LocalPolynomialInterpolation.sheet_interpolation
+#print axioms LocalPolynomialInterpolation.sheet_series_aux
+#print axioms LocalPolynomialInterpolation.DataTo
+#print axioms LocalPolynomialInterpolation.lowerNodes
+#print axioms LocalPolynomialInterpolation.lower_spec
+#print axioms LocalPolynomialInterpolation.old_jet
+#print axioms LocalPolynomialInterpolation.grid_compatible
+#print axioms LocalPolynomialInterpolation.letter_zero
+#print axioms LocalPolynomialInterpolation.selector_term

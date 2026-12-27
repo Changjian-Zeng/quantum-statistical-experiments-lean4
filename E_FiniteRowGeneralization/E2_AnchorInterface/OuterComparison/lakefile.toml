@@ -1,0 +1,75 @@
+name = "OuterComparison"
+defaultTargets = ["OuterComparison"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "BinaryRatesClean"
+path = "../../../A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean"
+
+[[require]]
+name = "JointFamilies"
+path = "../../E1_NoncommutingTargetRates/JointFamilies"
+
+[[require]]
+name = "RowSupport"
+path = "../RowSupport"
+
+[[lean_lib]]
+name = "OuterComparison"
+allowNonModules = true
+moreLeanArgs = ["-j1"]
+globs = [
+  "CheckOuter",
+  "OuterComparison",
+  "OuterComparison.OrderCut",
+  "OuterComparison.OrderCutContinuity",
+  "OuterComparison.OrderCutGroups",
+  "OuterComparison.OrderCutLabels",
+  "OuterComparison.OrderCutLimit",
+  "OuterComparison.OrderCutPair",
+  "OuterComparison.OrderCutPartition",
+  "OuterComparison.OrderCutPower",
+  "OuterComparison.OrderCutResidual",
+  "OuterComparison.OrderCutScale",
+  "OuterComparison.OrderCutTest",
+  "OuterComparison.OuterAllocation",
+  "OuterComparison.OuterBinary",
+  "OuterComparison.OuterBlocks",
+  "OuterComparison.OuterControl",
+  "OuterComparison.OuterCriterion",
+  "OuterComparison.OuterCut",
+  "OuterComparison.OuterCutGroups",
+  "OuterComparison.OuterCutProjection",
+  "OuterComparison.OuterCutRatio",
+  "OuterComparison.OuterCutSupport",
+  "OuterComparison.OuterDirected",
+  "OuterComparison.OuterDirectedBound",
+  "OuterComparison.OuterDirectedGroups",
+  "OuterComparison.OuterEquivalence",
+  "OuterComparison.OuterFinite",
+  "OuterComparison.OuterGeometry",
+  "OuterComparison.OuterGroups",
+  "OuterComparison.OuterLimit",
+  "OuterComparison.OuterMinimum",
+  "OuterComparison.OuterNested",
+  "OuterComparison.OuterOptimum",
+  "OuterComparison.OuterOrder",
+  "OuterComparison.OuterOrdinary",
+  "OuterComparison.OuterPower",
+  "OuterComparison.OuterPowerDisjoint",
+  "OuterComparison.OuterPowerRate",
+  "OuterComparison.OuterPrepare",
+  "OuterComparison.OuterPrepareBound",
+  "OuterComparison.OuterPrepareClass",
+  "OuterComparison.OuterPrepareDistance",
+  "OuterComparison.OuterPrepareMany",
+  "OuterComparison.OuterPrepareSlack",
+  "OuterComparison.OuterPure",
+  "OuterComparison.OuterReduction",
+  "OuterComparison.OuterRegister",
+  "OuterComparison.OuterSlice",
+]

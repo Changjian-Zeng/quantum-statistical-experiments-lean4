@@ -1,0 +1,39 @@
+name = "SupportReturn"
+defaultTargets = ["SupportReturn"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "BinaryRatesClean"
+path = "../../../A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean"
+
+[[require]]
+name = "JointFamilies"
+path = "../JointFamilies"
+
+[[require]]
+name = "StateMixtures"
+path = "../StateMixtures"
+
+[[lean_lib]]
+name = "SupportReturn"
+allowNonModules = true
+moreLeanArgs = ["-j1"]
+globs = [
+  "AuxiliaryChoice",
+  "ChannelCompression",
+  "CommonWitness",
+  "ConsecutiveBlocks",
+  "CoverComparison",
+  "InvariantOutput",
+  "ModulesSupportReturn",
+  "NormalizeReturn",
+  "PreparedBound",
+  "ResultsSupportReturn",
+  "ReturnRates",
+  "SupportReturn",
+  "SupportSets",
+]

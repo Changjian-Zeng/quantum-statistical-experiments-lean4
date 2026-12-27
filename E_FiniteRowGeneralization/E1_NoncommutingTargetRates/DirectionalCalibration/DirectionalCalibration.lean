@@ -1,0 +1,92 @@
+import DcBlocks
+import DcCalibration
+import DcInitial
+import DcLimit
+import DcLinear
+import DcMix
+import DcPositive
+import DcRange
+import DcReport
+import DcReportBlocks
+import DcReportVote
+import DcReserve
+import DcReserveEffects
+import DcReserveOrder
+import DcReserveRate
+import DcReserveWords
+import DcScale
+import DcSeed
+import DcStep
+import DcStepChannel
+import DcStepIterate
+import DcTrace
+
+#print axioms DirectionalCalibration.law_state
+#print axioms DirectionalCalibration.local_batches
+#print axioms DirectionalCalibration.calibrate_near
+#print axioms DirectionalCalibration.fixed_calibration
+#print axioms DirectionalCalibration.diag_range
+#print axioms DirectionalCalibration.law_prepared
+#print axioms DirectionalCalibration.initial_report
+#print axioms DirectionalCalibration.directional_report
+#print axioms DirectionalCalibration.win_cont
+#print axioms DirectionalCalibration.row_cont
+#print axioms DirectionalCalibration.win_unit
+#print axioms DirectionalCalibration.reset_limit
+#print axioms DirectionalCalibration.batch_ratio
+#print axioms DirectionalCalibration.linear_batches
+#print axioms DirectionalCalibration.win_zero
+#print axioms DirectionalCalibration.law_shift
+#print axioms DirectionalCalibration.row_identity
+#print axioms DirectionalCalibration.reset_radius
+#print axioms DirectionalCalibration.right_factor
+#print axioms DirectionalCalibration.tensor_le_range
+#print axioms DirectionalCalibration.blend_range
+#print axioms DirectionalCalibration.miss_range
+#print axioms DirectionalCalibration.row_fix_range
+#print axioms DirectionalCalibration.reset_range
+#print axioms DirectionalCalibration.report_length
+#print axioms DirectionalCalibration.amplify_report
+#print axioms DirectionalCalibration.report_channel
+#print axioms DirectionalCalibration.report_blocks
+#print axioms DirectionalCalibration.majority_rule
+#print axioms DirectionalCalibration.vote_weight
+#print axioms DirectionalCalibration.vote_error
+#print axioms DirectionalCalibration.reserve_letters
+#print axioms DirectionalCalibration.reserve_states
+#print axioms DirectionalCalibration.reserve_trace
+#print axioms DirectionalCalibration.reserve_word_dominance
+#print axioms DirectionalCalibration.reserve_word_ceiling
+#print axioms DirectionalCalibration.reserve_overlap_control
+#print axioms DirectionalCalibration.reserve_power_form
+#print axioms DirectionalCalibration.reserve_power_reflect
+#print axioms DirectionalCalibration.reserve_power_scale
+#print axioms DirectionalCalibration.reserve_order_step
+#print axioms DirectionalCalibration.positive_order
+#print axioms DirectionalCalibration.positive_support
+#print axioms DirectionalCalibration.positive_equal
+#print axioms DirectionalCalibration.reserve_at_positive
+#print axioms DirectionalCalibration.reserve_near_slope
+#print axioms DirectionalCalibration.reserve_near_zero
+#print axioms DirectionalCalibration.reserve_cross_near
+#print axioms DirectionalCalibration.reserve_common
+#print axioms DirectionalCalibration.reserve_large_effect
+#print axioms DirectionalCalibration.reserve_scalar_bound
+#print axioms DirectionalCalibration.reserve_coordinate_floor
+#print axioms DirectionalCalibration.reserve_word_product
+#print axioms DirectionalCalibration.scaled_change
+#print axioms DirectionalCalibration.BasisLaw
+#print axioms DirectionalCalibration.law_exists
+#print axioms DirectionalCalibration.blend_law
+#print axioms DirectionalCalibration.calibration_join
+#print axioms DirectionalCalibration.calibration_batch
+#print axioms DirectionalCalibration.factor_swap
+#print axioms DirectionalCalibration.flag_state
+#print axioms DirectionalCalibration.consume_flag
+#print axioms DirectionalCalibration.calibration_step
+#print axioms DirectionalCalibration.transfer_head
+#print axioms DirectionalCalibration.calibration_iterate
+#print axioms DirectionalCalibration.row_trace
+#print axioms DirectionalCalibration.reset_trace
+#print axioms DirectionalCalibration.diag_hermitian
+#print axioms DirectionalCalibration.reset_hermitian

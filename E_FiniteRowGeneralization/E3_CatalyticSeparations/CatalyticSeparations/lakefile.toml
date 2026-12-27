@@ -1,0 +1,57 @@
+name = "CatalyticSeparations"
+defaultTargets = ["Coherence", "CatalyticSeparations"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "BinaryRatesClean"
+path = "../../../A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean"
+
+[[require]]
+name = "JointFamilies"
+path = "../../E1_NoncommutingTargetRates/JointFamilies"
+
+[[require]]
+name = "StateMixtures"
+path = "../../E1_NoncommutingTargetRates/StateMixtures"
+
+[[require]]
+name = "SupportReturn"
+path = "../../E1_NoncommutingTargetRates/SupportReturn"
+
+[[require]]
+name = "InteriorConversion"
+path = "../../E1_NoncommutingTargetRates/InteriorConversion"
+
+[[lean_lib]]
+name = "Coherence"
+allowNonModules = true
+moreLeanArgs = ["-j1"]
+globs = ["Coherence.Blocks", "Coherence.Columns", "Coherence.Domain", "Coherence.Harmonic", "Coherence.Obstruction", "Coherence.Reduction", "Coherence.Restrict", "Coherence.Stationary", "Coherence.Support", "Coherence.Whitening"]
+
+[[lean_lib]]
+name = "CatalyticSeparations"
+allowNonModules = true
+moreLeanArgs = ["-j1"]
+globs = [
+  "CatalyticSeparations",
+  "CatalyticSeparationsAudit",
+  "CatalyticSeparationsAxioms",
+  "SbBlock",
+  "SbPair",
+  "SbPower",
+  "SbTwin",
+  "SbWeight",
+  "SepBase",
+  "SepChannel",
+  "SepNegative",
+  "SepRates",
+  "SepStates",
+  "SuCycle",
+  "SuLimits",
+  "SuProfiles",
+  "SuUpper",
+]

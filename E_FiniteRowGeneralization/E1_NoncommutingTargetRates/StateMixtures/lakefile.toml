@@ -1,0 +1,17 @@
+name = "StateMixtures"
+defaultTargets = ["StateMixtures"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "BinaryRatesClean"
+path = "../../../A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean"
+
+[[lean_lib]]
+name = "StateMixtures"
+allowNonModules = true
+moreLeanArgs = ["-j1"]
+globs = ["AnchorOrder", "CompactReadings", "CountingChannel", "InspectModules", "InspectResults", "InvariantGram", "LimitTests", "PairTypes", "ProjectionReturn", "Rates", "StateMixtures"]

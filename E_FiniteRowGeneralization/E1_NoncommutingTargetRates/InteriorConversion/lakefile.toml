@@ -1,0 +1,50 @@
+name = "InteriorConversion"
+defaultTargets = ["InteriorConversion"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "BinaryRatesClean"
+path = "../../../A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean"
+
+[[require]]
+name = "JointFamilies"
+path = "../JointFamilies"
+
+[[require]]
+name = "StateMixtures"
+path = "../StateMixtures"
+
+[[require]]
+name = "SupportReturn"
+path = "../SupportReturn"
+
+[[lean_lib]]
+name = "InteriorConversion"
+allowNonModules = true
+moreLeanArgs = ["-j1"]
+globs = [
+  "AnchorComparison",
+  "AnchorGain",
+  "AnchorRate",
+  "CommonTarget",
+  "DominatingRow",
+  "FreeComparison",
+  "InteriorConversion",
+  "InteriorRates",
+  "InteriorReadings",
+  "InteriorTarget",
+  "ModulesInteriorConversion",
+  "NearOrdinary",
+  "NearbyLetters",
+  "NeighborhoodRate",
+  "PureBoundary",
+  "ResultsInteriorConversion",
+  "SourceInterior",
+  "SourceRates",
+  "TargetTransport",
+  "TargetUpper",
+]

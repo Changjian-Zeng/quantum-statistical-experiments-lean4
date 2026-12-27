@@ -1,0 +1,149 @@
+name: "CI E.1 · NoncommutingTargetRates"
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "E_FiniteRowGeneralization/E1_NoncommutingTargetRates/**/*.lean"
+      - "E_FiniteRowGeneralization/E1_NoncommutingTargetRates/**/lakefile.toml"
+      - "E_FiniteRowGeneralization/E1_NoncommutingTargetRates/**/lake-manifest.json"
+      - "E_FiniteRowGeneralization/E1_NoncommutingTargetRates/**/lean-toolchain"
+      - ".github/workflows/ci_38_E1_noncommuting_target_rates.yml"
+  pull_request:
+    branches: [ main ]
+    paths:
+      - "E_FiniteRowGeneralization/E1_NoncommutingTargetRates/**/*.lean"
+      - "E_FiniteRowGeneralization/E1_NoncommutingTargetRates/**/lakefile.toml"
+      - "E_FiniteRowGeneralization/E1_NoncommutingTargetRates/**/lake-manifest.json"
+      - "E_FiniteRowGeneralization/E1_NoncommutingTargetRates/**/lean-toolchain"
+      - ".github/workflows/ci_38_E1_noncommuting_target_rates.yml"
+  workflow_dispatch:
+
+jobs:
+  build-and-verify:
+    name: "Build & Verify E.1 · NoncommutingTargetRates"
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    defaults:
+      run:
+        working-directory: "E_FiniteRowGeneralization/E1_NoncommutingTargetRates/NoncommutingTargetRates"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Free runner disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h
+
+      - name: Install elan and Lean 4 toolchain
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" show
+
+      - name: Cache compiled upstream and E.1 Lean artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean/.lake/build
+            E_FiniteRowGeneralization/E1_NoncommutingTargetRates/*/.lake/build
+          key: lean-4.36.0-e1-${{ hashFiles('E_FiniteRowGeneralization/E1_NoncommutingTargetRates/**/*.lean', 'E_FiniteRowGeneralization/E1_NoncommutingTargetRates/**/lakefile.toml') }}
+          restore-keys: |
+            lean-4.36.0-e1-
+
+      - name: Fetch precompiled Mathlib cache
+        run: lake exe cache get
+
+      - name: Build Lean 4 packages (E.1 full finite-row noncommutative chain)
+        env:
+          LEAN_NUM_THREADS: "2"
+        run: |
+          lake build NoncommutingTargetRates
+          lake build ArcConversion
+
+      - name: Verify zero-sorry and standard axioms only
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, subprocess, sys
+
+          forbidden = re.compile(r"\b(sorry|admit|axiom|unsafe|implemented_by|extern|native_decide|skipKernelTC)\b")
+          root = pathlib.Path("..")
+          lean_files = [p for p in sorted(root.rglob("*.lean")) if ".lake" not in p.parts and p.name != "lakefile.lean"]
+          bad = []
+          for p in lean_files:
+              txt = p.read_text(encoding="utf-8", errors="replace")
+              stripped = re.sub(r"/-.*?-/", "", txt, flags=re.S)
+              stripped = re.sub(r"--.*", "", stripped)
+              stripped = re.sub(r"#print\s+axioms.*", "", stripped)
+              hits = sorted(set(forbidden.findall(stripped)))
+              if hits:
+                  bad.append((p.as_posix(), hits))
+          assert not bad, f"Forbidden Lean primitives found: {bad}"
+          print(f"[PASS] Zero forbidden Lean primitives across {len(lean_files)} E.1 .lean files.")
+
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          batches = [
+              (
+                  ["ArcConversion"],
+                  [
+                      "PacketSystems.probe_rate",
+                      "PacketSystems.table_criterion",
+                      "PacketSystems.arc_physical",
+                      "PacketSystems.compact_strict",
+                  ],
+              ),
+              (
+                  ["InteriorArcs"],
+                  [
+                      "PacketSystems.interior_formula",
+                      "PacketSystems.target_formula",
+                      "PacketSystems.fixed_formula",
+                      "PacketSystems.interior_criterion",
+                      "PacketSystems.free_arcs",
+                      "PacketSystems.anchor_arcs",
+                      "PacketSystems.spectral_interior",
+                  ],
+              ),
+              (
+                  ["LayerRepair"],
+                  [
+                      "QuantumCommon.anchor_approach",
+                      "QuantumCommon.layer_neighborhood",
+                      "QuantumCommon.layer_witness",
+                  ],
+              ),
+              (
+                  ["CentralTargetRates"],
+                  [
+                      "CentralTargetRates.central_target_rate",
+                      "CentralTargetRates.central_target_strict",
+                  ],
+              ),
+              (
+                  ["NoncommutingTargetRates"],
+                  [
+                      "NoncommutingTargetRates.noncommuting_target_rate",
+                      "NoncommutingTargetRates.noncommuting_target_strict",
+                  ],
+              ),
+          ]
+          total_checked = 0
+          for imports, decls in batches:
+              snippet = "\n".join(f"import {m}" for m in imports) + "\n" + "\n".join(f"#print axioms {d}" for d in decls) + "\n"
+              res = subprocess.run(["lake", "env", "lean", "--stdin"], input=snippet, text=True, capture_output=True)
+              print(res.stdout)
+              if res.stderr:
+                  print(res.stderr, file=sys.stderr)
+              assert res.returncode == 0, f"Axiom check failed with exit code {res.returncode}"
+              checked = 0
+              for decl, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", res.stdout, flags=re.S):
+                  axs = {a.strip() for a in body.split(",") if a.strip()}
+                  extra = axs - allowed
+                  assert not extra, f"Non-standard axioms on {decl}: {extra}"
+                  checked += 1
+              checked += len(re.findall(r"does not depend on any axioms", res.stdout))
+              assert checked == len(decls), f"Expected {len(decls)} axiom reports, got {checked}"
+              total_checked += checked
+          print(f"[PASS] All {total_checked} E.1 main theorems depend strictly on standard Lean axioms {sorted(allowed)}.")
+          PY

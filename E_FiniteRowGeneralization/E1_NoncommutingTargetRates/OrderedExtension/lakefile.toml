@@ -1,0 +1,66 @@
+name = "OrderedExtension"
+defaultTargets = ["OrderedExtension"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "BinaryRatesClean"
+path = "../../../A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean"
+
+[[require]]
+name = "JointFamilies"
+path = "../JointFamilies"
+
+[[require]]
+name = "StableComparison"
+path = "../StableComparison"
+
+[[require]]
+name = "ArcComparison"
+path = "../ArcComparison"
+
+[[lean_lib]]
+name = "OrderedExtension"
+allowNonModules = true
+moreLeanArgs = ["-j1"]
+globs = [
+  "CharacterAnchor",
+  "CharacterExtension",
+  "CharacterOrdinary",
+  "CharacterRestriction",
+  "LiftCenter",
+  "LiftCharacter",
+  "LiftDerivation",
+  "LiftFactor",
+  "LiftFrame",
+  "LiftGain",
+  "LiftIntegral",
+  "LiftLinear",
+  "LiftMixture",
+  "LiftNormalize",
+  "LiftParts",
+  "LiftPivot",
+  "LiftReal",
+  "LiftScale",
+  "LiftTangent",
+  "LiftTrace",
+  "LiftWeights",
+  "OrderedExtension",
+  "PacketComparison",
+  "PacketExponential",
+  "PeakAsymptote",
+  "PeakDegree",
+  "PeakHomomorphism",
+  "PeakLetters",
+  "PeakRelative",
+  "PeakRepresentation",
+  "PositiveCharacters.Base",
+  "PositiveCharacters.Bounds",
+  "PositiveCharacters.Factor",
+  "PositiveCharacters.Forms",
+  "PositiveCharacters.Scalar",
+  "PositiveCharacters.Signs",
+]

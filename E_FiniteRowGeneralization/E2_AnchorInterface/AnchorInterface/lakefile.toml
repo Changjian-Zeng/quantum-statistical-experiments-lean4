@@ -1,0 +1,41 @@
+name = "AnchorInterface"
+defaultTargets = ["AnchorInterface"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "BinaryRatesClean"
+path = "../../../A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean"
+
+[[require]]
+name = "JointFamilies"
+path = "../../E1_NoncommutingTargetRates/JointFamilies"
+
+[[require]]
+name = "StateMixtures"
+path = "../../E1_NoncommutingTargetRates/StateMixtures"
+
+[[require]]
+name = "SupportReturn"
+path = "../../E1_NoncommutingTargetRates/SupportReturn"
+
+[[require]]
+name = "InteriorConversion"
+path = "../../E1_NoncommutingTargetRates/InteriorConversion"
+
+[[require]]
+name = "RowSupport"
+path = "../RowSupport"
+
+[[require]]
+name = "OuterComparison"
+path = "../OuterComparison"
+
+[[lean_lib]]
+name = "AnchorInterface"
+allowNonModules = true
+moreLeanArgs = ["-j1"]
+globs = ["AnchorInterface", "AnchorInterface.Results", "AnchorInterface.Sample", "CheckAnchor"]

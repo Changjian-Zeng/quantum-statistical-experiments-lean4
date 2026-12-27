@@ -1,0 +1,163 @@
+name = "LocalPolynomialInterpolation"
+defaultTargets = ["LocalPolynomialInterpolation"]
+moreLeanArgs = ["-DmaxHeartbeats=3600000"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "BinaryRatesClean"
+path = "../../../A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean"
+
+[[require]]
+name = "JointFamilies"
+path = "../JointFamilies"
+
+[[require]]
+name = "StateMixtures"
+path = "../StateMixtures"
+
+[[require]]
+name = "SupportReturn"
+path = "../SupportReturn"
+
+[[require]]
+name = "InteriorConversion"
+path = "../InteriorConversion"
+
+[[require]]
+name = "OrbitConversion"
+path = "../OrbitConversion"
+
+[[require]]
+name = "LayerRepair"
+path = "../LayerRepair"
+
+[[require]]
+name = "RowLists"
+path = "../RowLists"
+
+[[require]]
+name = "StableComparison"
+path = "../StableComparison"
+
+[[require]]
+name = "ArcComparison"
+path = "../ArcComparison"
+
+[[require]]
+name = "OrderedExtension"
+path = "../OrderedExtension"
+
+[[require]]
+name = "ArcConversion"
+path = "../ArcConversion"
+
+[[require]]
+name = "InteriorArcs"
+path = "../InteriorArcs"
+
+[[require]]
+name = "SymmetricCondition"
+path = "../SymmetricCondition"
+
+[[require]]
+name = "DirectionalCalibration"
+path = "../DirectionalCalibration"
+
+[[require]]
+name = "CentralTargetRates"
+path = "../CentralTargetRates"
+
+[[require]]
+name = "SupportCompletion"
+path = "../SupportCompletion"
+
+[[require]]
+name = "NonorthogonalBalancing"
+path = "../NonorthogonalBalancing"
+
+[[lean_lib]]
+name = "LocalPolynomialInterpolation"
+allowNonModules = true
+moreLeanArgs = ["-j1"]
+globs = [
+  "LocalPolynomialInterpolation",
+  "LpiAct",
+  "LpiBridgeLift",
+  "LpiBridgeMove",
+  "LpiBridgeRare",
+  "LpiBridgeSymm",
+  "LpiChoose",
+  "LpiCompatible",
+  "LpiEffBase",
+  "LpiEffBound",
+  "LpiEffComm",
+  "LpiEffFiber",
+  "LpiEffLift",
+  "LpiEffMap",
+  "LpiEffMask",
+  "LpiEffMode",
+  "LpiEffResult",
+  "LpiEffSplit",
+  "LpiEffSymbol",
+  "LpiEncode",
+  "LpiFill",
+  "LpiGlueCoord",
+  "LpiGlueExpansion",
+  "LpiGlueFinal",
+  "LpiGlueGain",
+  "LpiGlueInduct",
+  "LpiGlueIntersect",
+  "LpiGlueMass",
+  "LpiGlueProduct",
+  "LpiGlueSpan",
+  "LpiGlueSplit",
+  "LpiGlueStep",
+  "LpiGlueTerms",
+  "LpiGrid",
+  "LpiIdeal",
+  "LpiKillCoeff",
+  "LpiKillImage",
+  "LpiKillMain",
+  "LpiKillPerm",
+  "LpiLift",
+  "LpiLiftInject",
+  "LpiLiftOrbit",
+  "LpiLiftUnit",
+  "LpiMeet",
+  "LpiMoveMass",
+  "LpiNode",
+  "LpiPlan",
+  "LpiPlane",
+  "LpiProject",
+  "LpiRaise",
+  "LpiRaiseGrid",
+  "LpiRecursion",
+  "LpiReesBase",
+  "LpiReesIdeal",
+  "LpiReesLift",
+  "LpiReesLoss",
+  "LpiReesMain",
+  "LpiReesPack",
+  "LpiReesReduce",
+  "LpiReesShape",
+  "LpiReesStrip",
+  "LpiReesTable",
+  "LpiReesWitness",
+  "LpiRemaining",
+  "LpiResult",
+  "LpiSandSymbol",
+  "LpiSeries",
+  "LpiSeriesResult",
+  "LpiSheet",
+  "LpiSheetBlock",
+  "LpiSheetBound",
+  "LpiSheetMain",
+  "LpiSheetSeries",
+  "LpiStage",
+  "LpiSymbol",
+  "LpiTerms",
+]

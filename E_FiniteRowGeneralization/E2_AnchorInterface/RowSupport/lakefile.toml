@@ -1,0 +1,35 @@
+name = "RowSupport"
+defaultTargets = ["RowSupport"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "BinaryRatesClean"
+path = "../../../A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean"
+
+[[require]]
+name = "JointFamilies"
+path = "../../E1_NoncommutingTargetRates/JointFamilies"
+
+[[lean_lib]]
+name = "RowSupport"
+allowNonModules = true
+moreLeanArgs = ["-j1"]
+globs = [
+  "CheckRows",
+  "RowSupport",
+  "RowSupport.AnchorApproximation",
+  "RowSupport.AnchorChannel",
+  "RowSupport.AnchorComparison",
+  "RowSupport.AnchorDistance",
+  "RowSupport.AnchorKernel",
+  "RowSupport.AnchoredRows",
+  "RowSupport.CommonTransfer",
+  "RowSupport.EventCut",
+  "RowSupport.OrderedEvent",
+  "RowSupport.PreparedPair",
+  "RowSupport.ScaleOrder",
+]

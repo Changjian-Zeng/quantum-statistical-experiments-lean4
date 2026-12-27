@@ -1,0 +1,151 @@
+name = "CentralTargetRates"
+defaultTargets = ["CentralTargetRates"]
+moreLeanArgs = ["-DmaxHeartbeats=1800000"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "BinaryRatesClean"
+path = "../../../A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean"
+
+[[require]]
+name = "JointFamilies"
+path = "../JointFamilies"
+
+[[require]]
+name = "StateMixtures"
+path = "../StateMixtures"
+
+[[require]]
+name = "SupportReturn"
+path = "../SupportReturn"
+
+[[require]]
+name = "InteriorConversion"
+path = "../InteriorConversion"
+
+[[require]]
+name = "OrbitConversion"
+path = "../OrbitConversion"
+
+[[require]]
+name = "LayerRepair"
+path = "../LayerRepair"
+
+[[require]]
+name = "RowLists"
+path = "../RowLists"
+
+[[require]]
+name = "StableComparison"
+path = "../StableComparison"
+
+[[require]]
+name = "ArcComparison"
+path = "../ArcComparison"
+
+[[require]]
+name = "OrderedExtension"
+path = "../OrderedExtension"
+
+[[require]]
+name = "ArcConversion"
+path = "../ArcConversion"
+
+[[require]]
+name = "InteriorArcs"
+path = "../InteriorArcs"
+
+[[require]]
+name = "SymmetricCondition"
+path = "../SymmetricCondition"
+
+[[require]]
+name = "DirectionalCalibration"
+path = "../DirectionalCalibration"
+
+[[lean_lib]]
+name = "CentralTargetRates"
+allowNonModules = true
+moreLeanArgs = ["-j1"]
+globs = [
+  "CentralTargetRates",
+  "CtAccuracy",
+  "CtAtoms",
+  "CtBlocks",
+  "CtBundle",
+  "CtConsequences",
+  "CtControl",
+  "CtFinish",
+  "CtFinishBlocks",
+  "CtFinishRows",
+  "CtFlow",
+  "CtInstrument",
+  "CtLift",
+  "CtMartAverage",
+  "CtMartBase",
+  "CtMartBounds",
+  "CtMartCorrect",
+  "CtMartError",
+  "CtMartKernel",
+  "CtMartLimit",
+  "CtMartLimitCost",
+  "CtMartLimitSlope",
+  "CtMartMain",
+  "CtMartMatch",
+  "CtMartPick",
+  "CtMartPrep",
+  "CtMartRare",
+  "CtMartReports",
+  "CtMartRoute",
+  "CtMartSample",
+  "CtMartSolve",
+  "CtMartSwap",
+  "CtMartTail",
+  "CtMartTranslate",
+  "CtMixTotal",
+  "CtPositive",
+  "CtRates",
+  "CtRead",
+  "CtReset",
+  "CtResetActive",
+  "CtResetChannel",
+  "CtResetData",
+  "CtResetLaw",
+  "CtResetLimit",
+  "CtResetMix",
+  "CtResetNormalize",
+  "CtResetOrder",
+  "CtResetProduct",
+  "CtResetRestore",
+  "CtResetSlots",
+  "CtResetSupport",
+  "CtResetTensor",
+  "CtResetWeights",
+  "CtResetWord",
+  "CtRoutes",
+  "CtSelect",
+  "CtSplit",
+  "CtStage",
+  "CtStageMix",
+  "CtTrimBackup",
+  "CtTrimBranch",
+  "CtTrimColumn",
+  "CtTrimControl",
+  "CtTrimCost",
+  "CtTrimError",
+  "CtTrimFinal",
+  "CtTrimGroups",
+  "CtTrimInstrument",
+  "CtTrimPolar",
+  "CtTrimReady",
+  "CtTrimSide",
+  "CtTrimStage",
+  "CtTrimSupply",
+  "CtTrimSupport",
+  "CtTrimTags",
+  "CtWords",
+]

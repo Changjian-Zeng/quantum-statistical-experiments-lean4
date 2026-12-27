@@ -1,0 +1,69 @@
+name = "DirectionalCalibration"
+defaultTargets = ["DirectionalCalibration"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "BinaryRatesClean"
+path = "../../../A_NoncommutativeComparison/A3_BinaryExactConversionRates/BinaryRatesClean"
+
+[[require]]
+name = "JointFamilies"
+path = "../JointFamilies"
+
+[[require]]
+name = "StateMixtures"
+path = "../StateMixtures"
+
+[[require]]
+name = "SupportReturn"
+path = "../SupportReturn"
+
+[[require]]
+name = "InteriorConversion"
+path = "../InteriorConversion"
+
+[[require]]
+name = "OrbitConversion"
+path = "../OrbitConversion"
+
+[[require]]
+name = "LayerRepair"
+path = "../LayerRepair"
+
+[[require]]
+name = "RowLists"
+path = "../RowLists"
+
+[[lean_lib]]
+name = "DirectionalCalibration"
+allowNonModules = true
+moreLeanArgs = ["-j1"]
+globs = [
+  "DcBlocks",
+  "DcCalibration",
+  "DcInitial",
+  "DcLimit",
+  "DcLinear",
+  "DcMix",
+  "DcPositive",
+  "DcRange",
+  "DcReport",
+  "DcReportBlocks",
+  "DcReportVote",
+  "DcReserve",
+  "DcReserveEffects",
+  "DcReserveOrder",
+  "DcReserveRate",
+  "DcReserveWords",
+  "DcScale",
+  "DcSeed",
+  "DcStep",
+  "DcStepChannel",
+  "DcStepIterate",
+  "DcTrace",
+  "DirectionalCalibration",
+]
