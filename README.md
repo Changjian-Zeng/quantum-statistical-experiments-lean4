@@ -3,11 +3,14 @@
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-blue)](E_FiniteRowGeneralization/E6_FixedCatalystBridge/FixedCatalystBridge/lean-toolchain)
 [![Packages](https://img.shields.io/badge/packages-71-325E75)](#package-index)
 [![GitHub Actions](https://img.shields.io/badge/workflows-43-325E75)](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/actions)
-[![License](https://img.shields.io/badge/license-Apache--2.0-lightgrey)](LICENSE)
+[![Code license](https://img.shields.io/badge/code-Apache--2.0-lightgrey)](LICENSE)
+[![Papers license](https://img.shields.io/badge/papers-CC%20BY%204.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
 
 How many copies of one quantum experiment can be converted exactly into copies of another? This Lean 4 formalization studies the optimal asymptotic rate and the finite blocks that attain it.
 
 **The optimal rate is the same for ordinary conversion and two classes of exact catalysis.** The feasible finite blocks can still differ. The rate identity applies to all finite-dimensional experiments with a finite nonempty label set. States may be singular, have different supports, and fail to commute.
+
+**[Papers and proofs](papers/)** · [Series overview (PDF)](papers/Overview.pdf) · [1. Majorization](papers/Paper1.pdf) · [2. Testing](papers/Paper2.pdf) · [3. Unified theory](papers/Paper3.pdf) · [4. Critical blocks](papers/Paper4.pdf)
 
 [Rate formula](#rate-formula) · [Critical blocks](#critical-blocks) · [Examples](#examples) · [Verify a theorem](#verify-a-theorem) · [Package index](#package-index) · [Scope](#verification-scope) · [Citation](#citation-and-license)
 
@@ -377,6 +380,8 @@ The repository contains 71 packages, including the internal `JointWindowBridge` 
 
 ## Citation and license
 
-[Citation metadata](CITATION.cff) · [Apache 2.0 license notice](LICENSE) · [Earlier release of domains F and A–D](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/tree/papers-2-3-release)
+The [four manuscripts and series overview](papers/) are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Lean code is licensed under [Apache 2.0](LICENSE).
+
+[Software citation](CITATION.cff) · [Earlier release of domains F and A–D](https://github.com/Changjian-Zeng/quantum-statistical-experiments-lean4/tree/papers-2-3-release)
 
 The companion repository [`power-majorization-lean4`](https://github.com/Changjian-Zeng/power-majorization-lean4) covers the characterization and convexity of fixed-dimension multiple-copy majorization sets.
